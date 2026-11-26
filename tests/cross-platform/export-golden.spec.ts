@@ -1,6 +1,6 @@
 // P01-14, P02-11, FF-DAT-006, WS-004: the export of every golden fixture is byte-identical to its committed
 // golden file on every CI cell (windows/ubuntu x Node 24/26) and across independent runs, and it satisfies
-// every rule of docs/specs/EXPORT_FORMAT.md (cie-export/2: files, structure, code nodes and edges).
+// every rule of docs/specs/EXPORT_FORMAT.md (cie-export/3: files, structure, code nodes, edges, claims and evidence).
 // To regenerate the golden files deliberately: CIE_UPDATE_GOLDEN=1 npx vitest run tests/cross-platform
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
@@ -35,6 +35,8 @@ interface ExportDoc {
   structure: Obj[];
   nodes: Obj[];
   edges: Obj[];
+  claims: Obj[];
+  evidence: Obj[];
 }
 const codeUnitSorted = (xs: readonly string[]) => [...xs].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 const RANGE_KEYS = ['startLine', 'startCol', 'endLine', 'endCol'];
@@ -73,8 +75,10 @@ for (const fixture of GOLDEN_FIXTURES) {
 
     it('S1-S3: declared key order, explicit nulls, integer numbers, fresh revision 1', () => {
       load();
-      expect(Object.keys(doc)).toEqual(['format', 'revision', 'manifestHash', 'files', 'structure', 'nodes', 'edges']);
-      expect([doc.format, doc.revision]).toEqual(['cie-export/2', 1]);
+      expect(Object.keys(doc)).toEqual(['format', 'revision', 'manifestHash', 'files', 'structure', 'nodes', 'edges', 'claims', 'evidence']);
+      expect([doc.format, doc.revision]).toEqual(['cie-export/3', 1]);
+      // No producer writes claims yet (Phase 04 and Phase 07 add them): a fresh index exports empty sections.
+      expect([doc.claims, doc.evidence]).toEqual([[], []]);
       for (const f of doc.files) {
         expect(Object.keys(f)).toEqual(f['status'] === 'indexed' ? ['path', 'status', 'hash', 'size', 'language'] : ['path', 'status', 'reason', 'size']);
         expect(Number.isSafeInteger(f['size'])).toBe(true);
@@ -99,6 +103,10 @@ for (const fixture of GOLDEN_FIXTURES) {
         }
         const attrKeys = Object.keys(e['attrs'] as Obj);
         expect(attrKeys).toEqual(codeUnitSorted(attrKeys));
+        // S2: attrs values are strings, booleans, null or non-negative integers (occurrence counts).
+        for (const v of Object.values(e['attrs'] as Obj)) {
+          expect(v === null || typeof v === 'string' || typeof v === 'boolean' || (Number.isSafeInteger(v) && (v as number) >= 0)).toBe(true);
+        }
       }
     });
 

@@ -40,3 +40,12 @@ export type { EvaluableClaim, FreshnessEvaluation } from './domain/staleness.js'
 export { StalenessEvaluator } from './domain/staleness.js';
 export { KnowledgeClaim } from './domain/claim.js';
 export type { VerificationToken } from './domain/verification/claim-verifier.js';
+export type {
+  ClaimEndpointRecord,
+  ClaimRecord,
+  ClaimTransitionRecord,
+  EvidenceLocatorRecord,
+  EvidenceRecord,
+} from './domain/claim-record.js';
+export { claimRecord, evidenceRecord } from './domain/claim-record.js';
+export type { ClaimReader, ClaimSet, ClaimStageStats, ClaimWriter } from './application/ports.js';

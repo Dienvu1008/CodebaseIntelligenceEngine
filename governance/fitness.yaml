@@ -194,8 +194,8 @@ fitness_functions:
     phase: 2
     blocking: true
     status: ACTIVE
-    enforced_by: ["test:tests/cross-platform/export-golden.spec.ts"]
-    notes: "cie-export/2 (files, structure, code nodes, edges) for every golden fixture in tests/helpers/golden.ts; byte-identical to the committed golden on the windows/ubuntu x Node 24/26 matrix."
+    enforced_by: ["test:tests/cross-platform/export-golden.spec.ts", "test:tests/cross-platform/export-claims.spec.ts"]
+    notes: "cie-export/3 (files, structure, code nodes, edges incl. the Phase 03 relation types, claims, evidence) for every golden fixture in tests/helpers/golden.ts; byte-identical to the committed golden on the windows/ubuntu x Node 24/26 matrix. tests/cross-platform/export-claims.spec.ts covers the populated claims and evidence sections."
   - id: FF-DAT-007
     title: Governance parity between DOMAIN_INVARIANTS.md and invariants.yaml
     phase: 0

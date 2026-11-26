@@ -1,5 +1,5 @@
 {
-  "format": "cie-export/2",
+  "format": "cie-export/3",
   "revision": 1,
   "manifestHash": "sha256:0a265a44ea5912d147644a1be1eb7d695a23d8e2fcb0d5ee3d4bc623c0c353c5",
   "files": [
@@ -641,5 +641,7 @@
         "raw": "./greet.js"
       }
     }
-  ]
+  ],
+  "claims": [],
+  "evidence": []
 }

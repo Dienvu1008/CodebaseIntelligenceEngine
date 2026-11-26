@@ -1,5 +1,5 @@
 {
-  "format": "cie-export/2",
+  "format": "cie-export/3",
   "revision": 1,
   "manifestHash": "sha256:b9cc7321ee2d9ad43e8c325564fee0ed46ab28648156c95a769b55f4b9aabbdc",
   "files": [
@@ -1691,5 +1691,7 @@
         "occurrences": 1
       }
     }
-  ]
+  ],
+  "claims": [],
+  "evidence": []
 }

@@ -1,6 +1,6 @@
-# Export format `cie-export/2`: canonicalization rules
+# Export format `cie-export/3`: canonicalization rules
 
-> Status: Accepted. `cie-export/1` (Phase 01, P01-14) was extended to `/2` in Phase 02 (P02-11) by the code graph. Enforced by `tests/cross-platform/export-golden.spec.ts` (required CI) for every golden fixture (`tests/helpers/golden.ts`). Related: WS-002, WS-004, NFR-023, FF-DAT-006
+> Status: Accepted. `cie-export/1` (Phase 01, P01-14) was extended to `/2` in Phase 02 (P02-11) by the code graph, and to `/3` in Phase 03 (P03-14) by the relation edges, `claims` and `evidence`. Enforced by `tests/cross-platform/export-golden.spec.ts` (required CI) for every golden fixture (`tests/helpers/golden.ts`). Related: WS-002, WS-004, NFR-023, FF-DAT-006
 
 `cie dev export` writes a snapshot of the published head revision. For the **same tree, the same configuration and the same publish history**, the output is **byte-identical** on every OS, machine, locale and run. Every rule below is a hard rule. Changing any of them requires bumping `format`.
 
@@ -25,7 +25,7 @@
 Keys appear in this declared order, never alphabetically and never in insertion order chosen at runtime:
 
 ```
-{ format, revision, manifestHash, files[], structure[], nodes[], edges[] }
+{ format, revision, manifestHash, files[], structure[], nodes[], edges[], claims[], evidence[] }
 files[i]:      indexed → { path, status, hash, size, language }
                skipped → { path, status, reason, size }
 structure[i]:  { id, kind, name, ecosystem, file }
@@ -35,16 +35,30 @@ nodes[i]:      { id, kind, name, file, language, symbol, producer }
   producer:    { adapterId, adapterVersion, toolVersion, fidelity }
 edges[i]:      { type, from, to, site, status, precision, producer, evidence, attrs }
   evidence:    null or { kind, path, range, contentHash }
-  attrs:       object whose keys are sorted in UTF-16 code-unit order (values: string, boolean or null)
+  attrs:       object whose keys are sorted in UTF-16 code-unit order (values: string, boolean, null or a
+               non-negative integer, e.g. `occurrences`)
+claims[i]:     { id, predicate, subject, object, origin, status, freshness, evidence, history }
+  subject, object:  { id, kind }                    (kind: the node kind of the endpoint)
+  origin:      "<kind>:<id>", e.g. "heuristic:py-calls", "llm:qwen", "page:auth"
+  evidence:    the ids of the evidence items the claim cites, sorted
+  history[j]:  { from, to, actor, reason, seq }     (from is null for the creating entry; actor is "<kind>:<id>")
+evidence[i]:   { id, kind, producer, seq, contentHash, locator }
+  producer:    { adapterId, adapterVersion, toolVersion }
+  locator:     { kind: "source", path, range }      (range: null or a range object) |
+               { kind: "artifact", artifact }       (e.g. "scip:index.scip#12", "llm:response:<hash>")
 ```
 
-`nodes` holds the code graph only (module, symbol, external, unresolved). Structural nodes stay in `structure`. `format` is `cie-export/2`.
+`nodes` holds the code graph only (module, symbol, external, unresolved). Structural nodes stay in `structure`. `format` is `cie-export/3`.
+
+`edges` holds every relation type of the code graph: `contains`, `defines`, `exports`, `imports`, `imports_symbol` (Phase 02) and `references`, `calls`, `extends`, `implements`, `references_type` (Phase 03). `claims` and `evidence` are the semantic claims visible at the head and the evidence items they cite (an evidence item no visible claim cites is not exported). They are empty until a producer writes claims (Phase 04 Markdown, Phase 07 LLM intake). Not exported: per-file line counts (`file.line_count`), which are validation data and a pure function of the file hash.
+
+What changed from `/2`, for a reader of an old export: the format string; two new top-level sections; five new edge types; integer values in `attrs`. Every `/2` field keeps its name, position and meaning.
 
 | Rule | Detail |
 |---|---|
-| S1 | Absent values are `null`, never omitted (`language`, `ecosystem`, `file`, `symbol`, `doc`, `precision`, `evidence`). |
+| S1 | Absent values are `null`, never omitted (`language`, `ecosystem`, `file`, `symbol`, `doc`, `precision`, `evidence`, a history entry's `from`, a source locator's `range`). |
 | S2 | Numbers are non-negative integers. No floats, no exponents. |
-| S3 | `revision` is the head seq. It depends on the publish history, not on the machine: compare exports produced by the same number of publishes (golden tests use a fresh state dir, so it is 1). |
+| S3 | `revision` is the head seq. It depends on the publish history, not on the machine: compare exports produced by the same number of publishes (golden tests use a fresh state dir, so it is 1). The `seq` values in a claim's `history` and in evidence are revision seqs, so they follow the same rule. |
 | S4 | `manifestHash` is SHA-256 over the `cie-manifest/1` serialization (WS-004). |
 
 ## 4. Paths
@@ -61,6 +75,8 @@ edges[i]:      { type, from, to, site, status, precision, producer, evidence, at
 | O1 | `files` is sorted by `path` in **UTF-16 code-unit** order. |
 | O2 | `structure` and `nodes` are sorted by `id` in UTF-16 code-unit order. |
 | O4 | `edges` are sorted by `(type, from, to, site)`, comparing field by field in UTF-16 code-unit order. |
+| O5 | `claims` are sorted by `id`, and each claim's `evidence` list is sorted, in UTF-16 code-unit order. `history` keeps its chronological order. |
+| O6 | `evidence` is sorted by `id` in UTF-16 code-unit order. |
 | O3 | Locale collation (`localeCompare`, ICU) is never used. |
 
 ## 6. Forbidden content

@@ -37,7 +37,7 @@ const LANG_BY_EXT = /** @type {Record<string, [string, ts.ScriptKind]>} */ ({
 
 // ------------------------------------------------------------------ CIE side
 
-/** Indexes a workspace into a throwaway state dir and returns its cie-export/2 document. */
+/** Indexes a workspace into a throwaway state dir and returns its cie-export/3 document. */
 function exportOf(/** @type {string} */ workspace) {
   const state = mkdtempSync(path.join(tmpdir(), 'cie-quality-'));
   try {

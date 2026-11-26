@@ -42,6 +42,11 @@ import {
   type SymbolHit,
   type SymbolQuery,
   type SymbolSearch,
+  type ClaimReader,
+  type ClaimRecord,
+  type ClaimSet,
+  type ClaimWriter,
+  type EvidenceRecord,
   type GraphReadModel,
   type NeighborRequest,
   type NeighborResult,
@@ -54,6 +59,7 @@ import {
 } from '@cie/core';
 import { GraphStagingError, graphViolations, sampleSymbolSpans, selectGraph, stageGraph, type GraphStageStats } from './graph-store.js';
 import { neighbors as graphNeighbors, nodeExists as graphNodeExists, traverse as graphTraverse } from './graph-read.js';
+import { ClaimStagingError, claimViolations, selectClaims, stageClaims } from './claim-store.js';
 import { searchSymbols, syncSearchIndex } from './search-store.js';
 import { SqliteLeaseManager } from './lease.js';
 import { nodeViolations, selectNodes, stageNodes, toStructuralNode } from './structure-store.js';
@@ -114,7 +120,7 @@ const sameVersion = (row: FileRow, e: ManifestEntry): boolean =>
     ? row.status === 'indexed' && row.hash === e.hash && row.size === e.size && row.lang === e.language
     : row.status === 'skipped' && row.skip_reason === e.reason && row.size === e.size;
 
-export class SqliteIndexStore implements RevisionStore, RevisionWriter, FileManifestReader, CodeGraphReader, SymbolSearch, GraphReadModel {
+export class SqliteIndexStore implements RevisionStore, RevisionWriter, FileManifestReader, CodeGraphReader, SymbolSearch, GraphReadModel, ClaimWriter, ClaimReader {
   readonly lease: SqliteLeaseManager;
 
   constructor(
@@ -221,7 +227,7 @@ export class SqliteIndexStore implements RevisionStore, RevisionWriter, FileMani
       if (e instanceof StructureStagingError) {
         return err(domainError('WS_001_UNKNOWN_FILE', 'a structural node references a file the store does not know (WS-001)', { node: e.nodeId, file: e.file }));
       }
-      if (e instanceof GraphStagingError) return err(domainError(e.code, e.message, e.details));
+      if (e instanceof GraphStagingError || e instanceof ClaimStagingError) return err(domainError(e.code, e.message, e.details));
       throw e;
     }
   }
@@ -320,6 +326,21 @@ export class SqliteIndexStore implements RevisionStore, RevisionWriter, FileMani
     });
   }
 
+  /** Optional fourth staging step (P03-14): after the graph, before validation; see ClaimWriter. */
+  async stageClaims(seq: RevisionSeq, claims: readonly ClaimRecord[], evidence: readonly EvidenceRecord[]): Promise<Result<StageStats, DomainError>> {
+    return this.write(() => {
+      const rev = this.revisionRow(seq);
+      if (rev === undefined || rev.status !== 'building') return err(domainError('NOT_STAGING', 'revision is not in status building', { seq }));
+      if (rev.staged !== STAGED_COMPLETE) return err(domainError('STAGING_ORDER', 'stage the manifest, the structure and the code graph before the claims', { seq, staged: rev.staged }));
+      return ok(stageClaims(this.db, visibleAt, seq, claims, evidence)); // throws ClaimStagingError -> rollback
+    });
+  }
+
+  async claimsAt(seq: RevisionSeq): Promise<Result<ClaimSet, DomainError>> {
+    const visible = this.requirePublished(seq);
+    return visible.ok ? ok(selectClaims(this.db, visibleAt, seq)) : visible;
+  }
+
   async markValidating(seq: RevisionSeq): Promise<Result<void, DomainError>> {
     return this.write(() => {
       const rev = this.revisionRow(seq);
@@ -347,6 +368,7 @@ export class SqliteIndexStore implements RevisionStore, RevisionWriter, FileMani
     if (rev.staged !== STAGED_COMPLETE) violations.push(`revision ${seq} is not completely staged (manifest, structure and code graph)`);
     violations.push(...nodeViolations(this.db, visibleAt, seq));
     violations.push(...graphViolations(this.db, visibleAt, seq));
+    violations.push(...claimViolations(this.db, visibleAt, seq));
     const dup = this.db
       .prepare(`select k.path from file f join file_key k on k.key = f.file_key where ${visibleAt('f')} group by f.file_key having count(*) > 1`)
       .pluck()
