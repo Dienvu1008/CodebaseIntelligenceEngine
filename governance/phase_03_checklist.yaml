@@ -76,11 +76,13 @@ items:
   # --- Governance, fitness, quality ---
   - id: P03-12
     title: "Phase 03 invariant tests: KG-002, KG-003, KG-004, PV-001, PV-002, PV-003"
-    status: pending
+    status: done
+    notes: "All six test files exist (tests/invariants/kg/kg-002|003|004.spec.ts, tests/invariants/pv/pv-001|002|003.spec.ts), written with their features and mutation-checked. Verified with CIE_PHASE=4 node scripts/check-governance.mjs: no invariant-test-presence finding names a Phase 03 invariant; the findings left are the Phase 04 invariants (PV-005, DOC-001..005, DOC-007), plus errors that are expected before closing (P03-13..16 pending, no phase_04_checklist yet). AI-002 is covered where it meets the claim aggregate (pv-002.spec.ts: LLM actors, token forgery) and by FF-BND-005/005b; its own tests/invariants/ai/ai-002.spec.ts is due in Phase 7, as invariants.yaml declares."
     check: "node scripts/check-governance.mjs with CIE_PHASE=4 reports no invariant-test-presence errors"
   - id: P03-13
     title: "Fitness: FF-CPX-001 complexity becomes an error (warn in Phases 00-02) plus the export-count check; FF-CPX-003 context-size review trigger"
-    status: pending
+    status: done
+    notes: "eslint complexity and max-lines are errors (the repo was already clean: functions that exceeded 15 in P03-08/P03-10 were split as written); tests/fitness/eslint-guards.spec.ts proves both report severity 2 and that complexity 15 passes (mutation-checked: warn fails it). scripts/count-exports.mjs (TypeScript AST; re-exports not counted, so barrels are 0) + governance/export-baseline.json: 3 of 95 modules over 15 (provenance.ts 20, traversal.ts 18, capability.ts 17) baselined with reasons, may not grow, stale entries fail so the list only shrinks (mutation-checked: shrinking an entry fails). Splitting the three was judged more churn than value now. FF-CPX-003: scripts/report-context-size.mjs, threshold 15 in governance/context-size.json from observed sizes (max code-intelligence 11, sqlite 10), report only. npm scripts report:exports and report:context-size."
     check: "eslint complexity rule at error; fitness.yaml entries ACTIVE"
   - id: P03-14
     title: "Export and goldens extended to references, calls and claims (format bump), cross-OS identical"

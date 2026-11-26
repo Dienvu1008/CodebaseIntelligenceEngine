@@ -43,9 +43,9 @@ export default tseslint.config(
       '@typescript-eslint/consistent-type-imports': 'error',
       // Repo-wide bans. More specific blocks below repeat them, because flat-config rule values override.
       'no-restricted-imports': ['error', { paths: [VSCODE_BAN], patterns: [CODEFORGE_BAN, UI_BUILD_BAN] }],
-      // FF-CPX-001 (god-object guard): warn in Phases 00–02, error from Phase 03 (ratchet).
-      'max-lines': ['warn', { max: 400, skipBlankLines: true, skipComments: true }],
-      complexity: ['warn', 15],
+      // FF-CPX-001 (god-object guard): warn in Phases 00–02, error from Phase 03 (ratchet, P03-13).
+      'max-lines': ['error', { max: 400, skipBlankLines: true, skipComments: true }],
+      complexity: ['error', 15],
     },
   },
   {

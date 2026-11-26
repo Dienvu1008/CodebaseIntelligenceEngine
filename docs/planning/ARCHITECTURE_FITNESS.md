@@ -60,9 +60,14 @@ These are **calibrated thresholds, not performance targets**. Phase 00 sets them
 
 | ID | Rule | Tool | Initial setting | Blocking |
 |---|---|---|---|---|
-| FF-CPX-001 | God-object guard: per module, ≤ 15 exported symbols, ≤ 400 lines (excluding tests and generated files), cyclomatic complexity ≤ 15 per function | ESLint `max-lines`, `complexity`; custom export counter | warn in 00–02, **error** from 03 | From 03 |
+| FF-CPX-001 | God-object guard: per module, ≤ 15 exported symbols, ≤ 400 lines (excluding tests and generated files), cyclomatic complexity ≤ 15 per function | ESLint `max-lines`, `complexity`; export counter `scripts/count-exports.mjs` | warn in 00–02, **error** from 03 | From 03 |
 | FF-CPX-002 | Coupling and cohesion monitoring: instability `I = Ce/(Ca+Ce)` per context. Domain contexts trend toward stable (low I). Report fan-in and fan-out. | depcruise metrics JSON → `scripts/report-coupling.mjs` (or ArchUnitTS) | report only | No (trend reviewed at each phase sign-off) |
-| FF-CPX-003 | Max context size: a context exceeding a set number of modules triggers a split review. The number is set after Phase 03 from observed sizes. | custom | report | No |
+| FF-CPX-003 | Max context size: a context exceeding a set number of modules triggers a split review. The number is set after Phase 03 from observed sizes. | `scripts/report-context-size.mjs`, threshold in `governance/context-size.json` | report | No |
+
+> **Implemented in Phase 03 (P03-13).**
+> - **Complexity and size:** `complexity` and `max-lines` are errors. The repository was already clean, because the functions that exceeded the limit in P03-08 and P03-10 had been split as they were written.
+> - **Export counter:** it counts top-level exported declarations, each variable declarator and local `export { … }` lists. It does not count `export … from` re-exports, so a barrel counts zero. At the end of Phase 03, 3 of 95 modules were over 15 exports: `provenance.ts` (20), `traversal.ts` (18), `capability.ts` (17). They are in `governance/export-baseline.json` with reasons. They may not grow, and the test fails when an entry becomes stale, so the list can only shrink. Splitting them was judged more churn than value today. Two of them have a natural split point in a later phase, noted in the baseline.
+> - **Context size:** the threshold is 15 modules. The largest observed context is code-intelligence with 11 (adapters: sqlite with 10). It is a report, not a gate.
 | FF-CPX-004 | Shared-kernel allow-list (C6) and the ban on `utils`/`helpers`/`common`/`misc` folders (C7) | `check-governance` | — | Yes (00) |
 | FF-CPX-005 | No `any` and no non-null `!` in `packages/core` | ESLint `@typescript-eslint/no-explicit-any`, `no-non-null-assertion` | error | Yes (00) |
 

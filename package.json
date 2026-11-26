@@ -22,6 +22,8 @@
     "lint": "eslint .",
     "depcruise": "depcruise packages --config .dependency-cruiser.cjs",
     "metrics": "depcruise packages --config .dependency-cruiser.cjs --metrics --output-type metrics",
+    "report:exports": "node scripts/count-exports.mjs",
+    "report:context-size": "node scripts/report-context-size.mjs",
     "governance": "node scripts/check-governance.mjs",
     "verify": "npm run typecheck && npm run lint && npm run depcruise && npm test && npm run governance"
   },

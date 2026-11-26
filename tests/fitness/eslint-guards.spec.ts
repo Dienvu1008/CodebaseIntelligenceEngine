@@ -35,6 +35,18 @@ describe('ESLint architecture guards', () => {
     expect(await ruleIds("import { readFileSync } from 'node:fs';\nexport const x = readFileSync;\n", RUNTIME_FILE)).toEqual([]);
   });
 
+  it('reports complexity above 15 and files above 400 lines as errors, not warnings (FF-CPX-001, P03-13)', async () => {
+    const branchy = `export function f(n: number): number {\n${Array.from({ length: 16 }, (_, i) => `  if (n === ${i}) return ${i};`).join('\n')}\n  return -1;\n}\n`;
+    const long = `${Array.from({ length: 401 }, (_, i) => `export const v${i} = ${i};`).join('\n')}\n`;
+    for (const [code, rule] of [[branchy, 'complexity'], [long, 'max-lines']] as const) {
+      const [result] = await eslint.lintText(code, { filePath: RUNTIME_FILE });
+      const finding = result?.messages.find((m) => m.ruleId === rule);
+      expect(finding?.severity, rule).toBe(2); // 2 = error
+    }
+    const fine = `export function g(n: number): number {\n${Array.from({ length: 14 }, (_, i) => `  if (n === ${i}) return ${i};`).join('\n')}\n  return -1;\n}\n`;
+    expect(await ruleIds(fine, RUNTIME_FILE)).toEqual([]); // complexity 15 is allowed
+  });
+
   it('rejects any and non-null assertions in core (FF-CPX-005)', async () => {
     const ids = await ruleIds('export const f = (x: any): number => (x as { n?: number }).n!;\n', CORE_FILE);
     expect(ids).toContain('@typescript-eslint/no-explicit-any');

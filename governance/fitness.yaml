@@ -116,12 +116,16 @@ fitness_functions:
     enforced_by: []
   # ---------------- Complexity ----------------
   - id: FF-CPX-001
-    title: God-object guard (max-lines 400, complexity 15; export-count check from Phase 03)
+    title: God-object guard (max-lines 400, complexity 15, at most 15 exports per module)
     phase: 3
     blocking: true
     status: ACTIVE
-    enforced_by: ["eslint:max-lines", "eslint:complexity"]
-    notes: ESLint severity is warn in Phases 00–02 and becomes error in Phase 03 (ratchet).
+    enforced_by: ["eslint:max-lines", "eslint:complexity", "test:tests/fitness/eslint-guards.spec.ts", "test:tests/fitness/export-count.spec.ts"]
+    notes: >
+      ESLint severity was warn in Phases 00–02 and is error since Phase 03 (P03-13); the repository was already clean.
+      The export counter (scripts/count-exports.mjs) allows at most 15 per module, with a baseline of three
+      modules in governance/export-baseline.json that may not grow and must leave the list once they are back within
+      the limit.
   - id: FF-CPX-002
     title: Coupling and instability report per context
     phase: 0
@@ -135,8 +139,12 @@ fitness_functions:
     title: Context size triggers a split review
     phase: 3
     blocking: false
-    status: PLANNED
-    enforced_by: []
+    status: ACTIVE
+    enforced_by: ["test:tests/fitness/export-count.spec.ts"]
+    notes: >
+      Report only (scripts/report-context-size.mjs). The threshold, 15 modules, was set in Phase 03 from the observed
+      sizes (largest: code-intelligence 11, sqlite 10) and is recorded with its basis in governance/context-size.json.
+      A context over it gets a split review at the next sign-off; it does not fail the build.
   - id: FF-CPX-004
     title: Shared-kernel allow-list; no utils/helpers/common/misc folders
     phase: 0

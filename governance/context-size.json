@@ -1,0 +1,9 @@
+{
+  "threshold": 15,
+  "setIn": "Phase 03 (P03-13)",
+  "basis": "Largest observed at the end of Phase 03: code-intelligence 11 modules, sqlite 10. The threshold is the observed maximum plus about a third, and equals the per-function complexity and per-module export limits so there is one number to remember. A context above it gets a split review at the next phase sign-off; it is not a build failure.",
+  "observedAtSetting": {
+    "core": { "code-intelligence": 11, "documentation": 0, "knowledge": 5, "query": 3, "shared-kernel": 9, "synchronization": 8, "workspace": 8 },
+    "adapters": { "config": 1, "fs": 4, "lang-python": 3, "lang-ts": 8, "sqlite": 10, "treesitter": 9 }
+  }
+}
