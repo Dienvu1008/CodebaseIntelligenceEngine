@@ -1,6 +1,6 @@
 # Phase 03 Sign-off: Knowledge Graph and Provenance
 
-- **Status:** **Awaiting owner acceptance.** CI must be green on the closing commit first. The agent reads CI status from the public GitHub Actions API; the owner's approval is still required before `main` moves.
+- **Status:** **Accepted** by the project owner on 2026-11-30. CI was green on all six jobs for the closing commit `2bca96e`, read from the GitHub Actions API. `main` is fast-forwarded per the branch workflow (IMPLEMENTATION_ROADMAP). The owner also decided that CIE will index files that git tracks even when a gitignore pattern matches them (Phase 04, P04-01).
 - **Branch:** `phase-03` (from `main` at `45acf3d`)
 - **Checklist:** [`governance/phase_03_checklist.yaml`](../../governance/phase_03_checklist.yaml), all 16 items done.
 - **Quality and benchmarks:** [`PHASE_03_QUALITY_REPORT.md`](PHASE_03_QUALITY_REPORT.md)
@@ -33,7 +33,7 @@
 | `3fb547f` | P03-12 and P03-13: invariant gate, complexity and size ratchets |
 | `3662a2b` | P03-14: `cie-export/3` with claims and evidence, claim storage path |
 | `c9d0834` | P03-15: SCIP comparison, benchmark re-run |
-| *closing commit* | This sign-off, the Phase 04 checklist, `phase.yaml` to 4 |
+| `2bca96e` | Closing commit: this sign-off, the Phase 04 checklist, `phase.yaml` to 4 |
 | *acceptance commit* | The status change only |
 
 ## Components delivered
