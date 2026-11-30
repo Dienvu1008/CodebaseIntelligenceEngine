@@ -1,0 +1,1345 @@
+{
+  "format": "cie-bench-result/2",
+  "createdAt": "2026-11-30T12:52:25.788Z",
+  "fixture": {
+    "id": "zod",
+    "mode": "reference",
+    "reproducible": true,
+    "pinnedCommit": "b500a2ee95134f81d74da7911d7378dd2853d042",
+    "actualCommit": "b500a2ee95134f81d74da7911d7378dd2853d042",
+    "dirty": false,
+    "stableDuringRun": true,
+    "statusBefore": "43d0e8aaafffed14",
+    "statusAfter": "43d0e8aaafffed14",
+    "tier": "small",
+    "tierBasis": "measured",
+    "manifestEntries": 741,
+    "indexedFiles": 693
+  },
+  "environment": {
+    "os": {
+      "platform": "win32",
+      "release": "10.0.26300",
+      "arch": "x64"
+    },
+    "machine": {
+      "idHash": "b4176ed995b4",
+      "cpuModel": "12th Gen Intel(R) Core(TM) i5-12400F",
+      "logicalCpus": 12,
+      "totalMemMb": 16173
+    },
+    "load": {
+      "loadavg": [
+        0,
+        0,
+        0
+      ],
+      "freeMemMb": 1796
+    },
+    "software": {
+      "node": "v24.15.0",
+      "cie": {
+        "commit": "3662a2b30981a79ac3b7d752688ec51b85688f60",
+        "dirty": false,
+        "statusHash": "960e13747dd021eb"
+      },
+      "lockfileSha256": "22fdf491c7d6145b3a725e109f221b35e587d600e24ac8eaf03e9dada5436abd"
+    },
+    "notes": {
+      "disk": "not captured automatically: record it with --note if relevant",
+      "osFileCache": "not controlled: cold runs start a fresh process and an empty state dir, but the OS page cache may be warm"
+    }
+  },
+  "note": "Phase 03 re-run (P03-15); Ollama not running; free RAM about 2 GB",
+  "repetitions": 5,
+  "scenarios": {
+    "B-01": {
+      "samples": [
+        {
+          "wallMs": 16305.288,
+          "inProcessMs": 15006.973,
+          "stagesMs": {
+            "lease-acquired": 140.296,
+            "recovered": 140.635,
+            "revision-begun": 142.315,
+            "enumerated": 1276.847,
+            "extracted": 3514.684,
+            "resolved": 10058.226,
+            "staged": 13573.209,
+            "validating": 13592.061,
+            "published": 14978.745
+          },
+          "maxRssKb": 891928,
+          "work": {
+            "files": {
+              "inserted": 741,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "structure": {
+              "inserted": 115,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "graph": {
+              "nodes": {
+                "inserted": 12532,
+                "closed": 0,
+                "unchanged": 0
+              },
+              "edges": {
+                "inserted": 43234,
+                "closed": 0,
+                "unchanged": 0
+              }
+            },
+            "code": {
+              "extractedFiles": 523,
+              "symbols": 7059,
+              "nodes": 12532,
+              "edges": 43234,
+              "skipped": 0,
+              "diagnostics": 21
+            },
+            "ignored": 2,
+            "unrepresentable": 0
+          },
+          "manifestHash": "sha256:89ac29628644620887cc3fa6c171e4d7a2e6b41b043d329707078b20a4f58574",
+          "exportSha256": "sha256:0e001fa44074f324993137280319ab1fc953fc2f1481dc2afe536e47fd47db46",
+          "storeBytes": {
+            "index.db": 54509568,
+            "index.db-wal": 0,
+            "state.db": 28672
+          }
+        },
+        {
+          "wallMs": 14272.891,
+          "inProcessMs": 13841.27,
+          "stagesMs": {
+            "lease-acquired": 136.59,
+            "recovered": 136.941,
+            "revision-begun": 143.718,
+            "enumerated": 948.651,
+            "extracted": 3410.647,
+            "resolved": 10160.582,
+            "staged": 12623.9,
+            "validating": 12625.412,
+            "published": 13839.678
+          },
+          "maxRssKb": 909604,
+          "work": {
+            "files": {
+              "inserted": 741,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "structure": {
+              "inserted": 115,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "graph": {
+              "nodes": {
+                "inserted": 12532,
+                "closed": 0,
+                "unchanged": 0
+              },
+              "edges": {
+                "inserted": 43234,
+                "closed": 0,
+                "unchanged": 0
+              }
+            },
+            "code": {
+              "extractedFiles": 523,
+              "symbols": 7059,
+              "nodes": 12532,
+              "edges": 43234,
+              "skipped": 0,
+              "diagnostics": 21
+            },
+            "ignored": 2,
+            "unrepresentable": 0
+          },
+          "manifestHash": "sha256:89ac29628644620887cc3fa6c171e4d7a2e6b41b043d329707078b20a4f58574",
+          "exportSha256": "sha256:0e001fa44074f324993137280319ab1fc953fc2f1481dc2afe536e47fd47db46",
+          "storeBytes": {
+            "index.db": 54509568,
+            "index.db-wal": 0,
+            "state.db": 28672
+          }
+        },
+        {
+          "wallMs": 16858.503,
+          "inProcessMs": 16440.543,
+          "stagesMs": {
+            "lease-acquired": 143.156,
+            "recovered": 143.487,
+            "revision-begun": 148.182,
+            "enumerated": 934.667,
+            "extracted": 3233.982,
+            "resolved": 9924.483,
+            "staged": 15065.301,
+            "validating": 15079.399,
+            "published": 16436.858
+          },
+          "maxRssKb": 875724,
+          "work": {
+            "files": {
+              "inserted": 741,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "structure": {
+              "inserted": 115,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "graph": {
+              "nodes": {
+                "inserted": 12532,
+                "closed": 0,
+                "unchanged": 0
+              },
+              "edges": {
+                "inserted": 43234,
+                "closed": 0,
+                "unchanged": 0
+              }
+            },
+            "code": {
+              "extractedFiles": 523,
+              "symbols": 7059,
+              "nodes": 12532,
+              "edges": 43234,
+              "skipped": 0,
+              "diagnostics": 21
+            },
+            "ignored": 2,
+            "unrepresentable": 0
+          },
+          "manifestHash": "sha256:89ac29628644620887cc3fa6c171e4d7a2e6b41b043d329707078b20a4f58574",
+          "exportSha256": "sha256:0e001fa44074f324993137280319ab1fc953fc2f1481dc2afe536e47fd47db46",
+          "storeBytes": {
+            "index.db": 54509568,
+            "index.db-wal": 0,
+            "state.db": 28672
+          }
+        },
+        {
+          "wallMs": 15685.676,
+          "inProcessMs": 15113.812,
+          "stagesMs": {
+            "lease-acquired": 126.474,
+            "recovered": 126.792,
+            "revision-begun": 128.368,
+            "enumerated": 863.132,
+            "extracted": 3030.258,
+            "resolved": 8935.751,
+            "staged": 13823.381,
+            "validating": 13843.328,
+            "published": 15017.203
+          },
+          "maxRssKb": 919408,
+          "work": {
+            "files": {
+              "inserted": 741,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "structure": {
+              "inserted": 115,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "graph": {
+              "nodes": {
+                "inserted": 12532,
+                "closed": 0,
+                "unchanged": 0
+              },
+              "edges": {
+                "inserted": 43234,
+                "closed": 0,
+                "unchanged": 0
+              }
+            },
+            "code": {
+              "extractedFiles": 523,
+              "symbols": 7059,
+              "nodes": 12532,
+              "edges": 43234,
+              "skipped": 0,
+              "diagnostics": 21
+            },
+            "ignored": 2,
+            "unrepresentable": 0
+          },
+          "manifestHash": "sha256:89ac29628644620887cc3fa6c171e4d7a2e6b41b043d329707078b20a4f58574",
+          "exportSha256": "sha256:0e001fa44074f324993137280319ab1fc953fc2f1481dc2afe536e47fd47db46",
+          "storeBytes": {
+            "index.db": 54509568,
+            "index.db-wal": 0,
+            "state.db": 28672
+          }
+        },
+        {
+          "wallMs": 14645.814,
+          "inProcessMs": 13764.906,
+          "stagesMs": {
+            "lease-acquired": 142.536,
+            "recovered": 143.024,
+            "revision-begun": 145.103,
+            "enumerated": 985.925,
+            "extracted": 3541.897,
+            "resolved": 9584.87,
+            "staged": 12542.329,
+            "validating": 12543.846,
+            "published": 13762.844
+          },
+          "maxRssKb": 889340,
+          "work": {
+            "files": {
+              "inserted": 741,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "structure": {
+              "inserted": 115,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "graph": {
+              "nodes": {
+                "inserted": 12532,
+                "closed": 0,
+                "unchanged": 0
+              },
+              "edges": {
+                "inserted": 43234,
+                "closed": 0,
+                "unchanged": 0
+              }
+            },
+            "code": {
+              "extractedFiles": 523,
+              "symbols": 7059,
+              "nodes": 12532,
+              "edges": 43234,
+              "skipped": 0,
+              "diagnostics": 21
+            },
+            "ignored": 2,
+            "unrepresentable": 0
+          },
+          "manifestHash": "sha256:89ac29628644620887cc3fa6c171e4d7a2e6b41b043d329707078b20a4f58574",
+          "exportSha256": "sha256:0e001fa44074f324993137280319ab1fc953fc2f1481dc2afe536e47fd47db46",
+          "storeBytes": {
+            "index.db": 54509568,
+            "index.db-wal": 0,
+            "state.db": 28672
+          }
+        }
+      ],
+      "summary": {
+        "wallMs": {
+          "n": 5,
+          "median": 15685.676,
+          "p95": 16858.503,
+          "min": 14272.891,
+          "max": 16858.503,
+          "mean": 15553.634,
+          "stdev": 1089.672,
+          "cv": 0.07
+        },
+        "inProcessMs": {
+          "n": 5,
+          "median": 15006.973,
+          "p95": 16440.543,
+          "min": 13764.906,
+          "max": 16440.543,
+          "mean": 14833.501,
+          "stdev": 1097.459,
+          "cv": 0.074
+        },
+        "maxRssKb": {
+          "n": 5,
+          "median": 891928,
+          "p95": 919408,
+          "min": 875724,
+          "max": 919408,
+          "mean": 897200.8,
+          "stdev": 17304.961,
+          "cv": 0.019
+        }
+      },
+      "deterministic": true
+    },
+    "B-02": {
+      "samples": [
+        {
+          "wallMs": 15485.779,
+          "inProcessMs": 15072.649,
+          "stagesMs": {
+            "lease-acquired": 136.056,
+            "recovered": 136.376,
+            "revision-begun": 138.141,
+            "enumerated": 892.007,
+            "extracted": 3091.296,
+            "resolved": 8925.663,
+            "staged": 13829.79,
+            "validating": 13833.529,
+            "published": 15054.366
+          },
+          "maxRssKb": 904732,
+          "work": {
+            "files": {
+              "inserted": 741,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "structure": {
+              "inserted": 115,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "graph": {
+              "nodes": {
+                "inserted": 12532,
+                "closed": 0,
+                "unchanged": 0
+              },
+              "edges": {
+                "inserted": 43234,
+                "closed": 0,
+                "unchanged": 0
+              }
+            },
+            "code": {
+              "extractedFiles": 523,
+              "symbols": 7059,
+              "nodes": 12532,
+              "edges": 43234,
+              "skipped": 0,
+              "diagnostics": 21
+            },
+            "ignored": 2,
+            "unrepresentable": 0
+          },
+          "manifestHash": "sha256:89ac29628644620887cc3fa6c171e4d7a2e6b41b043d329707078b20a4f58574",
+          "exportSha256": "sha256:0e001fa44074f324993137280319ab1fc953fc2f1481dc2afe536e47fd47db46",
+          "storeBytes": {
+            "index.db": 54509568,
+            "index.db-wal": 0,
+            "state.db": 28672
+          }
+        },
+        {
+          "wallMs": 13526.563,
+          "inProcessMs": 13169.256,
+          "stagesMs": {
+            "lease-acquired": 141.872,
+            "recovered": 142.179,
+            "revision-begun": 143.973,
+            "enumerated": 1040.451,
+            "extracted": 3526.844,
+            "resolved": 9631.499,
+            "staged": 11963.504,
+            "validating": 11964.784,
+            "published": 13167.585
+          },
+          "maxRssKb": 902188,
+          "work": {
+            "files": {
+              "inserted": 741,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "structure": {
+              "inserted": 115,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "graph": {
+              "nodes": {
+                "inserted": 12532,
+                "closed": 0,
+                "unchanged": 0
+              },
+              "edges": {
+                "inserted": 43234,
+                "closed": 0,
+                "unchanged": 0
+              }
+            },
+            "code": {
+              "extractedFiles": 523,
+              "symbols": 7059,
+              "nodes": 12532,
+              "edges": 43234,
+              "skipped": 0,
+              "diagnostics": 21
+            },
+            "ignored": 2,
+            "unrepresentable": 0
+          },
+          "manifestHash": "sha256:89ac29628644620887cc3fa6c171e4d7a2e6b41b043d329707078b20a4f58574",
+          "exportSha256": "sha256:0e001fa44074f324993137280319ab1fc953fc2f1481dc2afe536e47fd47db46",
+          "storeBytes": {
+            "index.db": 54509568,
+            "index.db-wal": 0,
+            "state.db": 28672
+          }
+        },
+        {
+          "wallMs": 13977.993,
+          "inProcessMs": 13650.424,
+          "stagesMs": {
+            "lease-acquired": 134.848,
+            "recovered": 135.148,
+            "revision-begun": 137.176,
+            "enumerated": 892.33,
+            "extracted": 3121.204,
+            "resolved": 9178.227,
+            "staged": 12385.161,
+            "validating": 12394.682,
+            "published": 13648.121
+          },
+          "maxRssKb": 889216,
+          "work": {
+            "files": {
+              "inserted": 741,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "structure": {
+              "inserted": 115,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "graph": {
+              "nodes": {
+                "inserted": 12532,
+                "closed": 0,
+                "unchanged": 0
+              },
+              "edges": {
+                "inserted": 43234,
+                "closed": 0,
+                "unchanged": 0
+              }
+            },
+            "code": {
+              "extractedFiles": 523,
+              "symbols": 7059,
+              "nodes": 12532,
+              "edges": 43234,
+              "skipped": 0,
+              "diagnostics": 21
+            },
+            "ignored": 2,
+            "unrepresentable": 0
+          },
+          "manifestHash": "sha256:89ac29628644620887cc3fa6c171e4d7a2e6b41b043d329707078b20a4f58574",
+          "exportSha256": "sha256:0e001fa44074f324993137280319ab1fc953fc2f1481dc2afe536e47fd47db46",
+          "storeBytes": {
+            "index.db": 54509568,
+            "index.db-wal": 0,
+            "state.db": 28672
+          }
+        },
+        {
+          "wallMs": 13067.426,
+          "inProcessMs": 12652.356,
+          "stagesMs": {
+            "lease-acquired": 127.102,
+            "recovered": 127.421,
+            "revision-begun": 128.983,
+            "enumerated": 883.737,
+            "extracted": 3110.909,
+            "resolved": 8771.194,
+            "staged": 11427.545,
+            "validating": 11434.93,
+            "published": 12649.998
+          },
+          "maxRssKb": 884420,
+          "work": {
+            "files": {
+              "inserted": 741,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "structure": {
+              "inserted": 115,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "graph": {
+              "nodes": {
+                "inserted": 12532,
+                "closed": 0,
+                "unchanged": 0
+              },
+              "edges": {
+                "inserted": 43234,
+                "closed": 0,
+                "unchanged": 0
+              }
+            },
+            "code": {
+              "extractedFiles": 523,
+              "symbols": 7059,
+              "nodes": 12532,
+              "edges": 43234,
+              "skipped": 0,
+              "diagnostics": 21
+            },
+            "ignored": 2,
+            "unrepresentable": 0
+          },
+          "manifestHash": "sha256:89ac29628644620887cc3fa6c171e4d7a2e6b41b043d329707078b20a4f58574",
+          "exportSha256": "sha256:0e001fa44074f324993137280319ab1fc953fc2f1481dc2afe536e47fd47db46",
+          "storeBytes": {
+            "index.db": 54509568,
+            "index.db-wal": 0,
+            "state.db": 28672
+          }
+        },
+        {
+          "wallMs": 12396.474,
+          "inProcessMs": 12083.099,
+          "stagesMs": {
+            "lease-acquired": 127.89,
+            "recovered": 128.185,
+            "revision-begun": 129.862,
+            "enumerated": 803.299,
+            "extracted": 2862.483,
+            "resolved": 8371.001,
+            "staged": 10791.859,
+            "validating": 10793.295,
+            "published": 12081.396
+          },
+          "maxRssKb": 909484,
+          "work": {
+            "files": {
+              "inserted": 741,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "structure": {
+              "inserted": 115,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "graph": {
+              "nodes": {
+                "inserted": 12532,
+                "closed": 0,
+                "unchanged": 0
+              },
+              "edges": {
+                "inserted": 43234,
+                "closed": 0,
+                "unchanged": 0
+              }
+            },
+            "code": {
+              "extractedFiles": 523,
+              "symbols": 7059,
+              "nodes": 12532,
+              "edges": 43234,
+              "skipped": 0,
+              "diagnostics": 21
+            },
+            "ignored": 2,
+            "unrepresentable": 0
+          },
+          "manifestHash": "sha256:89ac29628644620887cc3fa6c171e4d7a2e6b41b043d329707078b20a4f58574",
+          "exportSha256": "sha256:0e001fa44074f324993137280319ab1fc953fc2f1481dc2afe536e47fd47db46",
+          "storeBytes": {
+            "index.db": 54509568,
+            "index.db-wal": 0,
+            "state.db": 28672
+          }
+        }
+      ],
+      "summary": {
+        "wallMs": {
+          "n": 5,
+          "median": 13526.563,
+          "p95": 15485.779,
+          "min": 12396.474,
+          "max": 15485.779,
+          "mean": 13690.847,
+          "stdev": 1161.387,
+          "cv": 0.085
+        },
+        "inProcessMs": {
+          "n": 5,
+          "median": 13169.256,
+          "p95": 15072.649,
+          "min": 12083.099,
+          "max": 15072.649,
+          "mean": 13325.557,
+          "stdev": 1137.893,
+          "cv": 0.085
+        },
+        "maxRssKb": {
+          "n": 5,
+          "median": 902188,
+          "p95": 909484,
+          "min": 884420,
+          "max": 909484,
+          "mean": 898008,
+          "stdev": 10680.779,
+          "cv": 0.012
+        }
+      },
+      "deterministic": true
+    },
+    "B-10": {
+      "samples": [
+        {
+          "wallMs": 11007.849,
+          "inProcessMs": 10569.346,
+          "stagesMs": {
+            "lease-acquired": 134.699,
+            "recovered": 137.883,
+            "revision-begun": 139.368,
+            "enumerated": 849.226,
+            "extracted": 2975.159,
+            "resolved": 8933.639,
+            "staged": 9331.304,
+            "validating": 9331.707,
+            "published": 10567.895
+          },
+          "maxRssKb": 969460,
+          "work": {
+            "files": {
+              "inserted": 0,
+              "closed": 0,
+              "unchanged": 741
+            },
+            "structure": {
+              "inserted": 0,
+              "closed": 0,
+              "unchanged": 115
+            },
+            "graph": {
+              "nodes": {
+                "inserted": 0,
+                "closed": 0,
+                "unchanged": 12532
+              },
+              "edges": {
+                "inserted": 0,
+                "closed": 0,
+                "unchanged": 43234
+              }
+            },
+            "code": {
+              "extractedFiles": 523,
+              "symbols": 7059,
+              "nodes": 12532,
+              "edges": 43234,
+              "skipped": 0,
+              "diagnostics": 21
+            },
+            "ignored": 2,
+            "unrepresentable": 0
+          },
+          "manifestHash": "sha256:89ac29628644620887cc3fa6c171e4d7a2e6b41b043d329707078b20a4f58574",
+          "exportSha256": "sha256:2d8ca320ab386f1cdfe1a3093307696220fd583728bf16723fc2f093ba2bb05f",
+          "storeBytes": {
+            "index.db": 54509568,
+            "index.db-wal": 0,
+            "state.db": 28672
+          }
+        },
+        {
+          "wallMs": 11222.341,
+          "inProcessMs": 10770.389,
+          "stagesMs": {
+            "lease-acquired": 198.862,
+            "recovered": 202.533,
+            "revision-begun": 204.531,
+            "enumerated": 986.167,
+            "extracted": 3225.077,
+            "resolved": 9119.908,
+            "staged": 9530.112,
+            "validating": 9530.576,
+            "published": 10769.042
+          },
+          "maxRssKb": 938196,
+          "work": {
+            "files": {
+              "inserted": 0,
+              "closed": 0,
+              "unchanged": 741
+            },
+            "structure": {
+              "inserted": 0,
+              "closed": 0,
+              "unchanged": 115
+            },
+            "graph": {
+              "nodes": {
+                "inserted": 0,
+                "closed": 0,
+                "unchanged": 12532
+              },
+              "edges": {
+                "inserted": 0,
+                "closed": 0,
+                "unchanged": 43234
+              }
+            },
+            "code": {
+              "extractedFiles": 523,
+              "symbols": 7059,
+              "nodes": 12532,
+              "edges": 43234,
+              "skipped": 0,
+              "diagnostics": 21
+            },
+            "ignored": 2,
+            "unrepresentable": 0
+          },
+          "manifestHash": "sha256:89ac29628644620887cc3fa6c171e4d7a2e6b41b043d329707078b20a4f58574",
+          "exportSha256": "sha256:2d8ca320ab386f1cdfe1a3093307696220fd583728bf16723fc2f093ba2bb05f",
+          "storeBytes": {
+            "index.db": 54509568,
+            "index.db-wal": 0,
+            "state.db": 28672
+          }
+        },
+        {
+          "wallMs": 15827.759,
+          "inProcessMs": 15249.58,
+          "stagesMs": {
+            "lease-acquired": 158.279,
+            "recovered": 166.353,
+            "revision-begun": 168.303,
+            "enumerated": 1386.023,
+            "extracted": 4335.599,
+            "resolved": 13008.228,
+            "staged": 13504.087,
+            "validating": 13504.654,
+            "published": 15248.05
+          },
+          "maxRssKb": 938696,
+          "work": {
+            "files": {
+              "inserted": 0,
+              "closed": 0,
+              "unchanged": 741
+            },
+            "structure": {
+              "inserted": 0,
+              "closed": 0,
+              "unchanged": 115
+            },
+            "graph": {
+              "nodes": {
+                "inserted": 0,
+                "closed": 0,
+                "unchanged": 12532
+              },
+              "edges": {
+                "inserted": 0,
+                "closed": 0,
+                "unchanged": 43234
+              }
+            },
+            "code": {
+              "extractedFiles": 523,
+              "symbols": 7059,
+              "nodes": 12532,
+              "edges": 43234,
+              "skipped": 0,
+              "diagnostics": 21
+            },
+            "ignored": 2,
+            "unrepresentable": 0
+          },
+          "manifestHash": "sha256:89ac29628644620887cc3fa6c171e4d7a2e6b41b043d329707078b20a4f58574",
+          "exportSha256": "sha256:2d8ca320ab386f1cdfe1a3093307696220fd583728bf16723fc2f093ba2bb05f",
+          "storeBytes": {
+            "index.db": 54509568,
+            "index.db-wal": 0,
+            "state.db": 28672
+          }
+        },
+        {
+          "wallMs": 12215.464,
+          "inProcessMs": 11756.57,
+          "stagesMs": {
+            "lease-acquired": 142.718,
+            "recovered": 146.258,
+            "revision-begun": 148.047,
+            "enumerated": 996.234,
+            "extracted": 3562.45,
+            "resolved": 10199.649,
+            "staged": 10599.111,
+            "validating": 10599.573,
+            "published": 11750.501
+          },
+          "maxRssKb": 889852,
+          "work": {
+            "files": {
+              "inserted": 0,
+              "closed": 0,
+              "unchanged": 741
+            },
+            "structure": {
+              "inserted": 0,
+              "closed": 0,
+              "unchanged": 115
+            },
+            "graph": {
+              "nodes": {
+                "inserted": 0,
+                "closed": 0,
+                "unchanged": 12532
+              },
+              "edges": {
+                "inserted": 0,
+                "closed": 0,
+                "unchanged": 43234
+              }
+            },
+            "code": {
+              "extractedFiles": 523,
+              "symbols": 7059,
+              "nodes": 12532,
+              "edges": 43234,
+              "skipped": 0,
+              "diagnostics": 21
+            },
+            "ignored": 2,
+            "unrepresentable": 0
+          },
+          "manifestHash": "sha256:89ac29628644620887cc3fa6c171e4d7a2e6b41b043d329707078b20a4f58574",
+          "exportSha256": "sha256:2d8ca320ab386f1cdfe1a3093307696220fd583728bf16723fc2f093ba2bb05f",
+          "storeBytes": {
+            "index.db": 54509568,
+            "index.db-wal": 0,
+            "state.db": 28672
+          }
+        },
+        {
+          "wallMs": 14032.753,
+          "inProcessMs": 13435.92,
+          "stagesMs": {
+            "lease-acquired": 164.292,
+            "recovered": 169.034,
+            "revision-begun": 171.219,
+            "enumerated": 1148.852,
+            "extracted": 3938.651,
+            "resolved": 11726.27,
+            "staged": 12136.145,
+            "validating": 12136.671,
+            "published": 13404.038
+          },
+          "maxRssKb": 893828,
+          "work": {
+            "files": {
+              "inserted": 0,
+              "closed": 0,
+              "unchanged": 741
+            },
+            "structure": {
+              "inserted": 0,
+              "closed": 0,
+              "unchanged": 115
+            },
+            "graph": {
+              "nodes": {
+                "inserted": 0,
+                "closed": 0,
+                "unchanged": 12532
+              },
+              "edges": {
+                "inserted": 0,
+                "closed": 0,
+                "unchanged": 43234
+              }
+            },
+            "code": {
+              "extractedFiles": 523,
+              "symbols": 7059,
+              "nodes": 12532,
+              "edges": 43234,
+              "skipped": 0,
+              "diagnostics": 21
+            },
+            "ignored": 2,
+            "unrepresentable": 0
+          },
+          "manifestHash": "sha256:89ac29628644620887cc3fa6c171e4d7a2e6b41b043d329707078b20a4f58574",
+          "exportSha256": "sha256:2d8ca320ab386f1cdfe1a3093307696220fd583728bf16723fc2f093ba2bb05f",
+          "storeBytes": {
+            "index.db": 54509568,
+            "index.db-wal": 0,
+            "state.db": 28672
+          }
+        }
+      ],
+      "summary": {
+        "wallMs": {
+          "n": 5,
+          "median": 12215.464,
+          "p95": 15827.759,
+          "min": 11007.849,
+          "max": 15827.759,
+          "mean": 12861.233,
+          "stdev": 2043.939,
+          "cv": 0.159
+        },
+        "inProcessMs": {
+          "n": 5,
+          "median": 11756.57,
+          "p95": 15249.58,
+          "min": 10569.346,
+          "max": 15249.58,
+          "mean": 12356.361,
+          "stdev": 1975.136,
+          "cv": 0.16
+        },
+        "maxRssKb": {
+          "n": 5,
+          "median": 938196,
+          "p95": 969460,
+          "min": 889852,
+          "max": 969460,
+          "mean": 926006.4,
+          "stdev": 33691.311,
+          "cv": 0.036
+        }
+      },
+      "deterministic": true
+    },
+    "B-11": {
+      "samples": [
+        {
+          "wallMs": 30194.632,
+          "inProcessMs": 29755.774,
+          "stagesMs": {
+            "lease-acquired": 160.024,
+            "recovered": 160.359,
+            "revision-begun": 164.172,
+            "enumerated": 883.413,
+            "extracted": 3113.259,
+            "resolved": 10296.871,
+            "staged": 27285.406,
+            "validating": 27297.171,
+            "published": 29749.961
+          },
+          "maxRssKb": 853540,
+          "work": {
+            "files": {
+              "inserted": 741,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "structure": {
+              "inserted": 115,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "graph": {
+              "nodes": {
+                "inserted": 12532,
+                "closed": 0,
+                "unchanged": 0
+              },
+              "edges": {
+                "inserted": 43234,
+                "closed": 0,
+                "unchanged": 0
+              }
+            },
+            "code": {
+              "extractedFiles": 523,
+              "symbols": 7059,
+              "nodes": 12532,
+              "edges": 43234,
+              "skipped": 0,
+              "diagnostics": 21
+            },
+            "ignored": 2,
+            "unrepresentable": 0
+          },
+          "manifestHash": "sha256:89ac29628644620887cc3fa6c171e4d7a2e6b41b043d329707078b20a4f58574",
+          "exportSha256": "sha256:0e001fa44074f324993137280319ab1fc953fc2f1481dc2afe536e47fd47db46",
+          "storeBytes": {
+            "index.db": 54509568,
+            "index.db-wal": 0,
+            "state.db": 28672
+          }
+        },
+        {
+          "wallMs": 17153.457,
+          "inProcessMs": 16458.472,
+          "stagesMs": {
+            "lease-acquired": 272.302,
+            "recovered": 272.607,
+            "revision-begun": 515.519,
+            "enumerated": 2493.045,
+            "extracted": 5046.456,
+            "resolved": 11235.508,
+            "staged": 15224.174,
+            "validating": 15230.284,
+            "published": 16456.551
+          },
+          "maxRssKb": 901544,
+          "work": {
+            "files": {
+              "inserted": 741,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "structure": {
+              "inserted": 115,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "graph": {
+              "nodes": {
+                "inserted": 12532,
+                "closed": 0,
+                "unchanged": 0
+              },
+              "edges": {
+                "inserted": 43234,
+                "closed": 0,
+                "unchanged": 0
+              }
+            },
+            "code": {
+              "extractedFiles": 523,
+              "symbols": 7059,
+              "nodes": 12532,
+              "edges": 43234,
+              "skipped": 0,
+              "diagnostics": 21
+            },
+            "ignored": 2,
+            "unrepresentable": 0
+          },
+          "manifestHash": "sha256:89ac29628644620887cc3fa6c171e4d7a2e6b41b043d329707078b20a4f58574",
+          "exportSha256": "sha256:0e001fa44074f324993137280319ab1fc953fc2f1481dc2afe536e47fd47db46",
+          "storeBytes": {
+            "index.db": 54509568,
+            "index.db-wal": 0,
+            "state.db": 28672
+          }
+        },
+        {
+          "wallMs": 21579.225,
+          "inProcessMs": 21058.586,
+          "stagesMs": {
+            "lease-acquired": 153.636,
+            "recovered": 153.985,
+            "revision-begun": 166.551,
+            "enumerated": 2445.944,
+            "extracted": 5061.421,
+            "resolved": 12783.251,
+            "staged": 19406.14,
+            "validating": 19420.632,
+            "published": 21046.173
+          },
+          "maxRssKb": 883164,
+          "work": {
+            "files": {
+              "inserted": 741,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "structure": {
+              "inserted": 115,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "graph": {
+              "nodes": {
+                "inserted": 12532,
+                "closed": 0,
+                "unchanged": 0
+              },
+              "edges": {
+                "inserted": 43234,
+                "closed": 0,
+                "unchanged": 0
+              }
+            },
+            "code": {
+              "extractedFiles": 523,
+              "symbols": 7059,
+              "nodes": 12532,
+              "edges": 43234,
+              "skipped": 0,
+              "diagnostics": 21
+            },
+            "ignored": 2,
+            "unrepresentable": 0
+          },
+          "manifestHash": "sha256:89ac29628644620887cc3fa6c171e4d7a2e6b41b043d329707078b20a4f58574",
+          "exportSha256": "sha256:0e001fa44074f324993137280319ab1fc953fc2f1481dc2afe536e47fd47db46",
+          "storeBytes": {
+            "index.db": 54509568,
+            "index.db-wal": 0,
+            "state.db": 28672
+          }
+        },
+        {
+          "wallMs": 18964.079,
+          "inProcessMs": 18128.639,
+          "stagesMs": {
+            "lease-acquired": 140.581,
+            "recovered": 140.952,
+            "revision-begun": 144.771,
+            "enumerated": 969.204,
+            "extracted": 3350.43,
+            "resolved": 9587.632,
+            "staged": 16265.503,
+            "validating": 16294.301,
+            "published": 17771.909
+          },
+          "maxRssKb": 880268,
+          "work": {
+            "files": {
+              "inserted": 741,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "structure": {
+              "inserted": 115,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "graph": {
+              "nodes": {
+                "inserted": 12532,
+                "closed": 0,
+                "unchanged": 0
+              },
+              "edges": {
+                "inserted": 43234,
+                "closed": 0,
+                "unchanged": 0
+              }
+            },
+            "code": {
+              "extractedFiles": 523,
+              "symbols": 7059,
+              "nodes": 12532,
+              "edges": 43234,
+              "skipped": 0,
+              "diagnostics": 21
+            },
+            "ignored": 2,
+            "unrepresentable": 0
+          },
+          "manifestHash": "sha256:89ac29628644620887cc3fa6c171e4d7a2e6b41b043d329707078b20a4f58574",
+          "exportSha256": "sha256:0e001fa44074f324993137280319ab1fc953fc2f1481dc2afe536e47fd47db46",
+          "storeBytes": {
+            "index.db": 54509568,
+            "index.db-wal": 0,
+            "state.db": 28672
+          }
+        },
+        {
+          "wallMs": 16527.681,
+          "inProcessMs": 16157.872,
+          "stagesMs": {
+            "lease-acquired": 144.115,
+            "recovered": 144.455,
+            "revision-begun": 151.157,
+            "enumerated": 981.06,
+            "extracted": 3346.274,
+            "resolved": 10426.313,
+            "staged": 14406.449,
+            "validating": 14493.316,
+            "published": 16155.832
+          },
+          "maxRssKb": 949356,
+          "work": {
+            "files": {
+              "inserted": 741,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "structure": {
+              "inserted": 115,
+              "closed": 0,
+              "unchanged": 0
+            },
+            "graph": {
+              "nodes": {
+                "inserted": 12532,
+                "closed": 0,
+                "unchanged": 0
+              },
+              "edges": {
+                "inserted": 43234,
+                "closed": 0,
+                "unchanged": 0
+              }
+            },
+            "code": {
+              "extractedFiles": 523,
+              "symbols": 7059,
+              "nodes": 12532,
+              "edges": 43234,
+              "skipped": 0,
+              "diagnostics": 21
+            },
+            "ignored": 2,
+            "unrepresentable": 0
+          },
+          "manifestHash": "sha256:89ac29628644620887cc3fa6c171e4d7a2e6b41b043d329707078b20a4f58574",
+          "exportSha256": "sha256:0e001fa44074f324993137280319ab1fc953fc2f1481dc2afe536e47fd47db46",
+          "storeBytes": {
+            "index.db": 54509568,
+            "index.db-wal": 0,
+            "state.db": 28672
+          }
+        }
+      ],
+      "summary": {
+        "wallMs": {
+          "n": 5,
+          "median": 18964.079,
+          "p95": 30194.632,
+          "min": 16527.681,
+          "max": 30194.632,
+          "mean": 20883.815,
+          "stdev": 5562.189,
+          "cv": 0.266
+        },
+        "inProcessMs": {
+          "n": 5,
+          "median": 18128.639,
+          "p95": 29755.774,
+          "min": 16157.872,
+          "max": 29755.774,
+          "mean": 20311.869,
+          "stdev": 5626.184,
+          "cv": 0.277
+        },
+        "maxRssKb": {
+          "n": 5,
+          "median": 883164,
+          "p95": 949356,
+          "min": 853540,
+          "max": 949356,
+          "mean": 893574.4,
+          "stdev": 35578.404,
+          "cv": 0.04
+        }
+      },
+      "deterministic": true
+    }
+  }
+}

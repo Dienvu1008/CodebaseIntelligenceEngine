@@ -91,7 +91,9 @@ items:
     check: "tests/cross-platform/export-golden.spec.ts; EXPORT_FORMAT.md"
   - id: P03-15
     title: "Reference and call precision/recall: TS vs scip-typescript, Python vs scip-python (indexes generated offline, never in required CI); benchmarks re-run (no thresholds)"
-    status: pending
+    status: done
+    results: "docs/phases/PHASE_03_QUALITY_REPORT.md; benchmarks/results/2026-11-30-3662a2b3-scip-quality{,-golden}.json and 2026-11-30-3662a2b3-b4176ed995b4-{zod,requests,codeforge-v2,codeforge-v2-worktree}.json (benchmarks on a clean tree, Ollama off, free RAM 1.5-1.8 GB). Oracles scip-typescript 0.6.2 and scip-python 0.6.8 (the latter needed a one-expression Windows patch in the scratch copy, disclosed in the report). Golden: TypeScript fixtures R 1 / P 1; Python misses are member accesses, an aliased import and a local call. Zod R 0.611 (0.685 by name) P 0.978; CodeForge-v2 R 0.776 P 0.979; Requests R 0.476 P 0.979. Call sites confirmed by an oracle occurrence: Zod 3728/4311, CodeForge-v2 1956/1962, Requests 160/167 (call recall is not measurable, SCIP has no call role). B-02 warm in-process medians Phase 02 to Phase 03: Zod 3.9 s to 13.2 s (peak RSS 236 to 881 MB), CodeForge-v2 3.4 s to 9.0 s, Requests 0.65 s to 1.0 s; all deterministic. No thresholds."
+    notes: "Finding: gitignore rules are applied to git-tracked files, so Zod's packages/zod/package.json is not indexed and the self-reference import 'zod/v3' resolves to an external package (3737 unresolved calls; 347 when the rule is removed in a scratch copy). Not fixed: it changes the Phase 01 manifest rules, so it is an owner decision. Real lang-ts gaps recorded, not fixed: property uses on union types, and object-literal keys typed by a declared type. The cost of the Phase 03 stages was measured but not attributed (no CPU profile)."
     check: "quality report plus benchmarks/results"
   - id: P03-16
     title: docs/phases/PHASE_03_SIGNOFF.md written with evidence, deferred items and self-review

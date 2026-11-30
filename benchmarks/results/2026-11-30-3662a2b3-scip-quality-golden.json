@@ -1,0 +1,423 @@
+{
+  "format": "cie-scip-quality/1",
+  "createdAt": "2026-11-30T13:10:32.690Z",
+  "cie": {
+    "commit": "3662a2b30981a79ac3b7d752688ec51b85688f60",
+    "dirty": true
+  },
+  "tools": {
+    "scipPythonWindowsPatch": true
+  },
+  "entries": [
+    {
+      "id": "ts-basic",
+      "language": "ts",
+      "tool": "@sourcegraph/scip-typescript@0.6.2",
+      "toolSeconds": 1.314,
+      "files": {
+        "cieWithSymbols": 4,
+        "oracleIndexed": 4,
+        "compared": 4
+      },
+      "scip": {
+        "mappedDefinitions": 24,
+        "constructorsNormalizedToClass": 1,
+        "occurrencePairs": 25,
+        "unmappedOccurrences": 32,
+        "moduleLevelOccurrencesExcluded": 7
+      },
+      "cie": {
+        "relationPairs": 30,
+        "byType": {
+          "calls": 6,
+          "references": 11,
+          "references_type": 13
+        },
+        "callSites": 6,
+        "moduleLevelEdgesExcluded": 0,
+        "unresolvedCalls": 0
+      },
+      "references": {
+        "expected": 23,
+        "actual": 23,
+        "matched": 23,
+        "precision": 1,
+        "recall": 1,
+        "missingByCause": {},
+        "missingSample": [],
+        "extraSample": []
+      },
+      "referencesByName": {
+        "note": "same comparison with symbol ids reduced to file+name (no kind, no overload suffix)",
+        "expected": 21,
+        "actual": 21,
+        "matched": 21,
+        "precision": 1,
+        "recall": 1,
+        "missingByCause": {},
+        "missingSample": [],
+        "extraSample": []
+      },
+      "calls": {
+        "callSites": 6,
+        "confirmedByAnOracleOccurrence": 6,
+        "precision": 1,
+        "recall": "not measurable: SCIP has no call role"
+      }
+    },
+    {
+      "id": "ts-relations",
+      "language": "ts",
+      "tool": "@sourcegraph/scip-typescript@0.6.2",
+      "toolSeconds": 0.79,
+      "files": {
+        "cieWithSymbols": 2,
+        "oracleIndexed": 2,
+        "compared": 2
+      },
+      "scip": {
+        "mappedDefinitions": 13,
+        "constructorsNormalizedToClass": 1,
+        "occurrencePairs": 12,
+        "unmappedOccurrences": 8,
+        "moduleLevelOccurrencesExcluded": 5
+      },
+      "cie": {
+        "relationPairs": 16,
+        "byType": {
+          "calls": 5,
+          "extends": 1,
+          "implements": 1,
+          "references": 7,
+          "references_type": 2
+        },
+        "callSites": 5,
+        "moduleLevelEdgesExcluded": 4,
+        "unresolvedCalls": 2
+      },
+      "references": {
+        "expected": 11,
+        "actual": 11,
+        "matched": 11,
+        "precision": 1,
+        "recall": 1,
+        "missingByCause": {},
+        "missingSample": [],
+        "extraSample": []
+      },
+      "referencesByName": {
+        "note": "same comparison with symbol ids reduced to file+name (no kind, no overload suffix)",
+        "expected": 11,
+        "actual": 11,
+        "matched": 11,
+        "precision": 1,
+        "recall": 1,
+        "missingByCause": {},
+        "missingSample": [],
+        "extraSample": []
+      },
+      "calls": {
+        "callSites": 5,
+        "confirmedByAnOracleOccurrence": 5,
+        "precision": 1,
+        "recall": "not measurable: SCIP has no call role"
+      }
+    },
+    {
+      "id": "js-mixed",
+      "language": "ts",
+      "tool": "@sourcegraph/scip-typescript@0.6.2",
+      "toolSeconds": 0.838,
+      "files": {
+        "cieWithSymbols": 4,
+        "oracleIndexed": 5,
+        "compared": 4
+      },
+      "scip": {
+        "mappedDefinitions": 9,
+        "constructorsNormalizedToClass": 1,
+        "occurrencePairs": 4,
+        "unmappedOccurrences": 16,
+        "moduleLevelOccurrencesExcluded": 4
+      },
+      "cie": {
+        "relationPairs": 5,
+        "byType": {
+          "calls": 1,
+          "references": 4
+        },
+        "callSites": 1,
+        "moduleLevelEdgesExcluded": 3,
+        "unresolvedCalls": 5
+      },
+      "references": {
+        "expected": 4,
+        "actual": 4,
+        "matched": 4,
+        "precision": 1,
+        "recall": 1,
+        "missingByCause": {},
+        "missingSample": [],
+        "extraSample": []
+      },
+      "referencesByName": {
+        "note": "same comparison with symbol ids reduced to file+name (no kind, no overload suffix)",
+        "expected": 4,
+        "actual": 4,
+        "matched": 4,
+        "precision": 1,
+        "recall": 1,
+        "missingByCause": {},
+        "missingSample": [],
+        "extraSample": []
+      },
+      "calls": {
+        "callSites": 1,
+        "confirmedByAnOracleOccurrence": 1,
+        "precision": 1,
+        "recall": "not measurable: SCIP has no call role"
+      }
+    },
+    {
+      "id": "py-basic",
+      "language": "py",
+      "tool": "@sourcegraph/scip-python@0.6.8",
+      "toolSeconds": 7.228,
+      "files": {
+        "cieWithSymbols": 5,
+        "oracleIndexed": 6,
+        "compared": 5
+      },
+      "scip": {
+        "mappedDefinitions": 10,
+        "constructorsNormalizedToClass": 0,
+        "occurrencePairs": 4,
+        "unmappedOccurrences": 30,
+        "moduleLevelOccurrencesExcluded": 3
+      },
+      "cie": {
+        "relationPairs": 4,
+        "byType": {
+          "calls": 2,
+          "references": 2
+        },
+        "callSites": 2,
+        "moduleLevelEdgesExcluded": 0,
+        "unresolvedCalls": 0
+      },
+      "references": {
+        "expected": 4,
+        "actual": 2,
+        "matched": 2,
+        "precision": 1,
+        "recall": 0.5,
+        "missingByCause": {
+          "member access (needs the receiver type)": 2
+        },
+        "missingSample": [
+          "py:app/models.py#User.home(method) -> py:app/models.py#User.name(property)",
+          "py:main.py#main(function) -> py:app/models.py#make_user(function)"
+        ],
+        "extraSample": []
+      },
+      "referencesByName": {
+        "note": "same comparison with symbol ids reduced to file+name (no kind, no overload suffix)",
+        "expected": 4,
+        "actual": 2,
+        "matched": 2,
+        "precision": 1,
+        "recall": 0.5,
+        "missingByCause": {
+          "unclassified": 2
+        },
+        "missingSample": [],
+        "extraSample": []
+      },
+      "calls": {
+        "callSites": 2,
+        "confirmedByAnOracleOccurrence": 2,
+        "precision": 1,
+        "recall": "not measurable: SCIP has no call role"
+      }
+    },
+    {
+      "id": "py-src-layout",
+      "language": "py",
+      "tool": "@sourcegraph/scip-python@0.6.8",
+      "toolSeconds": 2.496,
+      "files": {
+        "cieWithSymbols": 4,
+        "oracleIndexed": 4,
+        "compared": 4
+      },
+      "scip": {
+        "mappedDefinitions": 4,
+        "constructorsNormalizedToClass": 0,
+        "occurrencePairs": 1,
+        "unmappedOccurrences": 11,
+        "moduleLevelOccurrencesExcluded": 2
+      },
+      "cie": {
+        "relationPairs": 4,
+        "byType": {
+          "calls": 2,
+          "references": 2
+        },
+        "callSites": 2,
+        "moduleLevelEdgesExcluded": 0,
+        "unresolvedCalls": 0
+      },
+      "references": {
+        "expected": 1,
+        "actual": 2,
+        "matched": 1,
+        "precision": 0.5,
+        "recall": 1,
+        "missingByCause": {},
+        "missingSample": [],
+        "extraSample": [
+          "py:tests/test_core.py#test_run(function) -> py:src/pkg/core.py#run(function)"
+        ]
+      },
+      "referencesByName": {
+        "note": "same comparison with symbol ids reduced to file+name (no kind, no overload suffix)",
+        "expected": 1,
+        "actual": 2,
+        "matched": 1,
+        "precision": 0.5,
+        "recall": 1,
+        "missingByCause": {},
+        "missingSample": [],
+        "extraSample": []
+      },
+      "calls": {
+        "callSites": 2,
+        "confirmedByAnOracleOccurrence": 1,
+        "precision": 0.5,
+        "recall": "not measurable: SCIP has no call role"
+      }
+    },
+    {
+      "id": "py-relations",
+      "language": "py",
+      "tool": "@sourcegraph/scip-python@0.6.8",
+      "toolSeconds": 2.367,
+      "files": {
+        "cieWithSymbols": 2,
+        "oracleIndexed": 3,
+        "compared": 2
+      },
+      "scip": {
+        "mappedDefinitions": 18,
+        "constructorsNormalizedToClass": 1,
+        "occurrencePairs": 19,
+        "unmappedOccurrences": 19,
+        "moduleLevelOccurrencesExcluded": 4
+      },
+      "cie": {
+        "relationPairs": 15,
+        "byType": {
+          "calls": 5,
+          "references": 10
+        },
+        "callSites": 5,
+        "moduleLevelEdgesExcluded": 3,
+        "unresolvedCalls": 0
+      },
+      "references": {
+        "expected": 16,
+        "actual": 10,
+        "matched": 10,
+        "precision": 1,
+        "recall": 0.625,
+        "missingByCause": {
+          "member access (needs the receiver type)": 4,
+          "plain name": 2
+        },
+        "missingSample": [
+          "py:shop/cart.py#Cart.check(method) -> py:shop/cart.py#Cart.limit(property)",
+          "py:shop/cart.py#Cart.checkout(method) -> py:shop/cart.py#Cart.check(method)",
+          "py:shop/cart.py#Cart.checkout(method) -> py:shop/pricing.py#discount(function)",
+          "py:shop/cart.py#main(function) -> py:shop/cart.py#Cart.checkout(method)",
+          "py:shop/cart.py#total_of(function) -> py:shop/pricing.py#total(function)",
+          "py:shop/pricing.py#outer(function) -> py:shop/pricing.py#outer.inner(function)"
+        ],
+        "extraSample": []
+      },
+      "referencesByName": {
+        "note": "same comparison with symbol ids reduced to file+name (no kind, no overload suffix)",
+        "expected": 16,
+        "actual": 10,
+        "matched": 10,
+        "precision": 1,
+        "recall": 0.625,
+        "missingByCause": {
+          "unclassified": 6
+        },
+        "missingSample": [],
+        "extraSample": []
+      },
+      "calls": {
+        "callSites": 5,
+        "confirmedByAnOracleOccurrence": 5,
+        "precision": 1,
+        "recall": "not measurable: SCIP has no call role"
+      }
+    },
+    {
+      "id": "ts-monorepo",
+      "language": "ts",
+      "tool": "@sourcegraph/scip-typescript@0.6.2",
+      "toolSeconds": 1.845,
+      "files": {
+        "cieWithSymbols": 4,
+        "oracleIndexed": 4,
+        "compared": 4
+      },
+      "scip": {
+        "mappedDefinitions": 6,
+        "constructorsNormalizedToClass": 0,
+        "occurrencePairs": 6,
+        "unmappedOccurrences": 41,
+        "moduleLevelOccurrencesExcluded": 6
+      },
+      "cie": {
+        "relationPairs": 10,
+        "byType": {
+          "calls": 4,
+          "references": 6
+        },
+        "callSites": 4,
+        "moduleLevelEdgesExcluded": 0,
+        "unresolvedCalls": 0
+      },
+      "references": {
+        "expected": 6,
+        "actual": 6,
+        "matched": 6,
+        "precision": 1,
+        "recall": 1,
+        "missingByCause": {},
+        "missingSample": [],
+        "extraSample": []
+      },
+      "referencesByName": {
+        "note": "same comparison with symbol ids reduced to file+name (no kind, no overload suffix)",
+        "expected": 6,
+        "actual": 6,
+        "matched": 6,
+        "precision": 1,
+        "recall": 1,
+        "missingByCause": {},
+        "missingSample": [],
+        "extraSample": []
+      },
+      "calls": {
+        "callSites": 4,
+        "confirmedByAnOracleOccurrence": 4,
+        "precision": 1,
+        "recall": "not measurable: SCIP has no call role"
+      }
+    }
+  ]
+}
