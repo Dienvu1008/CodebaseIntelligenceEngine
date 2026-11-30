@@ -97,7 +97,8 @@ items:
     check: "quality report plus benchmarks/results"
   - id: P03-16
     title: docs/phases/PHASE_03_SIGNOFF.md written with evidence, deferred items and self-review
-    status: pending
+    status: done
     check: "manual review"
+    notes: "Sign-off written with the commit table, decisions, problems found, quality, benchmarks, self-review and deferred items. Acceptance is recorded by the owner after green CI on the closing commit."
 
 invariants_due: [KG-002, KG-003, KG-004, PV-001, PV-002, PV-003]

@@ -1,0 +1,68 @@
+# Phase 04 checklist: Markdown Documentation Engine (IMPLEMENTATION_ROADMAP, Phase 04).
+# Phase 04 closes when every item is done (or deferred, with a reason) and governance/phase.yaml moves to 5.
+version: "1.0"
+phase: 4
+title: Markdown Documentation Engine
+scope_rule: >
+  Page model, parser, ownership markers, slots, hash-guarded writes, conflicts, link resolution, user-asserted
+  relations from front matter, template generators, drafts in .cie/wiki, opt-in publish. Template-based, no LLM.
+  Excluded: LLM prose (Phase 07), staleness propagation (Phase 05), Webview rendering (Phase 06).
+items:
+  # --- Entry checks and carry-overs from Phase 03 (PHASE_03_SIGNOFF "Deferred") ---
+  - id: P04-01
+    title: "Entry: owner decision on indexing files that git tracks but a gitignore pattern matches (Zod packages/zod/package.json); implement the decision, with a manifest golden"
+    status: pending
+    check: "decision recorded in an ADR; tests/golden manifest case; Zod unresolved calls re-measured"
+  - id: P04-02
+    title: "Carry-over: PV-001 publish check (a stored claim marked verified without qualifying evidence is refused), added before the first claim producer"
+    status: pending
+    check: "tests/invariants/pv/pv-001.spec.ts gains a store-level case, mutation-checked"
+  # --- Domain (core) ---
+  - id: P04-03
+    title: documentation domain - WikiPage model and PageParser (front matter, ownership markers, slots; CRLF, BOM and front-matter variants)
+    status: pending
+    check: "tests/invariants/doc/doc-001.spec.ts, doc-005.spec.ts, doc-007.spec.ts"
+  - id: P04-04
+    title: documentation domain - SectionWriteGuard and the splice-only writer (hash-guarded writes, conflicts, byte preservation)
+    status: pending
+    check: "tests/invariants/doc/doc-002.spec.ts, doc-003.spec.ts; property tests for byte preservation"
+  - id: P04-05
+    title: documentation domain - LinkResolver and page registry
+    status: pending
+    check: "tests/invariants/doc/doc-004.spec.ts, doc-005.spec.ts"
+  - id: P04-06
+    title: user-asserted relations from front matter, through origin-typed claim factories (first claim producer)
+    status: pending
+    check: "tests/invariants/pv/pv-005.spec.ts; claims appear in cie-export with evidence"
+  # --- Adapters ---
+  - id: P04-07
+    title: adapters - markdown parser adapter and PageStore (atomic writes, locking, locked read-compare-write)
+    status: pending
+    check: "adapter tests; adversarial marker cases (T10)"
+  - id: P04-08
+    title: template generators - concept, module and component code-location tables, symbol inventories, dependency lists
+    status: pending
+    check: "golden generated pages"
+  # --- Runtime and CLI ---
+  - id: P04-09
+    title: "Dev CLI: wiki validate, docs generate, docs publish (opt-in), wiki adopt; drafts in .cie/wiki"
+    status: pending
+    check: "integration tests; conflict flow end to end"
+  - id: P04-10
+    title: "wiki-basic golden passes; wiki validate reports every seeded broken, malformed and duplicate case (DOC-008 report)"
+    status: pending
+    check: "tests/golden/wiki-basic.spec.ts; tests/invariants/doc/doc-008.spec.ts"
+  - id: P04-11
+    title: CIE's own docs/wiki/ seeded for dogfooding
+    status: pending
+    check: "wiki validate passes on docs/wiki"
+  # --- Governance, fitness, quality ---
+  - id: P04-12
+    title: Benchmarks re-run with the documentation stages, without thresholds (B-01, B-02, B-10, B-11 on Zod, Requests, CodeForge-v2)
+    status: pending
+    check: "benchmarks/results"
+  - id: P04-13
+    title: docs/phases/PHASE_04_SIGNOFF.md written with evidence, deferred items and self-review
+    status: pending
+    check: "manual review"
+invariants_due: [DOC-001, DOC-002, DOC-003, DOC-004, DOC-005, DOC-007, DOC-008, PV-005]
