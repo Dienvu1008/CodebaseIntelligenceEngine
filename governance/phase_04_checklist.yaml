@@ -11,8 +11,9 @@ items:
   # --- Entry checks and carry-overs from Phase 03 (PHASE_03_SIGNOFF "Deferred") ---
   - id: P04-01
     title: "Entry: owner decision on indexing files that git tracks but a gitignore pattern matches (Zod packages/zod/package.json); implement the decision, with a manifest golden"
-    status: pending
+    status: done
     check: "decision recorded in an ADR; tests/golden manifest case; Zod unresolved calls re-measured"
+    notes: "Owner decision 2026-11-30: follow git. ADR-0017. enumerate.ts reads the workspace .git/index through the FileSystem port (pure parser git-index.ts, versions 2-4, SHA-1, bounds-checked) and keeps a tracked file or a directory holding one when only .gitignore rules ignore it; CIE defaults and cie.config.json still win. EnumerationResult reports trackedIndex (read/absent/unsupported) and trackedOverrides. Verified against real git on index v2, v3 (skip-worktree) and v4 (tests/oracles/tracked-files.git-oracle.spec.ts, mutation-checked); goldens unchanged. Zod: unresolved calls 3737 to 347, call sites 4311 to 5252 (benchmarks/results/2026-11-30-c707654-scip-quality-tracked-files.json). CodeForge-v2 is unchanged at 2274 unresolved calls: a different cause, not yet investigated."
   - id: P04-02
     title: "Carry-over: PV-001 publish check (a stored claim marked verified without qualifying evidence is refused), added before the first claim producer"
     status: pending

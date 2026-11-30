@@ -15,6 +15,8 @@ export type {
 export type { EnumerationDeps, EnumerationResult, Unrepresentable } from './application/enumerate.js';
 export { enumerateWorkspace } from './application/enumerate.js';
 export { BINARY_SNIFF_BYTES, decodeUtf8, languageForPath, looksBinary } from './domain/file-classification.js';
+export type { GitIndexResult } from './domain/git-index.js';
+export { readGitIndexFiles } from './domain/git-index.js';
 export type {
   EntryKind as IgnoreEntryKind,
   IgnoreDecision,

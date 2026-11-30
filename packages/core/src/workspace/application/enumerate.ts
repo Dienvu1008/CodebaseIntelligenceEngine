@@ -5,6 +5,9 @@
  * Determinism: directories are listed in code-unit order and entries are emitted in walk order. The manifest
  * builder sorts again anyway. Policies:
  *  - ignore rules follow IgnoreEvaluator (git-compatible), with CIE defaults and cie.config.json layers;
+ *  - a file that git tracks (listed in the workspace's own .git/index) is never dropped by a .gitignore rule, as in git.
+ *    CIE defaults and cie.config.json ignores still apply to it. The index is data, read through the FileSystem port;
+ *    when it is absent, unreadable or unsupported, enumeration behaves as before and says so in 	rackedIndex;
  *  - symlinks are never followed: inside the root they become 'symlink', outside 'symlink_escape'; size 0;
  *  - files above maxFileBytes become 'too_large' without being read; NUL bytes mean 'binary';
  *  - names that cannot be canonical paths are reported in `unrepresentable` and never enter the manifest;
@@ -13,6 +16,7 @@
 import type { CancellationSignal, CanonicalPath, DomainError, Hasher, Result } from '../../shared-kernel/index.js';
 import { domainError, err, ok } from '../../shared-kernel/index.js';
 import { decodeUtf8, languageForPath, looksBinary } from '../domain/file-classification.js';
+import { readGitIndexFiles } from '../domain/git-index.js';
 import { CIE_DEFAULT_IGNORES, IgnoreEvaluator } from '../domain/ignore-evaluator.js';
 import type { ManifestEntry } from '../domain/manifest.js';
 import { canonicalizePath } from '../domain/path-canonicalizer.js';
@@ -31,6 +35,11 @@ export interface EnumerationResult {
   /** Directories that exist but could not be listed (permissions, races). Reported, never fatal. */
   readonly unlistable: readonly CanonicalPath[];
   readonly ignored: number;
+  /** Files kept only because git tracks them although a .gitignore rule matches. */
+  readonly trackedOverrides: number;
+  /** 
+ead: the index was used; bsent: no readable .git/index at the root; unsupported: present but not parseable. */
+  readonly trackedIndex: 'read' | 'absent' | 'unsupported';
 }
 
 export interface EnumerationDeps {
@@ -45,6 +54,11 @@ interface WalkState {
   readonly unrepresentable: Unrepresentable[];
   readonly unlistable: CanonicalPath[];
   ignored: number;
+  trackedOverrides: number;
+  /** Rules from CIE defaults and cie.config.json only: what a tracked file can never escape. */
+  readonly baseline: IgnoreEvaluator;
+  readonly trackedFiles: ReadonlySet<string>;
+  readonly trackedDirs: ReadonlySet<string>;
 }
 
 const cancelled = (): Result<never, DomainError> => err(domainError('CANCELLED', 'enumeration was cancelled'));
@@ -78,6 +92,44 @@ async function symlinkEntry(deps: EnumerationDeps, path: CanonicalPath): Promise
   return { path, status: 'skipped', reason: real.kind === 'outside' ? 'symlink_escape' : 'symlink', size: 0 };
 }
 
+/**
+ * Whether a path that the full rule set ignores must still be walked or listed because git tracks it: a tracked
+ * file, or a directory that contains one. Only .gitignore rules are overridden: a path that CIE defaults or
+ * cie.config.json ignore stays ignored. Inside a directory kept this way, untracked entries are ignored by the
+ * caller's own `isIgnored` (the ignoring directory's rule still matches them).
+ */
+function keptByGit(state: WalkState, path: CanonicalPath, kind: 'file' | 'directory'): boolean {
+  if (state.baseline.isIgnored(path, kind)) return false;
+  return kind === 'file' ? state.trackedFiles.has(path) : state.trackedDirs.has(path);
+}
+
+/** Applies the ignore rules and the tracked-file rule to one entry; counts what is dropped or kept by git. */
+function admit(state: WalkState, ev: IgnoreEvaluator, path: CanonicalPath, kind: 'file' | 'directory'): boolean {
+  if (!ev.isIgnored(path, kind)) return true;
+  if (!keptByGit(state, path, kind)) {
+    state.ignored++;
+    return false;
+  }
+  if (kind === 'file') state.trackedOverrides++;
+  return true;
+}
+
+/** The tracked files of the workspace's own git index, or why there are none. */
+async function readTracked(deps: EnumerationDeps): Promise<{ files: ReadonlySet<string>; dirs: ReadonlySet<string>; status: 'read' | 'absent' | 'unsupported' }> {
+  const none = { files: new Set<string>(), dirs: new Set<string>() };
+  const index = canonicalizePath('.git/index');
+  if (!index.ok) return { ...none, status: 'absent' };
+  const bytes = await deps.fs.readFile(index.value, deps.signal);
+  if (!bytes.ok) return { ...none, status: 'absent' };
+  const parsed = readGitIndexFiles(bytes.value);
+  if (!parsed.ok) return { ...none, status: 'unsupported' };
+  const dirs = new Set<string>();
+  for (const file of parsed.files) {
+    for (let cut = file.lastIndexOf('/'); cut > 0; cut = file.lastIndexOf('/', cut - 1)) dirs.add(file.slice(0, cut));
+  }
+  return { files: new Set<string>(parsed.files), dirs, status: 'read' };
+}
+
 async function walk(deps: EnumerationDeps, dir: CanonicalPath | null, inherited: IgnoreEvaluator, state: WalkState): Promise<Result<void, DomainError>> {
   if (deps.signal.aborted) return cancelled();
   const listing = await deps.fs.list(dir, deps.signal);
@@ -96,10 +148,7 @@ async function walk(deps: EnumerationDeps, dir: CanonicalPath | null, inherited:
       continue;
     }
     const kind = entry.kind === 'directory' ? 'directory' : 'file'; // git treats symlinks like files for ignore rules
-    if (ev.isIgnored(path.value, kind)) {
-      state.ignored++;
-      continue;
-    }
+    if (!admit(state, ev, path.value, kind)) continue;
     if (entry.kind === 'directory') {
       const sub = await walk(deps, path.value, ev, state);
       if (!sub.ok) return sub;
@@ -118,8 +167,25 @@ export async function enumerateWorkspace(deps: EnumerationDeps): Promise<Result<
     { layer: 'default', base: null, text: CIE_DEFAULT_IGNORES, origin: 'cie-defaults' },
     { layer: 'config', base: null, text: deps.settings.ignore.join('\n'), origin: 'cie.config.json' },
   ]);
-  const state: WalkState = { entries: [], unrepresentable: [], unlistable: [], ignored: 0 };
+  const tracked = await readTracked(deps);
+  const state: WalkState = {
+    entries: [],
+    unrepresentable: [],
+    unlistable: [],
+    ignored: 0,
+    trackedOverrides: 0,
+    baseline: base,
+    trackedFiles: tracked.files,
+    trackedDirs: tracked.dirs,
+  };
   const r = await walk(deps, null, base, state);
   if (!r.ok) return r;
-  return ok({ entries: state.entries, unrepresentable: state.unrepresentable, unlistable: state.unlistable, ignored: state.ignored });
+  return ok({
+    entries: state.entries,
+    unrepresentable: state.unrepresentable,
+    unlistable: state.unlistable,
+    ignored: state.ignored,
+    trackedOverrides: state.trackedOverrides,
+    trackedIndex: tracked.status,
+  });
 }

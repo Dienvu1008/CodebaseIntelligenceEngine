@@ -1,0 +1,163 @@
+{
+  "format": "cie-scip-quality/1",
+  "createdAt": "2026-11-30T13:57:27.988Z",
+  "cie": {
+    "commit": "c707654db552fcee80ff99c0cb7b170d78483b42",
+    "dirty": true
+  },
+  "tools": {
+    "scipPythonWindowsPatch": true
+  },
+  "entries": [
+    {
+      "id": "zod",
+      "language": "ts",
+      "tool": "@sourcegraph/scip-typescript@0.6.2",
+      "toolSeconds": 9.72,
+      "files": {
+        "cieWithSymbols": 423,
+        "oracleIndexed": 333,
+        "compared": 248
+      },
+      "scip": {
+        "mappedDefinitions": 4796,
+        "constructorsNormalizedToClass": 14,
+        "occurrencePairs": 32417,
+        "unmappedOccurrences": 41644,
+        "moduleLevelOccurrencesExcluded": 32997
+      },
+      "cie": {
+        "relationPairs": 21092,
+        "byType": {
+          "calls": 5252,
+          "extends": 679,
+          "implements": 1,
+          "references": 8661,
+          "references_type": 6499
+        },
+        "callSites": 5252,
+        "moduleLevelEdgesExcluded": 21539,
+        "unresolvedCalls": 347
+      },
+      "references": {
+        "expected": 22358,
+        "actual": 15214,
+        "matched": 14215,
+        "precision": 0.9343,
+        "recall": 0.6358,
+        "missingByCause": {
+          "member access (needs the receiver type)": 2972,
+          "plain name": 5171
+        },
+        "missingSample": [
+          "ts:packages/zod/src/v3/ZodError.ts#ZodCustomIssue.code(property) -> ts:packages/zod/src/v3/ZodError.ts#ZodIssueCode(type)",
+          "ts:packages/zod/src/v3/ZodError.ts#ZodError.constructor(constructor) -> ts:packages/zod/src/v3/ZodError.ts#ZodError(class)",
+          "ts:packages/zod/src/v3/ZodError.ts#ZodError.formErrors(getter) -> ts:packages/zod/src/v3/ZodError.ts#ZodError.flatten(method)~1",
+          "ts:packages/zod/src/v3/ZodError.ts#ZodError.format(method)~3 -> ts:packages/zod/src/v3/ZodError.ts#ZodCustomIssue.code(property)",
+          "ts:packages/zod/src/v3/ZodError.ts#ZodError.format(method)~3 -> ts:packages/zod/src/v3/ZodError.ts#ZodInvalidArgumentsIssue.code(property)"
+        ],
+        "extraSample": [
+          "ts:packages/zod/src/v3/ZodError.ts#ZodError.formErrors(getter) -> ts:packages/zod/src/v3/ZodError.ts#ZodError.flatten(method)~3",
+          "ts:packages/zod/src/v3/benchmarks/discriminatedUnion.ts#aSchema(constant) -> ts:packages/zod/src/v3/types.ts#literalType(constant)",
+          "ts:packages/zod/src/v3/benchmarks/discriminatedUnion.ts#aSchema(constant) -> ts:packages/zod/src/v3/types.ts#objectType(constant)",
+          "ts:packages/zod/src/v3/benchmarks/discriminatedUnion.ts#bSchema(constant) -> ts:packages/zod/src/v3/types.ts#literalType(constant)",
+          "ts:packages/zod/src/v3/benchmarks/discriminatedUnion.ts#bSchema(constant) -> ts:packages/zod/src/v3/types.ts#objectType(constant)"
+        ]
+      },
+      "referencesByName": {
+        "note": "same comparison with symbol ids reduced to file+name (no kind, no overload suffix)",
+        "expected": 19557,
+        "actual": 14694,
+        "matched": 14019,
+        "precision": 0.9541,
+        "recall": 0.7168,
+        "missingByCause": {
+          "unclassified": 5538
+        },
+        "missingSample": [],
+        "extraSample": []
+      },
+      "calls": {
+        "callSites": 5252,
+        "confirmedByAnOracleOccurrence": 4211,
+        "precision": 0.8018,
+        "recall": "not measurable: SCIP has no call role"
+      }
+    },
+    {
+      "id": "codeforge-v2",
+      "language": "ts",
+      "tool": "@sourcegraph/scip-typescript@0.6.2",
+      "toolSeconds": 12.687,
+      "files": {
+        "cieWithSymbols": 446,
+        "oracleIndexed": 1155,
+        "compared": 356
+      },
+      "scip": {
+        "mappedDefinitions": 5411,
+        "constructorsNormalizedToClass": 140,
+        "occurrencePairs": 12176,
+        "unmappedOccurrences": 58493,
+        "moduleLevelOccurrencesExcluded": 39059
+      },
+      "cie": {
+        "relationPairs": 8468,
+        "byType": {
+          "calls": 1962,
+          "extends": 11,
+          "implements": 9,
+          "references": 4530,
+          "references_type": 1956
+        },
+        "callSites": 1962,
+        "moduleLevelEdgesExcluded": 4166,
+        "unresolvedCalls": 2274
+      },
+      "references": {
+        "expected": 8196,
+        "actual": 6498,
+        "matched": 6361,
+        "precision": 0.9789,
+        "recall": 0.7761,
+        "missingByCause": {
+          "member access (needs the receiver type)": 143,
+          "plain name": 1692
+        },
+        "missingSample": [
+          "ts:packages/agent-core/src/checkpoint/checkpoint-service.ts#CheckpointService.capture(method) -> ts:packages/agent-core/src/domain/checkpoint.ts#Checkpoint.agentChangeSet(property)",
+          "ts:packages/agent-core/src/checkpoint/checkpoint-service.ts#CheckpointService.capture(method) -> ts:packages/agent-core/src/domain/checkpoint.ts#Checkpoint.budgetState(property)",
+          "ts:packages/agent-core/src/checkpoint/checkpoint-service.ts#CheckpointService.capture(method) -> ts:packages/agent-core/src/domain/checkpoint.ts#Checkpoint.capturedAt(property)",
+          "ts:packages/agent-core/src/checkpoint/checkpoint-service.ts#CheckpointService.capture(method) -> ts:packages/agent-core/src/domain/checkpoint.ts#Checkpoint.createdAt(property)",
+          "ts:packages/agent-core/src/checkpoint/checkpoint-service.ts#CheckpointService.capture(method) -> ts:packages/agent-core/src/domain/checkpoint.ts#Checkpoint.lastEventId(property)"
+        ],
+        "extraSample": [
+          "ts:packages/agent-core/src/context/context-builder.ts#ContextBuilder(class) -> ts:packages/agent-core/src/context/context-builder.ts#ContextBuilder.deps(property)",
+          "ts:packages/agent-core/src/context/context-builder.ts#ContextBuilder(class) -> ts:packages/agent-core/src/context/context-builder.ts#ContextBuilder.schema(property)",
+          "ts:packages/agent-core/src/context/context-builder.ts#ContextBuilder(class) -> ts:packages/agent-core/src/context/context-builder.ts#ContextBuilderDeps.schemaVersion(property)",
+          "ts:packages/agent-core/src/execution/task-executor.ts#TaskExecutor(class) -> ts:packages/agent-core/src/execution/task-executor.ts#TaskExecutor.deps(property)",
+          "ts:packages/agent-core/src/execution/task-executor.ts#TaskExecutor(class) -> ts:packages/agent-core/src/execution/task-executor.ts#TaskExecutor.maxToolCalls(property)"
+        ]
+      },
+      "referencesByName": {
+        "note": "same comparison with symbol ids reduced to file+name (no kind, no overload suffix)",
+        "expected": 8196,
+        "actual": 6498,
+        "matched": 6361,
+        "precision": 0.9789,
+        "recall": 0.7761,
+        "missingByCause": {
+          "unclassified": 1835
+        },
+        "missingSample": [],
+        "extraSample": []
+      },
+      "calls": {
+        "callSites": 1962,
+        "confirmedByAnOracleOccurrence": 1956,
+        "precision": 0.9969,
+        "recall": "not measurable: SCIP has no call role"
+      }
+    }
+  ]
+}

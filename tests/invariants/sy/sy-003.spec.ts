@@ -378,7 +378,7 @@ describe('SY-003 at publish: the index pipeline', () => {
       jobId: 'job-1' as JobId,
       hasher,
       signal,
-      enumerate: async () => ok({ entries: manifest, unrepresentable: [], unlistable: [], ignored: 0 }),
+      enumerate: async () => ok({ entries: manifest, unrepresentable: [], unlistable: [], ignored: 0, trackedOverrides: 0, trackedIndex: 'absent' as const }),
       code: { registry: registry(corrupt), fs: memoryFs(FILES) },
       spanSample: null,
     });

@@ -19,5 +19,6 @@
 | [0014](0014-symbol-identity-and-lineage.md) | Symbol identity and lineage | Accepted |
 | [0015](0015-revision-and-publish-model.md) | Revision model and atomic publish | Accepted |
 | [0016](0016-typescript-semantics-compiler-api.md) | TS semantics via the compiler API | Accepted |
+| [0017](0017-tracked-files-are-never-ignored.md) | Files that git tracks are never dropped by .gitignore | Accepted |
 
 ADRs 0001–0013 are the foundational set requested by the plan. ADRs 0014–0016 record core mechanisms that the domain model and invariants depend on.
