@@ -12,6 +12,7 @@ import {
   GuardedFileSystem,
   JsonWorkspaceRepository,
   newWorkspaceId,
+  FilePageStore,
   NodeHasher,
   openIndexStore,
   openStateStore,
@@ -28,6 +29,8 @@ import {
   ok,
   runFullIndex,
   type Clock,
+  type FileSystem,
+  type Hasher,
   type DomainError,
   type IndexOutcome,
   type IndexStage,
@@ -60,6 +63,11 @@ export interface DevRuntime {
   readonly user: UserSettings;
   readonly holder: string;
   readonly index: OpenedIndexStore;
+  /** Read-only, root-confined access to the workspace (the same one the indexer uses). */
+  readonly fs: FileSystem;
+  readonly hasher: Hasher;
+  /** Guarded page writes under the wiki directory and the state directory (SEC-002). */
+  pageStore(): Promise<FilePageStore>;
   /** Registered language adapters (created on first use); `capabilityMatrix()` is what `cie dev status` reports. */
   languages(): Promise<Result<LanguageRegistry, DomainError>>;
   /** Runs one full index. `onStage` observes progress (and powers crash-injection tests). */
@@ -152,6 +160,9 @@ export async function openDevRuntime(opts: DevRuntimeOptions): Promise<Result<De
     user: user.value,
     holder,
     index: index.value,
+    fs,
+    hasher,
+    pageStore: () => FilePageStore.create({ workspaceRoot: fs.root, wikiDir: settings.value.wikiDir ?? DEFAULT_WIKI_DIR, stateDir, hasher }),
     languages,
     async fullIndex(onStage) {
       const registered = await languages();

@@ -12,7 +12,7 @@
  *     of who took it and when. A lock older than `staleLockMs` belongs to a dead holder and is taken over.
  */
 import { createHash, randomBytes } from 'node:crypto';
-import { mkdir, open, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
+import { mkdir, open, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { canonicalizePath, domainError, err, ok, type ContentHash, type DomainError, type Hasher, type PageFiles, type PageTarget, type Result } from '@cie/core';
 import { WriteConfinement } from '../fs/write-confinement.js';
@@ -117,6 +117,40 @@ export class FilePageStore implements PageFiles {
     }
   }
 
+  async list(area: PageTarget['area']): Promise<Result<readonly string[], DomainError>> {
+    if (area === 'wiki' && this.opts.wikiDir === undefined) return ok([]);
+    const root = area === 'wiki' ? path.join(this.opts.workspaceRoot, this.opts.wikiDir ?? '') : path.join(this.opts.stateDir, 'wiki');
+    return ok(await markdownFiles(root, ''));
+  }
+
+  private async conflictFile(pageId: string, sectionId: string): Promise<Result<string, DomainError>> {
+    const rel = checkedRelative(`${pageId}/${sectionId}.md`);
+    if (!rel.ok) return rel;
+    return this.confinement.check(path.join(this.opts.stateDir, 'conflicts', ...rel.value.split('/')), 'state');
+  }
+
+  async readConflict(pageId: string, sectionId: string): Promise<Result<string | null, DomainError>> {
+    const abs = await this.conflictFile(pageId, sectionId);
+    if (!abs.ok) return abs;
+    try {
+      return ok(await readFile(abs.value, 'utf8'));
+    } catch (e) {
+      return code(e) === 'ENOENT' ? ok(null) : fail('DOC_IO_ERROR', `cannot read the conflict file: ${code(e) ?? 'unknown error'}`);
+    }
+  }
+
+  async clearConflict(pageId: string, sectionId: string): Promise<Result<void, DomainError>> {
+    const abs = await this.conflictFile(pageId, sectionId);
+    if (!abs.ok) return abs;
+    await rm(abs.value, { force: true });
+    return ok(undefined);
+  }
+
+  async listConflicts(): Promise<Result<readonly { readonly pageId: string; readonly sectionId: string }[], DomainError>> {
+    const files = await markdownFiles(path.join(this.opts.stateDir, 'conflicts'), '');
+    return ok(files.map((f) => ({ pageId: f.slice(0, f.lastIndexOf('/')), sectionId: f.slice(f.lastIndexOf('/') + 1).replace(/\.md$/, '') })));
+  }
+
   async withLock<T>(target: PageTarget, fn: () => Promise<Result<T, DomainError>>): Promise<Result<T, DomainError>> {
     const lockPath = await this.lockPath(target);
     if (!lockPath.ok) return lockPath;
@@ -157,6 +191,23 @@ export class FilePageStore implements PageFiles {
       await sleep(LOCK_POLL_MS);
     }
   }
+}
+
+/** The `.md` files under `dir`, as `/`-separated paths relative to `root`, in code-unit order. Links are not followed. */
+async function markdownFiles(dir: string, prefix: string): Promise<string[]> {
+  let entries;
+  try {
+    entries = await readdir(dir, { withFileTypes: true });
+  } catch {
+    return [];
+  }
+  const out: string[] = [];
+  for (const e of entries) {
+    const rel = prefix === '' ? e.name : `${prefix}/${e.name}`;
+    if (e.isDirectory()) out.push(...(await markdownFiles(path.join(dir, e.name), rel)));
+    else if (e.isFile() && /\.md$/i.test(e.name)) out.push(rel);
+  }
+  return out.sort((a, b) => (a === b ? 0 : a < b ? -1 : 1));
 }
 
 /** A lock is stale when its directory has not been touched for `staleMs` (its holder died without releasing it). */

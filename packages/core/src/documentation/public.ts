@@ -3,7 +3,7 @@
 export type { PageKind, GenKind, PageFrontMatter, ParsedPage, ParsedSection, ParsedSlot, RawRelation, Section, SectionOwner, UserRegion } from './domain/wiki-page.js';
 export { WikiPage } from './domain/wiki-page.js';
 export type { PageId, SectionId } from '../shared-kernel/index.js';
-export { pageId, sectionId } from './domain/page-id.js';
+export { pageId, sectionId } from './domain/wiki-page.js';
 export { parsePage } from './domain/page-parser.js';
 export type { YamlValue } from './domain/front-matter-yaml.js';
 export { readFrontMatter } from './domain/front-matter-yaml.js';
@@ -27,3 +27,4 @@ export type { ComponentFacts, ConceptFacts, DependencyFacts, DependencyRow, Grap
 export { componentFacts, conceptFacts, dependencyFacts, moduleFacts } from './domain/generator-facts.js';
 export type { GeneratedSection } from './domain/generators.js';
 export { MAX_SOURCES, codeLocations, componentLocations, dependencyList, proposalFor, symbolInventory, symbolLink } from './domain/generators.js';
+export { adoptPage, defaultPageId } from './domain/adopt.js';

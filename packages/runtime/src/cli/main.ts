@@ -33,12 +33,16 @@ import {
 } from '@cie/core';
 import { openDevRuntime, type DevRuntime } from '../composition/dev-runtime.js';
 import { exportHead } from './export.js';
+import { WIKI_SUBCOMMANDS, wikiCommand } from './wiki-cli.js';
+
 
 const USAGE =
   'usage: cie dev <index|status|export> [--workspace <dir>] [--state-dir <dir>] [--json]\n' +
   '       cie dev symbols <query> [--kind <kind>[,<kind>...]] [--limit <n>] [--workspace <dir>] [--state-dir <dir>] [--json]\n' +
   '       cie dev <deps|refs|impact> <node-id> [--depth <n>] [--limit <n>] [--workspace <dir>] [--state-dir <dir>] [--json]\n' +
-  '       cie dev neighbors <node-id> [--direction <in|out>] [--type <t>[,<t>...]] [--limit <n>] [--workspace <dir>] [--state-dir <dir>] [--json]';
+  '       cie dev neighbors <node-id> [--direction <in|out>] [--type <t>[,<t>...]] [--limit <n>] [--workspace <dir>] [--state-dir <dir>] [--json]\n' +
+  '       cie dev wiki <validate [--strict]|adopt <file> [--id <pageId>]|resolve <pageId> <sectionId> --resolution <accept|keep|detach>> [--workspace <dir>] [--state-dir <dir>] [--json]\n' +
+  '       cie dev docs <generate [--kind <concept|module>[,...]]|publish> [--workspace <dir>] [--state-dir <dir>] [--json]';
 const COMMANDS = new Set(['index', 'status', 'export', 'symbols', 'deps', 'refs', 'impact', 'neighbors']);
 /** Commands that take a single node-id positional. */
 const GRAPH_COMMANDS = new Set(['deps', 'refs', 'impact', 'neighbors']);
@@ -236,6 +240,9 @@ const CLI_OPTIONS = {
   depth: { type: 'string' },
   direction: { type: 'string' },
   type: { type: 'string' },
+  strict: { type: 'boolean' },
+  resolution: { type: 'string' },
+  id: { type: 'string' },
 } as const;
 
 type CliValues = ReturnType<typeof parseArgs<{ args: string[]; allowPositionals: true; options: typeof CLI_OPTIONS }>>['values'];
@@ -254,6 +261,10 @@ function parseInvocation(argv: readonly string[]): Invocation | { readonly error
     return { error: e instanceof Error ? e.message : String(e) };
   }
   const [group, command, ...rest] = positionals;
+  if (group === 'dev' && (command === 'wiki' || command === 'docs')) {
+    const sub = `${command} ${rest[0] ?? ''}`;
+    return WIKI_SUBCOMMANDS.get(sub) === rest.length - 1 ? { command: sub, rest: rest.slice(1), values } : { usage: 2 };
+  }
   const takesPositional = command === 'symbols' || (command !== undefined && GRAPH_COMMANDS.has(command));
   if (group !== 'dev' || command === undefined || !COMMANDS.has(command) || takesPositional !== (rest.length > 0)) return { usage: 2 };
   return { command, rest, values };
@@ -278,11 +289,13 @@ export async function main(argv: readonly string[]): Promise<number> {
   const stateDir = parsedValues['state-dir'];
   const rt = await openDevRuntime({
     workspaceRoot: parsedValues.workspace ?? process.cwd(),
-    mode: command === 'index' ? 'writer' : 'follower',
+    // wiki adopt edits a page and needs no index; the other commands read the head revision.
+    mode: command === 'index' || command === 'wiki adopt' ? 'writer' : 'follower',
     ...(stateDir === undefined ? {} : { stateDir }),
   });
   if (!rt.ok) return fail(rt.error);
   try {
+    if (WIKI_SUBCOMMANDS.has(command)) return await wikiCommand(rt.value, command, rest, { strict: parsedValues.strict, resolution: parsedValues.resolution, id: parsedValues.id, kind: parsedValues.kind }, parsedValues.json === true);
     return await dispatch(rt.value, command, query, rest[0] ?? null, parsedValues, parsedValues.json === true, parsedValues.timings === true);
   } finally {
     rt.value.close();

@@ -119,6 +119,10 @@ describe('PageStore: races and locks', () => {
       replace: (t, e, b) => real.replace(t, e, b),
       writeConflict: (p, sId, text) => real.writeConflict(p, sId, text),
       withLock: (t, fn) => real.withLock(t, fn),
+      list: (a) => real.list(a),
+      readConflict: (p, s) => real.readConflict(p, s),
+      clearConflict: (p, s) => real.clearConflict(p, s),
+      listConflicts: () => real.listConflicts(),
     };
     const r = await writePageSection(racing, wiki('p.md'), proposal('\nnew\n'), hasher);
     expect(!r.ok && r.error.code).toBe('DOC_WRITE_RACE');

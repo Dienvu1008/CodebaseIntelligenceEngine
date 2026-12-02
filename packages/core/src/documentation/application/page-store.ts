@@ -37,6 +37,14 @@ export interface PageFiles {
   replace(target: PageTarget, expected: ContentHash | null, bytes: Uint8Array): Promise<Result<void, DomainError>>;
   /** Writes a blocked proposal under `.cie/conflicts/<pageId>/<sectionId>.md` and returns that path. */
   writeConflict(pageId: string, sectionId: string, text: string): Promise<Result<string, DomainError>>;
+  /** The pages of an area (paths relative to its root, .md files only), in code-unit order. */
+  list(area: PageTarget['area']): Promise<Result<readonly string[], DomainError>>;
+  /** The text of a pending conflict file, or null. */
+  readConflict(pageId: string, sectionId: string): Promise<Result<string | null, DomainError>>;
+  /** Removes a conflict file once the conflict is resolved. Absent is fine. */
+  clearConflict(pageId: string, sectionId: string): Promise<Result<void, DomainError>>;
+  /** Every pending conflict, in code-unit order. */
+  listConflicts(): Promise<Result<readonly { readonly pageId: string; readonly sectionId: string }[], DomainError>>;
   /** Runs `fn` while holding the page's lock; DOC_LOCK_TIMEOUT when it cannot be had. */
   withLock<T>(target: PageTarget, fn: () => Promise<Result<T, DomainError>>): Promise<Result<T, DomainError>>;
 }

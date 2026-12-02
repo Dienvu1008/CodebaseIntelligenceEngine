@@ -13,7 +13,36 @@ import type { DomainError, PageId, SectionId } from '../../shared-kernel/index.j
 import { domainError } from '../../shared-kernel/index.js';
 import type { Result } from '../../shared-kernel/index.js';
 import { err, ok } from '../../shared-kernel/index.js';
-import { pageId, sectionId } from './page-id.js';
+
+// ------------------------------------------------------------------ identity (DOC-005)
+
+/**
+ * A `PageId` is a workspace-unique, stable string the page owner sets once in front matter; renaming or moving the
+ * file does not change it. It is normalised before branding: trimmed, lower-case, forward slashes, no leading or
+ * trailing slash. It must be printable ASCII without `#` or whitespace (it is also a claim origin and actor token).
+ */
+const PRINTABLE_ASCII = /^[\x20-\x7e]+$/;
+
+function bad(msg: string, value: unknown): Result<never, DomainError> {
+  return err(domainError('DOC_005_INVALID_ID', msg, { value }));
+}
+
+export function pageId(raw: string): Result<PageId, DomainError> {
+  const s = raw.trim().toLowerCase().replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
+  if (s.length === 0) return bad('page id must not be empty', raw);
+  if (!PRINTABLE_ASCII.test(s)) return bad('page id must contain only printable ASCII', raw);
+  if (s.includes('#')) return bad('page id must not contain "#"', raw);
+  if (/\s/.test(s)) return bad('page id must not contain whitespace (it is used as a claim origin and actor)', raw);
+  return ok(s as PageId);
+}
+
+export function sectionId(raw: string): Result<SectionId, DomainError> {
+  const s = raw.trim();
+  if (s.length === 0) return bad('section id must not be empty', raw);
+  if (!PRINTABLE_ASCII.test(s)) return bad('section id must contain only printable ASCII', raw);
+  if (s.includes(' ')) return bad('section id must not contain spaces', raw);
+  return ok(s as SectionId);
+}
 
 // ------------------------------------------------------------------ parsed
 
