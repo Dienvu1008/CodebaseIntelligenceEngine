@@ -50,7 +50,7 @@ describe('DOC-005: stable, unique page identity', () => {
   });
 
   it('rejects ids that cannot identify a page', () => {
-    for (const bad of ['"has#hash"', '"   "', '"caf\u00e9"']) {
+    for (const bad of ['"has#hash"', '"   "', '"caf\u00e9"', '"two words"']) {
       expect(readPage(encode(`---\ncie:\n  id: ${bad}\n---\n`)).state).toBe('unmanaged');
     }
   });

@@ -17,3 +17,5 @@ export type { LinkTarget, PageLink } from './domain/link-extractor.js';
 export { extractLinks } from './domain/link-extractor.js';
 export type { LinkState, LinkTargets, ResolvedLink, TargetFact } from './domain/link-resolver.js';
 export { linkProblems, resolveLinks } from './domain/link-resolver.js';
+export type { AssertionProblem, PageAssertions } from './domain/user-assertions.js';
+export { assertionsFromPage, nodeKindOfId } from './domain/user-assertions.js';

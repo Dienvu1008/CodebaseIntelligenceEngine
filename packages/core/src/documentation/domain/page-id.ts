@@ -25,6 +25,7 @@ export function pageId(raw: string): Result<PageId, DomainError> {
   if (s.length === 0) return bad('page id must not be empty', raw);
   if (!PRINTABLE_ASCII.test(s)) return bad('page id must contain only printable ASCII', raw);
   if (s.includes('#')) return bad('page id must not contain "#"', raw);
+  if (/\s/.test(s)) return bad('page id must not contain whitespace (it is used as a claim origin and actor)', raw);
   return ok(s as PageId);
 }
 

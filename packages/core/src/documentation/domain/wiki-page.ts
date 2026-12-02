@@ -71,6 +71,8 @@ export interface PageFrontMatter {
   readonly kind: PageKind | null;
   readonly title: string | null;
   readonly aliases: readonly string[];
+  /** What the page describes (node ids); each becomes a describes user assertion. */
+  readonly subjects: readonly string[];
   readonly abstract: boolean;
   /** User-authored relations; raw strings — validation is the claim layer's job. */
   readonly relations: readonly RawRelation[];
@@ -172,6 +174,7 @@ function assembleFrontMatter(id: PageId, c: Record<string, unknown>): PageFrontM
   const kind = typeof c['kind'] === 'string' && PAGE_KINDS.includes(c['kind']) ? (c['kind'] as PageKind) : null;
   const title = typeof c['title'] === 'string' ? c['title'] : null;
   const aliases = Array.isArray(c['aliases']) ? (c['aliases'] as unknown[]).filter((a): a is string => typeof a === 'string') : [];
+  const subjects = Array.isArray(c['subjects']) ? (c['subjects'] as unknown[]).filter((a): a is string => typeof a === 'string') : [];
   const abstract = c['abstract'] === true;
   const rawRels = Array.isArray(c['relations']) ? c['relations'] : [];
   const relations: RawRelation[] = rawRels.flatMap((r) => {
@@ -181,7 +184,7 @@ function assembleFrontMatter(id: PageId, c: Record<string, unknown>): PageFrontM
   });
   const gen = c['generated'] != null && typeof c['generated'] === 'object' ? c['generated'] as { schema?: unknown; lastSeq?: unknown } : null;
   const generated = gen !== null && typeof gen['schema'] === 'number' && typeof gen['lastSeq'] === 'number' ? { schema: gen['schema'], lastSeq: gen['lastSeq'] } : null;
-  return { id, kind, title, aliases, abstract, relations, generated };
+  return { id, kind, title, aliases, subjects, abstract, relations, generated };
 }
 
 function validateSections(parsed: ParsedPage): Result<Section[], DomainError> {

@@ -95,6 +95,9 @@ export function stageClaims(db: Database.Database, visibleAt: VisibleAt, seq: nu
       stats.unchanged++;
       continue;
     }
+    if (old !== undefined && (JSON.parse(old.data) as ClaimRecord).status === 'user_asserted' && c.status !== 'user_asserted') {
+      throw new ClaimStagingError('PV_005_USER_CLAIM_PROTECTED', `claim ${c.id} is a user assertion and is not changed to ${c.status} by a producer (PV-005)`, { claim: c.id, status: c.status });
+    }
     if (knownPredicate.get(c.predicate) === undefined) throw new ClaimStagingError('KG_002_UNKNOWN_PREDICATE', `claim ${c.id} has predicate "${c.predicate}", which is not registered (KG-002)`, { claim: c.id, predicate: c.predicate });
     if (old !== undefined && old.from_seq === seq) {
       discard.run(old.id); // a version this unpublished revision wrote itself: replaced, not versioned
@@ -194,11 +197,19 @@ export function claimViolations(db: Database.Database, visibleAt: VisibleAt, seq
     )
     .all({ seq }) as Array<{ claim_id: string; predicate: string; status: string; data: string; from_seq: number; subject_id: string; subject_kind: string; object_id: string; object_kind: string; subject_ok: number; object_ok: number }>;
   const hasEvidence = db.prepare('select 1 from evidence where evidence_id = ?');
-  const out: string[] = [];
+  // PV-005: a user assertion closed at this revision must not have been replaced by a version that is not one.
+  const replaced = db
+    .prepare(`select o.claim_id from claim o join claim n on n.claim_id = o.claim_id and n.valid_from_seq = @seq and n.status <> 'user_asserted' where o.valid_to_seq = @seq and o.status = 'user_asserted' order by o.claim_id`)
+    .pluck()
+    .all({ seq }) as string[];
+  const out: string[] = replaced.map((id) => `PV-005: user assertion ${id} was replaced at seq ${seq} by a claim that is not a user assertion`);
   for (const r of rows) {
     if (r.subject_ok === 0 || r.object_ok === 0) out.push(`KG-001: claim ${r.claim_id} has an endpoint not visible at seq ${seq} (${r.subject_ok === 0 ? r.subject_id : r.object_id})`);
     for (const v of relationViolations({ type: r.predicate, fromKind: r.subject_kind, toKind: r.object_kind, status: r.status }, `claim ${r.claim_id}`)) out.push(v);
     const record = JSON.parse(r.data) as ClaimRecord;
+    if ((r.status === 'user_asserted') !== record.origin.startsWith('page:')) {
+      out.push(`PV-005: claim ${r.claim_id} is ${r.status} with origin ${record.origin}: only page claims are user assertions, and every page claim is one`);
+    }
     if (r.status === 'verified' && record.freshness === 'current' && r.from_seq === seq && unsupportedVerified(db, visibleAt, seq, record)) {
       out.push(`PV-001: claim ${r.claim_id} is verified and current but no deterministic evidence matches the content of its file at seq ${seq}`);
     }
