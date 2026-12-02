@@ -22,8 +22,9 @@ items:
   # --- Domain (core) ---
   - id: P04-03
     title: documentation domain - WikiPage model and PageParser (front matter, ownership markers, slots; CRLF, BOM and front-matter variants)
-    status: pending
+    status: done
     check: "tests/invariants/doc/doc-001.spec.ts, doc-005.spec.ts, doc-007.spec.ts"
+    notes: "core/documentation/domain: page-parser.ts (bytes to ParsedPage: front matter, begin/end/slot markers with exact byte offsets, UTF-8 BOM and CRLF tolerated, marker problems collected), front-matter-yaml.ts (a small YAML subset reader, no dependency; anything outside the subset makes the page unmanaged), wiki-page.ts (WikiPage.from: DOC-005 id, DOC-007 markers, DOC-001 user regions as the complement of generated blocks), read-page.ts (managed, unmanaged or malformed), page-id.ts, page-registry.ts (duplicate ids invalidate both pages). Generated content is exactly the bytes between the begin marker and the end marker. 28 tests: a partition property over random pages with LF/CRLF and BOM, seven malformed-marker cases, id and registry cases, and the DOCUMENTATION_MODEL front matter example. Mutation-checked (dropping the tail region, the marker check and the duplicate filter each fail tests). Known limits: markers inside fenced code blocks are read as markers; front matter outside the YAML subset leaves the page unmanaged (safe: never written). SectionWriteGuard, the splice writer and LinkResolver are P04-04 and P04-05."
   - id: P04-04
     title: documentation domain - SectionWriteGuard and the splice-only writer (hash-guarded writes, conflicts, byte preservation)
     status: pending

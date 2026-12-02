@@ -1,3 +1,13 @@
 // Published language of the documentation context (FF-BND-001).
-// Phase 04 adds WikiPage, SectionWriteGuard, LinkResolver, and the PageStore and PageParser ports.
-export {};
+// Phase 04: WikiPage, PageParser, PageRegistry (P04-03); SectionWriteGuard (P04-04); LinkResolver (P04-05).
+export type { PageKind, GenKind, PageFrontMatter, ParsedPage, ParsedSection, ParsedSlot, RawRelation, Section, SectionOwner, UserRegion } from './domain/wiki-page.js';
+export { WikiPage } from './domain/wiki-page.js';
+export type { PageId, SectionId } from '../shared-kernel/index.js';
+export { pageId, sectionId } from './domain/page-id.js';
+export { parsePage } from './domain/page-parser.js';
+export type { YamlValue } from './domain/front-matter-yaml.js';
+export { readFrontMatter } from './domain/front-matter-yaml.js';
+export type { PageRead } from './domain/read-page.js';
+export { readPage } from './domain/read-page.js';
+export type { RegistryEntry, DuplicateId, PageRegistry } from './domain/page-registry.js';
+export { buildRegistry, validateUniqueId } from './domain/page-registry.js';
