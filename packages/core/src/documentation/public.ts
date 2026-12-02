@@ -23,3 +23,7 @@ export type { DocDiagnostic, DocGraph, DocInput, DocNode, DocStats } from './dom
 export { buildDocGraph } from './domain/doc-graph.js';
 export type { PageFiles, PageTarget, PageWrite } from './application/page-store.js';
 export { createPage, writePageSection } from './application/page-store.js';
+export type { ComponentFacts, ConceptFacts, DependencyFacts, DependencyRow, GraphView, LocationRow, ModuleFacts } from './domain/generator-facts.js';
+export { componentFacts, conceptFacts, dependencyFacts, moduleFacts } from './domain/generator-facts.js';
+export type { GeneratedSection } from './domain/generators.js';
+export { MAX_SOURCES, codeLocations, componentLocations, dependencyList, proposalFor, symbolInventory, symbolLink } from './domain/generators.js';

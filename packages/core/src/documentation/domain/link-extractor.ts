@@ -44,7 +44,7 @@ function mask(text: string, from: number): string {
   let out = blank(text.slice(0, from)) + text.slice(from);
   out = out.replace(/<!--[\s\S]*?-->/g, blank);
   out = out.replace(/^[ \t]{0,3}(```|~~~)[^\n]*\n[\s\S]*?(?:^[ \t]{0,3}\1[^\n]*$|(?![\s\S]))/gm, blank);
-  return out.replace(/(`+)(?:(?!\1)[\s\S])*?\1/g, blank);
+  return out.replace(/(?<!\\)(`+)(?:(?!\1)[\s\S])*?\1/g, blank);
 }
 
 /** The closing `)` of a link target that starts after `open`, allowing balanced parentheses; -1 when unbalanced. */
