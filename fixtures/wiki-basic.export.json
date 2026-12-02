@@ -1,0 +1,904 @@
+{
+  "format": "cie-export/3",
+  "revision": 1,
+  "manifestHash": "sha256:ea4cd8d6e3da7866afa7f4019d1627ab357e6fdb72704d7eaadfdc0135049ef8",
+  "files": [
+    {
+      "path": "docs/wiki/concepts/abstract-idea.md",
+      "status": "indexed",
+      "hash": "sha256:e69bb3b4e57fb91eab6bcd97954ecb91e52a3946d9cee3f9e00fff02546f10ed",
+      "size": 164,
+      "language": null
+    },
+    {
+      "path": "docs/wiki/concepts/session-refresh.md",
+      "status": "indexed",
+      "hash": "sha256:b16fb1348df8b900273e300082b19aaa9bf0bcf69373179235dc1e33a9291144",
+      "size": 812,
+      "language": null
+    },
+    {
+      "path": "docs/wiki/guides/onboarding.md",
+      "status": "indexed",
+      "hash": "sha256:74bcfce35e9d3bc17bf2d7c24498117f079791580a5bb003c4079e990ddec8d3",
+      "size": 371,
+      "language": null
+    },
+    {
+      "path": "docs/wiki/notes/plain.md",
+      "status": "indexed",
+      "hash": "sha256:440ccfa8392236224e09292cb5f5449dd9f804576ac5e8bc18b133b26024c624",
+      "size": 92,
+      "language": null
+    },
+    {
+      "path": "docs/wiki/seeded/bad-assertions.md",
+      "status": "indexed",
+      "hash": "sha256:2346ffb02bdb1819154600d9a7fa58061d054a6103ebfdb57fcb0d3826d5c495",
+      "size": 333,
+      "language": null
+    },
+    {
+      "path": "docs/wiki/seeded/broken-links.md",
+      "status": "indexed",
+      "hash": "sha256:6b6199cd0c39162ee38fe1acca0c16cc1118d5537c10386e1e4834f04511f45b",
+      "size": 273,
+      "language": null
+    },
+    {
+      "path": "docs/wiki/seeded/duplicate-a.md",
+      "status": "indexed",
+      "hash": "sha256:eb4c679ae6cec9c2569ea54edbc7c5c15f02010d49bf5b192c9cebba940915b8",
+      "size": 72,
+      "language": null
+    },
+    {
+      "path": "docs/wiki/seeded/duplicate-b.md",
+      "status": "indexed",
+      "hash": "sha256:24b1bfb8cf5631dbca6bb053938ec4b41b62c4445f5c5e481cd660b94caac787",
+      "size": 73,
+      "language": null
+    },
+    {
+      "path": "docs/wiki/seeded/malformed.md",
+      "status": "indexed",
+      "hash": "sha256:b6b837fff85a59ccd3edba56c033fa337e7d4313fc3e06e0d6451f23d82421ee",
+      "size": 237,
+      "language": null
+    },
+    {
+      "path": "docs/wiki/seeded/no-code.md",
+      "status": "indexed",
+      "hash": "sha256:06889498658e6dfe0155fb7d1a88db988ff2068cc85aecad6871d6389581dbf1",
+      "size": 202,
+      "language": null
+    },
+    {
+      "path": "package.json",
+      "status": "indexed",
+      "hash": "sha256:f8f33d6ceb9c5f9ecde3a8bfcdaebb3b8560d144ab4ef05bfe2ef465f48fa3b4",
+      "size": 42,
+      "language": null
+    },
+    {
+      "path": "src/auth/session.ts",
+      "status": "indexed",
+      "hash": "sha256:1639a1b1bdb1e2c0d964c34251e8ba4ba5319f9d7f83d394554c0bbec4526677",
+      "size": 244,
+      "language": "ts"
+    },
+    {
+      "path": "src/auth/token-client.ts",
+      "status": "indexed",
+      "hash": "sha256:1ab1b14bcf97c21219d9db27deb9685d4b7ad02b7d287868646f4518c06dd203",
+      "size": 116,
+      "language": "ts"
+    }
+  ],
+  "structure": [
+    {
+      "id": "dir:docs",
+      "kind": "directory",
+      "name": "docs",
+      "ecosystem": null,
+      "file": null
+    },
+    {
+      "id": "dir:docs/wiki",
+      "kind": "directory",
+      "name": "wiki",
+      "ecosystem": null,
+      "file": null
+    },
+    {
+      "id": "dir:docs/wiki/concepts",
+      "kind": "directory",
+      "name": "concepts",
+      "ecosystem": null,
+      "file": null
+    },
+    {
+      "id": "dir:docs/wiki/guides",
+      "kind": "directory",
+      "name": "guides",
+      "ecosystem": null,
+      "file": null
+    },
+    {
+      "id": "dir:docs/wiki/notes",
+      "kind": "directory",
+      "name": "notes",
+      "ecosystem": null,
+      "file": null
+    },
+    {
+      "id": "dir:docs/wiki/seeded",
+      "kind": "directory",
+      "name": "seeded",
+      "ecosystem": null,
+      "file": null
+    },
+    {
+      "id": "dir:src",
+      "kind": "directory",
+      "name": "src",
+      "ecosystem": null,
+      "file": null
+    },
+    {
+      "id": "dir:src/auth",
+      "kind": "directory",
+      "name": "auth",
+      "ecosystem": null,
+      "file": null
+    },
+    {
+      "id": "pkg:npm:.",
+      "kind": "package",
+      "name": ".",
+      "ecosystem": "npm",
+      "file": "package.json"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "concept:seeded-bad",
+      "kind": "concept",
+      "name": "seeded-bad",
+      "file": null,
+      "language": null,
+      "symbol": null,
+      "producer": null
+    },
+    {
+      "id": "concept:session-refresh",
+      "kind": "concept",
+      "name": "session-refresh",
+      "file": null,
+      "language": null,
+      "symbol": null,
+      "producer": null
+    },
+    {
+      "id": "concept:token-storage",
+      "kind": "concept",
+      "name": "token-storage",
+      "file": null,
+      "language": null,
+      "symbol": null,
+      "producer": null
+    },
+    {
+      "id": "mod:ts:src/auth/session.ts",
+      "kind": "module",
+      "name": "session.ts",
+      "file": "src/auth/session.ts",
+      "language": "ts",
+      "symbol": null,
+      "producer": {
+        "adapterId": "treesitter",
+        "adapterVersion": "0.1.0",
+        "toolVersion": "web-tree-sitter@0.27.1+tree-sitter-typescript@0.23.2",
+        "fidelity": "L1"
+      }
+    },
+    {
+      "id": "mod:ts:src/auth/token-client.ts",
+      "kind": "module",
+      "name": "token-client.ts",
+      "file": "src/auth/token-client.ts",
+      "language": "ts",
+      "symbol": null,
+      "producer": {
+        "adapterId": "treesitter",
+        "adapterVersion": "0.1.0",
+        "toolVersion": "web-tree-sitter@0.27.1+tree-sitter-typescript@0.23.2",
+        "fidelity": "L1"
+      }
+    },
+    {
+      "id": "page:concepts/abstract-idea",
+      "kind": "page",
+      "name": "An abstract idea",
+      "file": "docs/wiki/concepts/abstract-idea.md",
+      "language": null,
+      "symbol": null,
+      "producer": null
+    },
+    {
+      "id": "page:concepts/session-refresh",
+      "kind": "page",
+      "name": "Session refresh",
+      "file": "docs/wiki/concepts/session-refresh.md",
+      "language": null,
+      "symbol": null,
+      "producer": null
+    },
+    {
+      "id": "page:guides/onboarding",
+      "kind": "page",
+      "name": "Onboarding",
+      "file": "docs/wiki/guides/onboarding.md",
+      "language": null,
+      "symbol": null,
+      "producer": null
+    },
+    {
+      "id": "page:seeded/bad-assertions",
+      "kind": "page",
+      "name": "seeded/bad-assertions",
+      "file": "docs/wiki/seeded/bad-assertions.md",
+      "language": null,
+      "symbol": null,
+      "producer": null
+    },
+    {
+      "id": "page:seeded/broken-links",
+      "kind": "page",
+      "name": "seeded/broken-links",
+      "file": "docs/wiki/seeded/broken-links.md",
+      "language": null,
+      "symbol": null,
+      "producer": null
+    },
+    {
+      "id": "page:seeded/no-code",
+      "kind": "page",
+      "name": "A concept with no code (seeded)",
+      "file": "docs/wiki/seeded/no-code.md",
+      "language": null,
+      "symbol": null,
+      "producer": null
+    },
+    {
+      "id": "ts:src/auth/session.ts#SessionStore(class)",
+      "kind": "symbol",
+      "name": "SessionStore",
+      "file": "src/auth/session.ts",
+      "language": "ts",
+      "symbol": {
+        "qualifiedName": "SessionStore",
+        "kind": "class",
+        "range": {
+          "startLine": 3,
+          "startCol": 7,
+          "endLine": 10,
+          "endCol": 1
+        },
+        "spanHash": "sha256:e7a79f93c532179ef11a2a917ea6a8ce3ee09494b9926b7f1f2e3914b1c05c44",
+        "bodyFingerprint": "sha256:5347fd84f0c67e0d53f9257d41d98c23666d833e5cc4288cc508ede2faaca0ec",
+        "exported": true,
+        "defaultExport": false,
+        "doc": "A user session that refreshes its token before it expires."
+      },
+      "producer": {
+        "adapterId": "treesitter",
+        "adapterVersion": "0.1.0",
+        "toolVersion": "web-tree-sitter@0.27.1+tree-sitter-typescript@0.23.2",
+        "fidelity": "L1"
+      }
+    },
+    {
+      "id": "ts:src/auth/session.ts#SessionStore.refresh(method)",
+      "kind": "symbol",
+      "name": "refresh",
+      "file": "src/auth/session.ts",
+      "language": "ts",
+      "symbol": {
+        "qualifiedName": "SessionStore.refresh",
+        "kind": "method",
+        "range": {
+          "startLine": 6,
+          "startCol": 2,
+          "endLine": 9,
+          "endCol": 3
+        },
+        "spanHash": "sha256:da077852afed165291755849dcd91d38ae1996faf7ff72f898986334f9e9413d",
+        "bodyFingerprint": "sha256:c9868d8411a73f54a5d344b7f9db2948dd42426dafc5cbf65dff3c0ae0608436",
+        "exported": false,
+        "defaultExport": false,
+        "doc": null
+      },
+      "producer": {
+        "adapterId": "treesitter",
+        "adapterVersion": "0.1.0",
+        "toolVersion": "web-tree-sitter@0.27.1+tree-sitter-typescript@0.23.2",
+        "fidelity": "L1"
+      }
+    },
+    {
+      "id": "ts:src/auth/session.ts#SessionStore.token(property)",
+      "kind": "symbol",
+      "name": "token",
+      "file": "src/auth/session.ts",
+      "language": "ts",
+      "symbol": {
+        "qualifiedName": "SessionStore.token",
+        "kind": "property",
+        "range": {
+          "startLine": 4,
+          "startCol": 2,
+          "endLine": 4,
+          "endCol": 20
+        },
+        "spanHash": "sha256:cc2c8d615c19967ab0e33d37178f0207d4c1d50e14607b0073cceb53e1eeb06c",
+        "bodyFingerprint": "sha256:c0e6765dcea2a2fecbc32d15661c271657848e69a52a47160bc201b65b7bc933",
+        "exported": false,
+        "defaultExport": false,
+        "doc": null
+      },
+      "producer": {
+        "adapterId": "treesitter",
+        "adapterVersion": "0.1.0",
+        "toolVersion": "web-tree-sitter@0.27.1+tree-sitter-typescript@0.23.2",
+        "fidelity": "L1"
+      }
+    },
+    {
+      "id": "ts:src/auth/token-client.ts#fetchToken(function)",
+      "kind": "symbol",
+      "name": "fetchToken",
+      "file": "src/auth/token-client.ts",
+      "language": "ts",
+      "symbol": {
+        "qualifiedName": "fetchToken",
+        "kind": "function",
+        "range": {
+          "startLine": 1,
+          "startCol": 7,
+          "endLine": 3,
+          "endCol": 1
+        },
+        "spanHash": "sha256:4fccaaea0ff8961ee39182d3c5d0f505d757183cbfb5e21529b296cfb66e97c3",
+        "bodyFingerprint": "sha256:e7935c43d102bb60ce508b5bbb834c90f603d9e6e568b95fb11a486e898c78db",
+        "exported": true,
+        "defaultExport": false,
+        "doc": "Asks the identity provider for a new access token."
+      },
+      "producer": {
+        "adapterId": "treesitter",
+        "adapterVersion": "0.1.0",
+        "toolVersion": "web-tree-sitter@0.27.1+tree-sitter-typescript@0.23.2",
+        "fidelity": "L1"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "type": "calls",
+      "from": "ts:src/auth/session.ts#SessionStore.refresh(method)",
+      "to": "ts:src/auth/token-client.ts#fetchToken(function)",
+      "site": "5e2087b553658998",
+      "status": "verified",
+      "precision": "exact",
+      "producer": {
+        "adapterId": "lang-ts",
+        "adapterVersion": "0.1.0",
+        "toolVersion": "typescript@6.0.3",
+        "fidelity": "L3"
+      },
+      "evidence": {
+        "kind": "compiler",
+        "path": "src/auth/session.ts",
+        "range": {
+          "startLine": 7,
+          "startCol": 17,
+          "endLine": 7,
+          "endCol": 27
+        },
+        "contentHash": "sha256:1639a1b1bdb1e2c0d964c34251e8ba4ba5319f9d7f83d394554c0bbec4526677"
+      },
+      "attrs": {
+        "raw": "fetchToken"
+      }
+    },
+    {
+      "type": "contains",
+      "from": "ts:src/auth/session.ts#SessionStore(class)",
+      "to": "ts:src/auth/session.ts#SessionStore.refresh(method)",
+      "site": "",
+      "status": "verified",
+      "precision": null,
+      "producer": {
+        "adapterId": "treesitter",
+        "adapterVersion": "0.1.0",
+        "toolVersion": "web-tree-sitter@0.27.1+tree-sitter-typescript@0.23.2",
+        "fidelity": "L1"
+      },
+      "evidence": {
+        "kind": "ast",
+        "path": "src/auth/session.ts",
+        "range": {
+          "startLine": 6,
+          "startCol": 2,
+          "endLine": 9,
+          "endCol": 3
+        },
+        "contentHash": "sha256:1639a1b1bdb1e2c0d964c34251e8ba4ba5319f9d7f83d394554c0bbec4526677"
+      },
+      "attrs": {}
+    },
+    {
+      "type": "contains",
+      "from": "ts:src/auth/session.ts#SessionStore(class)",
+      "to": "ts:src/auth/session.ts#SessionStore.token(property)",
+      "site": "",
+      "status": "verified",
+      "precision": null,
+      "producer": {
+        "adapterId": "treesitter",
+        "adapterVersion": "0.1.0",
+        "toolVersion": "web-tree-sitter@0.27.1+tree-sitter-typescript@0.23.2",
+        "fidelity": "L1"
+      },
+      "evidence": {
+        "kind": "ast",
+        "path": "src/auth/session.ts",
+        "range": {
+          "startLine": 4,
+          "startCol": 2,
+          "endLine": 4,
+          "endCol": 20
+        },
+        "contentHash": "sha256:1639a1b1bdb1e2c0d964c34251e8ba4ba5319f9d7f83d394554c0bbec4526677"
+      },
+      "attrs": {}
+    },
+    {
+      "type": "defines",
+      "from": "mod:ts:src/auth/session.ts",
+      "to": "ts:src/auth/session.ts#SessionStore(class)",
+      "site": "",
+      "status": "verified",
+      "precision": null,
+      "producer": {
+        "adapterId": "treesitter",
+        "adapterVersion": "0.1.0",
+        "toolVersion": "web-tree-sitter@0.27.1+tree-sitter-typescript@0.23.2",
+        "fidelity": "L1"
+      },
+      "evidence": {
+        "kind": "ast",
+        "path": "src/auth/session.ts",
+        "range": {
+          "startLine": 3,
+          "startCol": 7,
+          "endLine": 10,
+          "endCol": 1
+        },
+        "contentHash": "sha256:1639a1b1bdb1e2c0d964c34251e8ba4ba5319f9d7f83d394554c0bbec4526677"
+      },
+      "attrs": {}
+    },
+    {
+      "type": "defines",
+      "from": "mod:ts:src/auth/token-client.ts",
+      "to": "ts:src/auth/token-client.ts#fetchToken(function)",
+      "site": "",
+      "status": "verified",
+      "precision": null,
+      "producer": {
+        "adapterId": "treesitter",
+        "adapterVersion": "0.1.0",
+        "toolVersion": "web-tree-sitter@0.27.1+tree-sitter-typescript@0.23.2",
+        "fidelity": "L1"
+      },
+      "evidence": {
+        "kind": "ast",
+        "path": "src/auth/token-client.ts",
+        "range": {
+          "startLine": 1,
+          "startCol": 7,
+          "endLine": 3,
+          "endCol": 1
+        },
+        "contentHash": "sha256:1ab1b14bcf97c21219d9db27deb9685d4b7ad02b7d287868646f4518c06dd203"
+      },
+      "attrs": {}
+    },
+    {
+      "type": "exports",
+      "from": "mod:ts:src/auth/session.ts",
+      "to": "ts:src/auth/session.ts#SessionStore(class)",
+      "site": "",
+      "status": "verified",
+      "precision": null,
+      "producer": {
+        "adapterId": "treesitter",
+        "adapterVersion": "0.1.0",
+        "toolVersion": "web-tree-sitter@0.27.1+tree-sitter-typescript@0.23.2",
+        "fidelity": "L1"
+      },
+      "evidence": {
+        "kind": "ast",
+        "path": "src/auth/session.ts",
+        "range": {
+          "startLine": 3,
+          "startCol": 7,
+          "endLine": 10,
+          "endCol": 1
+        },
+        "contentHash": "sha256:1639a1b1bdb1e2c0d964c34251e8ba4ba5319f9d7f83d394554c0bbec4526677"
+      },
+      "attrs": {}
+    },
+    {
+      "type": "exports",
+      "from": "mod:ts:src/auth/token-client.ts",
+      "to": "ts:src/auth/token-client.ts#fetchToken(function)",
+      "site": "",
+      "status": "verified",
+      "precision": null,
+      "producer": {
+        "adapterId": "treesitter",
+        "adapterVersion": "0.1.0",
+        "toolVersion": "web-tree-sitter@0.27.1+tree-sitter-typescript@0.23.2",
+        "fidelity": "L1"
+      },
+      "evidence": {
+        "kind": "ast",
+        "path": "src/auth/token-client.ts",
+        "range": {
+          "startLine": 1,
+          "startCol": 7,
+          "endLine": 3,
+          "endCol": 1
+        },
+        "contentHash": "sha256:1ab1b14bcf97c21219d9db27deb9685d4b7ad02b7d287868646f4518c06dd203"
+      },
+      "attrs": {}
+    },
+    {
+      "type": "imports",
+      "from": "mod:ts:src/auth/session.ts",
+      "to": "mod:ts:src/auth/token-client.ts",
+      "site": "",
+      "status": "verified",
+      "precision": "exact",
+      "producer": {
+        "adapterId": "lang-ts",
+        "adapterVersion": "0.1.0",
+        "toolVersion": "typescript@6.0.3",
+        "fidelity": "L3"
+      },
+      "evidence": {
+        "kind": "compiler",
+        "path": "src/auth/session.ts",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 44
+        },
+        "contentHash": "sha256:1639a1b1bdb1e2c0d964c34251e8ba4ba5319f9d7f83d394554c0bbec4526677"
+      },
+      "attrs": {
+        "isDynamic": false,
+        "isTypeOnly": false,
+        "name": null,
+        "raw": "./token-client"
+      }
+    },
+    {
+      "type": "imports_symbol",
+      "from": "mod:ts:src/auth/session.ts",
+      "to": "ts:src/auth/token-client.ts#fetchToken(function)",
+      "site": "",
+      "status": "verified",
+      "precision": "exact",
+      "producer": {
+        "adapterId": "lang-ts",
+        "adapterVersion": "0.1.0",
+        "toolVersion": "typescript@6.0.3",
+        "fidelity": "L3"
+      },
+      "evidence": {
+        "kind": "compiler",
+        "path": "src/auth/session.ts",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 44
+        },
+        "contentHash": "sha256:1639a1b1bdb1e2c0d964c34251e8ba4ba5319f9d7f83d394554c0bbec4526677"
+      },
+      "attrs": {
+        "isDynamic": false,
+        "isTypeOnly": false,
+        "name": "fetchToken",
+        "raw": "./token-client"
+      }
+    },
+    {
+      "type": "references",
+      "from": "ts:src/auth/session.ts#SessionStore.refresh(method)",
+      "to": "ts:src/auth/session.ts#SessionStore.token(property)",
+      "site": "",
+      "status": "verified",
+      "precision": "exact",
+      "producer": {
+        "adapterId": "lang-ts",
+        "adapterVersion": "0.1.0",
+        "toolVersion": "typescript@6.0.3",
+        "fidelity": "L3"
+      },
+      "evidence": {
+        "kind": "compiler",
+        "path": "src/auth/session.ts",
+        "range": {
+          "startLine": 7,
+          "startCol": 9,
+          "endLine": 7,
+          "endCol": 14
+        },
+        "contentHash": "sha256:1639a1b1bdb1e2c0d964c34251e8ba4ba5319f9d7f83d394554c0bbec4526677"
+      },
+      "attrs": {
+        "occurrences": 2
+      }
+    },
+    {
+      "type": "references",
+      "from": "ts:src/auth/session.ts#SessionStore.refresh(method)",
+      "to": "ts:src/auth/token-client.ts#fetchToken(function)",
+      "site": "",
+      "status": "verified",
+      "precision": "exact",
+      "producer": {
+        "adapterId": "lang-ts",
+        "adapterVersion": "0.1.0",
+        "toolVersion": "typescript@6.0.3",
+        "fidelity": "L3"
+      },
+      "evidence": {
+        "kind": "compiler",
+        "path": "src/auth/session.ts",
+        "range": {
+          "startLine": 7,
+          "startCol": 17,
+          "endLine": 7,
+          "endCol": 27
+        },
+        "contentHash": "sha256:1639a1b1bdb1e2c0d964c34251e8ba4ba5319f9d7f83d394554c0bbec4526677"
+      },
+      "attrs": {
+        "occurrences": 1
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim:55cdaca011157a52584629801813fd26",
+      "predicate": "implements_concept",
+      "subject": {
+        "id": "ts:src/auth/token-client.ts#fetchToken(function)",
+        "kind": "symbol"
+      },
+      "object": {
+        "id": "concept:session-refresh",
+        "kind": "concept"
+      },
+      "origin": "page:concepts/session-refresh",
+      "status": "user_asserted",
+      "freshness": "current",
+      "evidence": [
+        "ev:0cfebea018efbf0cbd74dd8e4d7da32d"
+      ],
+      "history": [
+        {
+          "from": null,
+          "to": "user_asserted",
+          "actor": "user:concepts/session-refresh",
+          "reason": "asserted in the front matter of page concepts/session-refresh (relations[1])",
+          "seq": 1
+        }
+      ]
+    },
+    {
+      "id": "claim:6aedb963b417f6d78205ad5903fbc5a2",
+      "predicate": "describes",
+      "subject": {
+        "id": "page:seeded/bad-assertions",
+        "kind": "page"
+      },
+      "object": {
+        "id": "concept:seeded-bad",
+        "kind": "concept"
+      },
+      "origin": "page:seeded/bad-assertions",
+      "status": "user_asserted",
+      "freshness": "current",
+      "evidence": [
+        "ev:c22e5c6a57ce41548bdc29a26462ae31"
+      ],
+      "history": [
+        {
+          "from": null,
+          "to": "user_asserted",
+          "actor": "user:seeded/bad-assertions",
+          "reason": "asserted in the front matter of page seeded/bad-assertions (subjects[0])",
+          "seq": 1
+        }
+      ]
+    },
+    {
+      "id": "claim:76d163bd851c1468ce5000eabfc14ff1",
+      "predicate": "related_to",
+      "subject": {
+        "id": "concept:session-refresh",
+        "kind": "concept"
+      },
+      "object": {
+        "id": "concept:token-storage",
+        "kind": "concept"
+      },
+      "origin": "page:concepts/session-refresh",
+      "status": "user_asserted",
+      "freshness": "current",
+      "evidence": [
+        "ev:18a53fb0de50481b59c49efa298e7df2"
+      ],
+      "history": [
+        {
+          "from": null,
+          "to": "user_asserted",
+          "actor": "user:concepts/session-refresh",
+          "reason": "asserted in the front matter of page concepts/session-refresh (relations[2])",
+          "seq": 1
+        }
+      ]
+    },
+    {
+      "id": "claim:7cee5a3aa0185b61a4123ebbffaa1e02",
+      "predicate": "describes",
+      "subject": {
+        "id": "page:concepts/session-refresh",
+        "kind": "page"
+      },
+      "object": {
+        "id": "concept:session-refresh",
+        "kind": "concept"
+      },
+      "origin": "page:concepts/session-refresh",
+      "status": "user_asserted",
+      "freshness": "current",
+      "evidence": [
+        "ev:d4e3c63cf53790a694c639d84ad2626b"
+      ],
+      "history": [
+        {
+          "from": null,
+          "to": "user_asserted",
+          "actor": "user:concepts/session-refresh",
+          "reason": "asserted in the front matter of page concepts/session-refresh (subjects[0])",
+          "seq": 1
+        }
+      ]
+    },
+    {
+      "id": "claim:ce8ef1fb71b579b1d97a9078345f0ba5",
+      "predicate": "implements_concept",
+      "subject": {
+        "id": "ts:src/auth/session.ts#SessionStore.refresh(method)",
+        "kind": "symbol"
+      },
+      "object": {
+        "id": "concept:session-refresh",
+        "kind": "concept"
+      },
+      "origin": "page:concepts/session-refresh",
+      "status": "user_asserted",
+      "freshness": "current",
+      "evidence": [
+        "ev:756c7d2569b7c5b357047caceb99b012"
+      ],
+      "history": [
+        {
+          "from": null,
+          "to": "user_asserted",
+          "actor": "user:concepts/session-refresh",
+          "reason": "asserted in the front matter of page concepts/session-refresh (relations[0])",
+          "seq": 1
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev:0cfebea018efbf0cbd74dd8e4d7da32d",
+      "kind": "user",
+      "producer": {
+        "adapterId": "markdown",
+        "adapterVersion": "0.1.0",
+        "toolVersion": "front-matter@1"
+      },
+      "seq": 1,
+      "contentHash": "sha256:2d40554dfbdb55923182bfcb6d1799c1d0619f39c78cfe8d28d835b4708233d3",
+      "locator": {
+        "kind": "artifact",
+        "artifact": "page:concepts/session-refresh#frontmatter.relations[1]"
+      }
+    },
+    {
+      "id": "ev:18a53fb0de50481b59c49efa298e7df2",
+      "kind": "user",
+      "producer": {
+        "adapterId": "markdown",
+        "adapterVersion": "0.1.0",
+        "toolVersion": "front-matter@1"
+      },
+      "seq": 1,
+      "contentHash": "sha256:2d40554dfbdb55923182bfcb6d1799c1d0619f39c78cfe8d28d835b4708233d3",
+      "locator": {
+        "kind": "artifact",
+        "artifact": "page:concepts/session-refresh#frontmatter.relations[2]"
+      }
+    },
+    {
+      "id": "ev:756c7d2569b7c5b357047caceb99b012",
+      "kind": "user",
+      "producer": {
+        "adapterId": "markdown",
+        "adapterVersion": "0.1.0",
+        "toolVersion": "front-matter@1"
+      },
+      "seq": 1,
+      "contentHash": "sha256:2d40554dfbdb55923182bfcb6d1799c1d0619f39c78cfe8d28d835b4708233d3",
+      "locator": {
+        "kind": "artifact",
+        "artifact": "page:concepts/session-refresh#frontmatter.relations[0]"
+      }
+    },
+    {
+      "id": "ev:c22e5c6a57ce41548bdc29a26462ae31",
+      "kind": "user",
+      "producer": {
+        "adapterId": "markdown",
+        "adapterVersion": "0.1.0",
+        "toolVersion": "front-matter@1"
+      },
+      "seq": 1,
+      "contentHash": "sha256:a987c6e0d578bec3b3d5ab8918c528b85d717189262f62fda668f0d21cedd45f",
+      "locator": {
+        "kind": "artifact",
+        "artifact": "page:seeded/bad-assertions#frontmatter.subjects[0]"
+      }
+    },
+    {
+      "id": "ev:d4e3c63cf53790a694c639d84ad2626b",
+      "kind": "user",
+      "producer": {
+        "adapterId": "markdown",
+        "adapterVersion": "0.1.0",
+        "toolVersion": "front-matter@1"
+      },
+      "seq": 1,
+      "contentHash": "sha256:2d40554dfbdb55923182bfcb6d1799c1d0619f39c78cfe8d28d835b4708233d3",
+      "locator": {
+        "kind": "artifact",
+        "artifact": "page:concepts/session-refresh#frontmatter.subjects[0]"
+      }
+    }
+  ]
+}

@@ -7,7 +7,7 @@ import { homedir, tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { CLI_TEST_TIMEOUT_MS, runCli } from '../helpers/cli.js';
-import { GOLDEN_FIXTURES } from '../helpers/golden.js';
+import { GOLDEN_FIXTURES, WIKI_FIXTURES } from '../helpers/golden.js';
 import { repoPath } from '../helpers/repo.js';
 
 vi.setConfig({ testTimeout: CLI_TEST_TIMEOUT_MS });
@@ -43,6 +43,41 @@ const RANGE_KEYS = ['startLine', 'startCol', 'endLine', 'endCol'];
 const PRODUCER_KEYS = ['adapterId', 'adapterVersion', 'toolVersion', 'fidelity'];
 const CANONICAL_PATH = /^(?!\/)(?![A-Za-z]:)(?!.*\\)(?!.*(^|\/)\.{1,2}(\/|$)).+$/;
 
+/** S1 for claims and evidence: key order, sorted evidence ids, and O5/O6 (every cited item exported, and only those). */
+function checkClaims(doc: ExportDoc): void {
+  for (const c of doc.claims) {
+    expect(Object.keys(c)).toEqual(['id', 'predicate', 'subject', 'object', 'origin', 'status', 'freshness', 'evidence', 'history']);
+    for (const end of [c['subject'], c['object']] as Obj[]) expect(Object.keys(end)).toEqual(['id', 'kind']);
+    for (const h of c['history'] as Obj[]) expect(Object.keys(h)).toEqual(['from', 'to', 'actor', 'reason', 'seq']);
+    expect(c['evidence']).toEqual(codeUnitSorted(c['evidence'] as string[]));
+  }
+  const evidenceIds = new Set(doc.evidence.map((e) => e['id'] as string));
+  for (const e of doc.evidence) {
+    expect(Object.keys(e)).toEqual(['id', 'kind', 'producer', 'seq', 'contentHash', 'locator']);
+    expect(Object.keys(e['producer'] as Obj)).toEqual(['adapterId', 'adapterVersion', 'toolVersion']);
+  }
+  // O5/O6: every cited evidence item is exported, and only those.
+  expect([...new Set(doc.claims.flatMap((c) => c['evidence'] as string[]))].sort()).toEqual([...evidenceIds].sort());
+}
+
+/** S1 for one node: code nodes carry a producer and a symbol iff they are symbols; documentation nodes carry none. */
+function checkNode(n: Obj): void {
+  expect(Object.keys(n)).toEqual(['id', 'kind', 'name', 'file', 'language', 'symbol', 'producer']);
+  if (n['kind'] === 'page' || n['kind'] === 'concept') {
+    // Documentation nodes (Phase 04): no language, symbol or producer; a page is backed by its file.
+    expect([n['language'], n['symbol'], n['producer']]).toEqual([null, null, null]);
+    expect(n['file'] === null).toBe(n['kind'] === 'concept');
+    return;
+  }
+  expect(Object.keys(n['producer'] as Obj)).toEqual(PRODUCER_KEYS);
+  const s = n['symbol'] as Obj | null;
+  expect(s === null, String(n['id'])).toBe(n['kind'] !== 'symbol');
+  if (s === null) return;
+  expect(Object.keys(s)).toEqual(['qualifiedName', 'kind', 'range', 'spanHash', 'bodyFingerprint', 'exported', 'defaultExport', 'doc']);
+  expect(Object.keys(s['range'] as Obj)).toEqual(RANGE_KEYS);
+  for (const v of Object.values(s['range'] as Obj)) expect(Number.isSafeInteger(v) && (v as number) >= 0).toBe(true);
+}
+
 for (const fixture of GOLDEN_FIXTURES) {
   describe(`export golden: ${fixture}`, () => {
     let first: Buffer;
@@ -77,23 +112,15 @@ for (const fixture of GOLDEN_FIXTURES) {
       load();
       expect(Object.keys(doc)).toEqual(['format', 'revision', 'manifestHash', 'files', 'structure', 'nodes', 'edges', 'claims', 'evidence']);
       expect([doc.format, doc.revision]).toEqual(['cie-export/3', 1]);
-      // No producer writes claims yet (Phase 04 and Phase 07 add them): a fresh index exports empty sections.
-      expect([doc.claims, doc.evidence]).toEqual([[], []]);
+      // Claims come from wiki pages (Phase 04) only: a fixture without a wiki exports empty sections.
+      if (!WIKI_FIXTURES.has(fixture)) expect([doc.claims, doc.evidence]).toEqual([[], []]);
+      checkClaims(doc);
       for (const f of doc.files) {
         expect(Object.keys(f)).toEqual(f['status'] === 'indexed' ? ['path', 'status', 'hash', 'size', 'language'] : ['path', 'status', 'reason', 'size']);
         expect(Number.isSafeInteger(f['size'])).toBe(true);
       }
       for (const n of doc.structure) expect(Object.keys(n)).toEqual(['id', 'kind', 'name', 'ecosystem', 'file']);
-      for (const n of doc.nodes) {
-        expect(Object.keys(n)).toEqual(['id', 'kind', 'name', 'file', 'language', 'symbol', 'producer']);
-        expect(Object.keys(n['producer'] as Obj)).toEqual(PRODUCER_KEYS);
-        const s = n['symbol'] as Obj | null;
-        expect(s === null, String(n['id'])).toBe(n['kind'] !== 'symbol');
-        if (s === null) continue;
-        expect(Object.keys(s)).toEqual(['qualifiedName', 'kind', 'range', 'spanHash', 'bodyFingerprint', 'exported', 'defaultExport', 'doc']);
-        expect(Object.keys(s['range'] as Obj)).toEqual(RANGE_KEYS);
-        for (const v of Object.values(s['range'] as Obj)) expect(Number.isSafeInteger(v) && (v as number) >= 0).toBe(true);
-      }
+      for (const n of doc.nodes) checkNode(n);
       for (const e of doc.edges) {
         expect(Object.keys(e)).toEqual(['type', 'from', 'to', 'site', 'status', 'precision', 'producer', 'evidence', 'attrs']);
         const ev = e['evidence'] as Obj | null;

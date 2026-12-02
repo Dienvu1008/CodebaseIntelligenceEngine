@@ -11,7 +11,7 @@
  * how a CI job uses it. Without it, it exits 0 whatever it finds.
  */
 import {
-  assertionsFromPage,
+  buildDocGraph,
   buildRegistry,
   extractLinks,
   nodeKindOfId,
@@ -129,20 +129,29 @@ function conceptWithoutCode(page: LivePage & { read: { state: 'managed' } }): bo
   return !frontMatterCode && !linkCode;
 }
 
-function pageProblems(page: LivePage, targets: LinkTargets, hasher: DevRuntime['hasher'], seq: number): Problem[] {
+function pageProblems(page: LivePage, targets: LinkTargets): Problem[] {
   const read = page.read;
   if (read.state === 'unmanaged') return [{ severity: 'info', code: 'DOC_005_UNMANAGED', ...at(page, null), message: `no cie.id (${read.reason}); run \`cie dev wiki adopt\` to manage it` }];
   if (read.state === 'malformed') return [{ severity: 'error', code: read.error.code, ...at(page, null), message: read.error.message }];
   const out: Problem[] = [];
-  const s = revisionSeq(seq);
-  if (s.ok) {
-    for (const p of assertionsFromPage(read.page, read.parsed, s.value, hasher).problems) out.push({ severity: 'error', code: 'PV_005_ASSERTION_INVALID', ...at(page, null), message: `${p.path}: ${p.message}` });
-  }
   for (const l of resolveLinks(read.parsed, read.page, page.path, targets)) if (l.state === 'broken' || l.state === 'stale') out.push(linkProblem(page, l));
   if (conceptWithoutCode(page as LivePage & { read: { state: 'managed' } })) out.push({ severity: 'warning', code: 'DOC_008_NO_CODE_LINK', ...at(page, null), message: 'a concept page should link to code, or declare `abstract: true`' });
   return out;
 }
 
+/** The index's own verdict on each page's assertions (the same rules as `dev index`): invalid, repeated, or with an endpoint that does not exist at the head. */
+const ASSERTION_CODES = new Set(['PV_005_ASSERTION_INVALID', 'PV_005_ASSERTION_DUPLICATE', 'KG_001_ENDPOINT_MISSING']);
+function assertionProblems(rt: DevRuntime, head: HeadFacts, pages: readonly LivePage[]): Problem[] {
+  const s = revisionSeq(head.seq);
+  if (!s.ok) return [];
+  const graph = buildDocGraph(pages.map((p) => ({ path: p.path, bytes: p.bytes })), new Set(head.graph.nodes.map((n) => n.id as string)), s.value, rt.hasher);
+  return graph.diagnostics
+    .filter((d) => ASSERTION_CODES.has(d.code))
+    .map((d) => {
+      const [path, where] = d.where.split('#');
+      return { severity: 'error' as const, code: d.code, page: path ?? d.where, line: null, column: null, message: `${where ?? ''}: ${d.message}` };
+    });
+}
 export async function validateWiki(rt: DevRuntime): Promise<Result<ValidationReport, DomainError>> {
   const head = await loadHead(rt);
   if (!head.ok) return head;
@@ -150,7 +159,8 @@ export async function validateWiki(rt: DevRuntime): Promise<Result<ValidationRep
   if (!live.ok) return live;
   const targets = await buildTargets(rt, head.value, live.value);
   const problems: Problem[] = [];
-  for (const page of live.value) problems.push(...pageProblems(page, targets, rt.hasher, head.value.seq));
+  for (const page of live.value) problems.push(...pageProblems(page, targets));
+  problems.push(...assertionProblems(rt, head.value, live.value));
   const registry = buildRegistry(live.value.flatMap((p) => (p.read.state === 'managed' ? [{ path: p.path as string, page: p.read.page }] : [])));
   for (const d of registry.duplicates) {
     for (const path of d.paths) problems.push({ severity: 'error', code: 'DOC_005_DUPLICATE_ID', page: path, line: null, column: null, message: `page id "${d.id}" is used by ${d.paths.join(', ')}; none of them is valid` });

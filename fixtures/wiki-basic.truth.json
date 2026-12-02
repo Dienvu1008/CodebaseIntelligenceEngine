@@ -1,0 +1,26 @@
+{
+  "format": "cie-truth/1",
+  "fixture": "wiki-basic",
+  "notes": [
+    "Hand-verified against the sources (P04-10). The code is deliberately small: the fixture exists for its wiki pages, whose expected behaviour is checked by tests/golden/wiki-basic.spec.ts.",
+    "SessionStore.token is a class property; `this.token` is one references edge (from refresh).",
+    "refresh() calls fetchToken(): one calls edge and one references edge, as in ts-relations."
+  ],
+  "symbols": [
+    "ts:src/auth/session.ts#SessionStore(class)",
+    "ts:src/auth/session.ts#SessionStore.refresh(method)",
+    "ts:src/auth/session.ts#SessionStore.token(property)",
+    "ts:src/auth/token-client.ts#fetchToken(function)"
+  ],
+  "imports": [
+    "mod:ts:src/auth/session.ts -> mod:ts:src/auth/token-client.ts"
+  ],
+  "importsSymbol": [
+    "mod:ts:src/auth/session.ts -> fetchToken -> ts:src/auth/token-client.ts#fetchToken(function)"
+  ],
+  "relations": [
+    "calls ts:src/auth/session.ts#SessionStore.refresh(method) -> ts:src/auth/token-client.ts#fetchToken(function)",
+    "references ts:src/auth/session.ts#SessionStore.refresh(method) -> ts:src/auth/session.ts#SessionStore.token(property)",
+    "references ts:src/auth/session.ts#SessionStore.refresh(method) -> ts:src/auth/token-client.ts#fetchToken(function)"
+  ]
+}
