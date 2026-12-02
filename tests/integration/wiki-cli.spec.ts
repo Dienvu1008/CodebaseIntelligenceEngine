@@ -211,6 +211,24 @@ describe('docs generate and the conflict flow', () => {
     expect(readFileSync(file, 'utf8').startsWith(detached)).toBe(true);
     expect(run(w, 'wiki', 'resolve', 'concepts/session', 'code-locations', '--resolution', 'accept').stderr).toContain('DOC_CONFLICT_NONE');
   });
+  it('gives a module with a non-ASCII name a draft with a percent-encoded id', () => {
+    const w = make({ 'src/caf\u00e9.ts': 'export const x = 1;\n' });
+    index(w);
+    const r = run(w, 'docs', 'generate', '--kind', 'module');
+    expect(r.stdout).not.toContain('problem:');
+    const text = readFileSync(draft(w, 'modules/src/caf\u00e9.ts.md'), 'utf8');
+    expect(text).toContain('  id: modules/src/caf%c3%a9.ts\n');
+    expect(text).toContain('<!-- cie:begin section=symbols');
+  });
+
+  it.skipIf(process.platform === 'win32' || process.platform === 'darwin')('writes neither of two module drafts whose ids differ only in case', () => {
+    const w = make({ 'src/Foo.ts': 'export const a = 1;\n', 'src/foo.ts': 'export const b = 1;\n' });
+    index(w);
+    const r = run(w, 'docs', 'generate', '--kind', 'module');
+    expect(r.stdout).toContain('these drafts would share the page id "modules/src/foo.ts"; none of them is written');
+    expect(existsSync(draft(w, 'modules/src/foo.ts.md')) || existsSync(draft(w, 'modules/src/Foo.ts.md'))).toBe(false);
+  });
+
   it('refuses wiki resolve without a valid resolution', () => {
     const w = make();
     index(w);

@@ -20,6 +20,7 @@ import {
   err,
   moduleFacts,
   ok,
+  pageId,
   proposalFor,
   readPage,
   symbolInventory,
@@ -59,12 +60,25 @@ export interface GenerateReport extends Tally {
 
 const newTally = (): Tally => ({ written: 0, unchanged: 0, skipped: 0, conflicts: [], problems: [] });
 
-/** The drafts the head revision calls for. Names that cannot be a portable path or a page id are reported, not written. */
+/**
+ * The page id of a draft: its path without `.md`, with every character a page id cannot hold (non-ASCII, whitespace,
+ * `#`, `%`) percent-encoded, so `src/café.ts` gets `modules/src/caf%c3%a9.ts`. Page ids are case-folded (DOC-005).
+ */
+export function draftPageId(path: string): string | null {
+  const encoded = path.replace(/\.md$/, '').replace(/[^\x21-\x7e]|[#%]/gu, (c) => encodeURIComponent(c));
+  const id = pageId(encoded);
+  return id.ok ? id.value : null;
+}
+
+/**
+ * The drafts the head revision calls for. A name that cannot be a portable path or a page id is reported, not written,
+ * and so are two drafts whose ids collide once case-folded (`Foo.ts` and `foo.ts`): neither is written.
+ */
 export function planDrafts(head: HeadFacts, kinds: ReadonlySet<'concept' | 'module'>, problems: string[]): DraftPlan[] {
   const plans: DraftPlan[] = [];
   const add = (kind: 'concept' | 'module', path: string, title: string, sections: readonly GeneratedSection[]): void => {
-    const ok = canonicalizePath(path).ok && !/\s/.test(path.replace(/\.md$/, ''));
-    if (ok) plans.push({ path, id: path.replace(/\.md$/, ''), kind, title, sections });
+    const id = canonicalizePath(path).ok ? draftPageId(path) : null;
+    if (id !== null) plans.push({ path, id, kind, title, sections });
     else problems.push(`${title}: "${path}" cannot be a draft page path or page id`);
   };
   if (kinds.has('concept')) {
@@ -78,7 +92,15 @@ export function planDrafts(head: HeadFacts, kinds: ReadonlySet<'concept' | 'modu
       if (facts !== null) add('module', `modules/${n.file}.md`, n.file ?? n.name, [symbolInventory(facts), dependencyList(dependencyFacts(n.id, head.graph))]);
     }
   }
-  return plans.sort((a, b) => (a.path === b.path ? 0 : a.path < b.path ? -1 : 1));
+  const byId = new Map<string, DraftPlan[]>();
+  for (const p of plans) byId.set(p.id, [...(byId.get(p.id) ?? []), p]);
+  const clashing = new Set<string>();
+  for (const [id, same] of byId) {
+    if (same.length < 2) continue;
+    clashing.add(id);
+    problems.push(`${same.map((p) => p.path).join(', ')}: these drafts would share the page id "${id}"; none of them is written`);
+  }
+  return plans.filter((p) => !clashing.has(p.id)).sort((a, b) => (a.path === b.path ? 0 : a.path < b.path ? -1 : 1));
 }
 
 const quoted = (s: string): string => `"${s.replace(/["\\]/g, "'")}"`;

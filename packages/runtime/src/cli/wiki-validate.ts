@@ -104,7 +104,8 @@ async function buildTargets(rt: DevRuntime, head: HeadFacts, pages: readonly Liv
         case 'page':
           return pageIds.has(target.id) ? { state: 'present', changedSince: false } : { state: 'absent' };
         case 'pagePath':
-          return pagePaths.has(target.path) ? { state: 'present', changedSince: false } : { state: 'absent' };
+          // A wiki page, or any other Markdown file the head revision indexed (an ADR, a README).
+          return pagePaths.has(target.path) || files.has(target.path) ? { state: 'present', changedSince: false } : { state: 'absent' };
         case 'file':
           return files.has(target.path) ? { state: 'present', changedSince: fileChanged(target.path, since) } : { state: 'absent' };
       }
