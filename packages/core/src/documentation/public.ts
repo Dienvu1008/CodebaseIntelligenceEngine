@@ -13,3 +13,7 @@ export type { RegistryEntry, DuplicateId, PageRegistry } from './domain/page-reg
 export { buildRegistry, validateUniqueId } from './domain/page-registry.js';
 export type { ConflictResolution, SectionConflict, SectionProposal, WriteOutcome, WriteTarget } from './domain/section-writer.js';
 export { resolveConflict, writeSection } from './domain/section-writer.js';
+export type { LinkTarget, PageLink } from './domain/link-extractor.js';
+export { extractLinks } from './domain/link-extractor.js';
+export type { LinkState, LinkTargets, ResolvedLink, TargetFact } from './domain/link-resolver.js';
+export { linkProblems, resolveLinks } from './domain/link-resolver.js';
