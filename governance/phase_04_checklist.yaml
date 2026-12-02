@@ -48,8 +48,9 @@ items:
   # --- Adapters ---
   - id: P04-07
     title: adapters - markdown parser adapter and PageStore (atomic writes, locking, locked read-compare-write)
-    status: pending
-    check: "adapter tests; adversarial marker cases (T10)"
+    status: done
+    check: "tests/integration/page-store.spec.ts"
+    notes: "No separate markdown parser adapter: the page parser is pure and lives in core (P04-03), so an adapter would only wrap it. PageStore: core documentation/application/page-store.ts (PageFiles port, writePageSection = lock { read, writeSection, replace(expected = the hash that was read) }, createPage refuses to overwrite; a DOC-002 conflict goes to conflicts/<pageId>/<sectionId>.md with a header naming the three hashes, and the page is untouched) and adapters/src/documentation/file-page-store.ts (FilePageStore): paths are canonical relative paths resolved under the wiki directory or the state directory and checked by WriteConfinement on their real location (SEC-002; a link out of the wiki directory is refused); replace is temp file + fsync + rename with a short retry on Windows and a re-read compare so an editor that takes no lock cannot be overwritten (DOC_WRITE_RACE); locks are mkdir directories under <state>/locks with a holder record, a stale lock is taken over, DOC_LOCK_TIMEOUT otherwise. 17 integration tests on a real file system: on-disk DOC-002 and DOC-003 with CRLF and a BOM, no temp or lock left behind, 12 concurrent writers lose nothing, lock timeout and stale takeover, the late human edit, escape attempts (.., absolute, drive, reserved name, no wikiDir, link out, conflict page id). Mutation-checked: no lock, no race compare, no confinement and no conflict handling each fail tests. Not done: the conflict record in state.db for sync status (Phase 06 UI); the T10 adversarial marker cases are exercised in DOC-007 and in the Markdown fixture of P04-10."
   - id: P04-08
     title: template generators - concept, module and component code-location tables, symbol inventories, dependency lists
     status: pending

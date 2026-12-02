@@ -21,3 +21,5 @@ export type { AssertionProblem, PageAssertions } from './domain/user-assertions.
 export { assertionsFromPage, nodeKindOfId } from './domain/user-assertions.js';
 export type { DocDiagnostic, DocGraph, DocInput, DocNode, DocStats } from './domain/doc-graph.js';
 export { buildDocGraph } from './domain/doc-graph.js';
+export type { PageFiles, PageTarget, PageWrite } from './application/page-store.js';
+export { createPage, writePageSection } from './application/page-store.js';

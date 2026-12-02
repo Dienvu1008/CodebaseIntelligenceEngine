@@ -5,6 +5,7 @@
  * subfolder (DEPENDENCY_RULES §4). Only this entry point is exported.
  */
 export { defaultUserConfigDir, FileConfigSource, USER_CONFIG_FILE, WORKSPACE_CONFIG_FILE } from './config/file-config-source.js';
+export { FilePageStore, type FilePageStoreOptions } from './documentation/file-page-store.js';
 export { GuardedFileSystem } from './fs/guarded-file-system.js';
 export { NodeHasher, SystemClock } from './fs/system.js';
 export { JsonWorkspaceRepository, newWorkspaceId } from './fs/workspace-identity.js';
