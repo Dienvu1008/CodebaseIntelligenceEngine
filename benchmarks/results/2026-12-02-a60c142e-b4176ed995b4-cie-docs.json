@@ -1,0 +1,39 @@
+{
+  "format": "cie-docs-timing/1",
+  "createdAt": "2026-12-02",
+  "cie": {
+    "commit": "a60c142ee385b9da9de17f62359902f7c0752da1",
+    "dirty": false
+  },
+  "machine": "b4176ed995b4 (i5-12400F, 16 GB, win32, Node 24.15.0)",
+  "workspace": "the CIE repository itself (310 extracted files, 3219 symbols; docs/wiki: 6 pages, 5 concepts, 23 user assertions)",
+  "method": "wall time of one CLI process per command (process start, grammar and compiler load included), fresh state directory per run, three runs; Ollama not running; free RAM about 2 GB",
+  "note": "measurement only, no thresholds (NFR-066)",
+  "runs": [
+    {
+      "validate": 0.89,
+      "generateAgain": 3.29,
+      "generateFresh": 10.63,
+      "index": 7.5
+    },
+    {
+      "validate": 0.88,
+      "generateAgain": 3.15,
+      "generateFresh": 10.52,
+      "index": 6.23
+    },
+    {
+      "validate": 0.94,
+      "generateAgain": 3.13,
+      "generateFresh": 8.78,
+      "index": 7.1
+    }
+  ],
+  "medianSeconds": {
+    "index": 7.1,
+    "validate": 0.89,
+    "generateFresh": 10.52,
+    "generateAgain": 3.15
+  },
+  "drafts": "314 pages, 623 sections on a fresh run; a second run writes nothing (all unchanged)"
+}

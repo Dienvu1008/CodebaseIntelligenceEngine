@@ -75,8 +75,10 @@ items:
   # --- Governance, fitness, quality ---
   - id: P04-12
     title: Benchmarks re-run with the documentation stages, without thresholds (B-01, B-02, B-10, B-11 on Zod, Requests, CodeForge-v2)
-    status: pending
+    status: done
     check: "benchmarks/results"
+    results: "benchmarks/results/2026-12-02-a60c142e-b4176ed995b4-{requests,zod,codeforge-v2,codeforge-v2-worktree}.json (clean commit a60c142, Ollama off, free RAM 2.0-2.5 GB) and 2026-12-02-a60c142e-b4176ed995b4-cie-docs.json. All scenarios deterministic (export bytes). B-02 warm in-process medians, Phase 03 to Phase 04: Requests 1.02 s to 0.85 s, CodeForge-v2 8.96 s to 7.72 s, CodeForge-v2 worktree 15.5 s to 12.1 s (identical work counts: the documentation stage costs nothing measurable without a wiki; the lower times follow the higher free memory, not a code change), Zod 13.2 s to 14.8 s with peak RSS 881 MB to 1472 MB and index.db 52 to 67 MB. On CIE's own repository (6 wiki pages, 23 user assertions; wall time per CLI process, median of three): index 7.1 s, wiki validate 0.89 s, docs generate 10.5 s fresh (314 drafts, 623 sections) and 3.2 s again (nothing written). No thresholds (NFR-066)."
+    notes: "None of the three reference repositories has a wiki, so their numbers measure Phase 04 only through the manifest change of P04-01. The Zod change is that change: packages/zod/package.json is now indexed (741 to 742 files), the self-reference zod/v3 resolves, unresolved nodes disappear (12532 to 8332 nodes) and resolved relations appear (43234 to 63176 edges). The peak RSS rise (about +590 MB) is not attributed: the likely cause is the type checker following the resolved package into more source files per Program, but no profile was taken. The documentation commands were timed on CIE itself because it is the only measured repository with a wiki."
   - id: P04-13
     title: docs/phases/PHASE_04_SIGNOFF.md written with evidence, deferred items and self-review
     status: pending
