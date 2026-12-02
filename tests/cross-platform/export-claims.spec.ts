@@ -11,7 +11,7 @@ import { claimRecord, evidenceRecord, KnowledgeClaim, type ClaimRecord, type Evi
 import { ClaimVerifier } from '@cie/core/verification';
 import { serializeExport } from '@cie/runtime';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { code, evidence, hasher, path as cpath, PRODUCER, seq, source, SYSTEM, unwrap, view } from '../helpers/claims.js';
+import { code, evidence, hasher, hash, path as cpath, PRODUCER, seq, source, SYSTEM, unwrap, view } from '../helpers/claims.js';
 import { codeGraphOf } from '../helpers/code-graph.js';
 import { cseq, job, sandbox, stageAll, type Sandbox } from '../helpers/index-store.js';
 
@@ -31,14 +31,15 @@ const B = { id: 'ts:src/b.ts#b(function)' as NodeId, kind: 'symbol' as const };
 const common = { actor: SYSTEM, reason: 'test', seq: seq(1) };
 const llmEvidence = evidence('llm');
 const heuristicEvidence = evidence('heuristic');
-const compilerEvidence = evidence('compiler', { locator: source('src/b.ts') });
+// PV-001: a verified claim's evidence must still match the file it points at, so it carries the real content hash.
+const compilerEvidence = evidence('compiler', { locator: source('src/b.ts'), contentHash: hash(FILES['src/b.ts']) });
 
 /** inferred (heuristic + llm evidence), unknown (no evidence) and verified (compiler evidence). */
 function claims() {
   const inferred = unwrap(KnowledgeClaim.propose({ ...common, subject: A, predicate: 'calls', object: B, origin: { kind: 'heuristic', id: 'h1' }, status: 'inferred', evidence: [heuristicEvidence, llmEvidence] }, hasher));
   const unknown = unwrap(KnowledgeClaim.propose({ ...common, subject: B, predicate: 'calls', object: A, origin: { kind: 'heuristic', id: 'h2' }, status: 'unknown', evidence: [] }, hasher));
   const toVerify = unwrap(KnowledgeClaim.propose({ ...common, subject: A, predicate: 'calls', object: B, origin: { kind: 'heuristic', id: 'h3' }, status: 'inferred', evidence: [compilerEvidence] }, hasher));
-  const verified = unwrap(ClaimVerifier.verify(toVerify, view(), PRODUCER, 'the compiler confirms the call'));
+  const verified = unwrap(ClaimVerifier.verify(toVerify, view(1, { 'src/b.ts': FILES['src/b.ts'] }), PRODUCER, 'the compiler confirms the call'));
   return { inferred, unknown, verified };
 }
 const records = (...cs: KnowledgeClaim[]): ClaimRecord[] => cs.map(claimRecord);

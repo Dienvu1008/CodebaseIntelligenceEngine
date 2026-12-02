@@ -9,7 +9,7 @@
  * kinds and status satisfy the predicate's signature (KG-002), and every cited evidence item exists (PV-003).
  */
 import type Database from 'better-sqlite3';
-import { relationViolations, type CanonicalPath, type ClaimRecord, type ClaimSet, type EvidenceLocatorRecord, type EvidenceRecord, type StageStats } from '@cie/core';
+import { relationViolations, supportsVerified, type CanonicalPath, type ClaimRecord, type ClaimSet, type EvidenceLocatorRecord, type EvidenceRecord, type StageStats } from '@cie/core';
 import type { VisibleAt } from './structure-store.js';
 
 /** Thrown inside the staging transaction so partial writes roll back; mapped to a Result by the store. */
@@ -161,23 +161,48 @@ export function selectClaims(db: Database.Database, visibleAt: VisibleAt, seq: n
   return { claims, evidence };
 }
 
-/** KG-001, KG-002 and PV-003 over the stored claims visible at `seq`. */
+/**
+ * PV-001 for one stored claim: a `verified` claim whose freshness is `current` needs evidence that supports it at
+ * `seq` (`supportsVerified`: a deterministic kind, observed no later than `seq`, and still matching what its
+ * locator points at). A source locator points at a file, and its hash is that file's hash at `seq`. An artifact
+ * locator names something the store cannot re-read, so it never supports `verified` here.
+ *
+ * Only claims written at `seq` are checked, and stale claims are exempt. A claim carried over from an earlier
+ * revision whose file has since changed is no publish violation: downgrading it to stale is the job of staleness
+ * propagation (Phase 05, violation class DOWNGRADE), and refusing every edit that touches a cited file would block
+ * indexing.
+ */
+function unsupportedVerified(db: Database.Database, visibleAt: VisibleAt, seq: number, claim: ClaimRecord): boolean {
+  const item = db.prepare('select e.kind, e.seq, e.content_hash as hash, e.locator_kind as locator, fk.path from evidence e left join file_key fk on fk.key = e.file_key where e.evidence_id = ?');
+  const fileHash = db.prepare(`select f.hash from file f join file_key k on k.key = f.file_key where k.path = @path and ${visibleAt('f')}`).pluck();
+  return !claim.evidence.some((id) => {
+    const e = item.get(id) as { kind: EvidenceRecord['kind']; seq: number; hash: string; locator: string; path: string | null } | undefined;
+    if (e === undefined || e.locator !== 'source' || e.path === null) return false;
+    return supportsVerified({ kind: e.kind, seq: e.seq, contentHash: e.hash }, (fileHash.get({ path: e.path, seq }) as string | undefined) ?? null, seq);
+  });
+}
+
+/** KG-001, KG-002, PV-001 and PV-003 over the stored claims visible at `seq`. */
 export function claimViolations(db: Database.Database, visibleAt: VisibleAt, seq: number): string[] {
   const rows = db
     .prepare(
-      `select c.claim_id, c.predicate, c.status, c.data, s.node_id as subject_id, s.kind as subject_kind, o.node_id as object_id, o.kind as object_kind,
+      `select c.claim_id, c.predicate, c.status, c.data, c.valid_from_seq as from_seq, s.node_id as subject_id, s.kind as subject_kind, o.node_id as object_id, o.kind as object_kind,
               exists (select 1 from node n where n.node_key = c.subject_key and ${visibleAt('n')}) as subject_ok,
               exists (select 1 from node n where n.node_key = c.object_key and ${visibleAt('n')}) as object_ok
        from claim c join node_key s on s.key = c.subject_key join node_key o on o.key = c.object_key
        where ${visibleAt('c')} order by c.claim_id`,
     )
-    .all({ seq }) as Array<{ claim_id: string; predicate: string; status: string; data: string; subject_id: string; subject_kind: string; object_id: string; object_kind: string; subject_ok: number; object_ok: number }>;
+    .all({ seq }) as Array<{ claim_id: string; predicate: string; status: string; data: string; from_seq: number; subject_id: string; subject_kind: string; object_id: string; object_kind: string; subject_ok: number; object_ok: number }>;
   const hasEvidence = db.prepare('select 1 from evidence where evidence_id = ?');
   const out: string[] = [];
   for (const r of rows) {
     if (r.subject_ok === 0 || r.object_ok === 0) out.push(`KG-001: claim ${r.claim_id} has an endpoint not visible at seq ${seq} (${r.subject_ok === 0 ? r.subject_id : r.object_id})`);
     for (const v of relationViolations({ type: r.predicate, fromKind: r.subject_kind, toKind: r.object_kind, status: r.status }, `claim ${r.claim_id}`)) out.push(v);
-    for (const id of (JSON.parse(r.data) as ClaimRecord).evidence) {
+    const record = JSON.parse(r.data) as ClaimRecord;
+    if (r.status === 'verified' && record.freshness === 'current' && r.from_seq === seq && unsupportedVerified(db, visibleAt, seq, record)) {
+      out.push(`PV-001: claim ${r.claim_id} is verified and current but no deterministic evidence matches the content of its file at seq ${seq}`);
+    }
+    for (const id of record.evidence) {
       if (hasEvidence.get(id) === undefined) out.push(`PV-003: claim ${r.claim_id} cites evidence ${id}, which is not stored`);
     }
   }

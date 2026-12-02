@@ -5,7 +5,7 @@
  *  - Evidence is built only through `createEvidence`, which enforces PV-003 (kind, producer, seq, content
  *    hash and a locator: a workspace path with an optional range, or an artifact reference). Its id is
  *    derived from its content, so the same observation always gets the same id.
- *  - `qualifyingEvidence` is the single definition of PV-001's "deterministic evidence that still matches
+ *  - `qualifyingEvidence` (evidence-support.ts) is the single definition of PV-001's "deterministic evidence that still matches
  *    the revision". ClaimVerifier and the RevisionValidator both use it.
  */
 import type { CanonicalPath, ClaimId, ContentHash, DomainError, EvidenceId, Hasher, NodeId, Result, RevisionSeq, SourceRange } from '../../shared-kernel/index.js';
@@ -102,15 +102,6 @@ export interface RevisionView {
   /** Current content hash of the locator's target at `seq`, or null when it no longer exists. */
   currentHash(locator: EvidenceLocator): ContentHash | null;
 }
-
-/**
- * PV-001: the evidence items that can support `verified` at `view.seq`: deterministic kind, observed no
- * later than the revision, and still matching the current content of what they point at.
- */
-export function qualifyingEvidence(evidence: readonly Evidence[], view: RevisionView): readonly Evidence[] {
-  return evidence.filter((e) => isDeterministic(e.kind) && e.seq <= view.seq && view.currentHash(e.locator) === e.contentHash);
-}
-
 /** Who performs a claim transition (PV-002 records it). LLM actors can never change a status (AI-002). */
 export interface ClaimActor {
   readonly kind: 'system' | 'producer' | 'user' | 'llm';

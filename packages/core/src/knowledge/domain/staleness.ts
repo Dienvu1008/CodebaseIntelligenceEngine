@@ -15,7 +15,8 @@
  * touched by a revision, inside the publish transaction, is StalenessPropagation in Phase 05.
  */
 import type { ClaimId, EvidenceId, RevisionSeq } from '../../shared-kernel/index.js';
-import { isDeterministic, qualifyingEvidence, type ClaimFreshness, type ClaimStatus, type Evidence, type RevisionView } from './provenance.js';
+import { qualifyingEvidence } from './evidence-support.js';
+import { isDeterministic, type ClaimFreshness, type ClaimStatus, type Evidence, type RevisionView } from './provenance.js';
 
 export interface FreshnessEvaluation {
   readonly claim: ClaimId;

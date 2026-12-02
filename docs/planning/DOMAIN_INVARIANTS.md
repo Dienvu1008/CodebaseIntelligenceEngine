@@ -150,6 +150,7 @@ Architecture rules are **fitness functions** (FF-*), not domain invariants (see 
 - **Enforcement:** `domain:` ClaimVerifier; `validator:` pre-publish query; StalenessEvaluator.
 - **Violation:** DOWNGRADE · **Kind:** Hard · **Severity:** CRITICAL · **Phase:** 03
 - **Test:** `tests/invariants/pv/pv-001.spec.ts`
+- **Implementation note (Phase 04):** `supportsVerified` is the single per-evidence test. The publish check (`claimViolations`, PV-001) applies it to `verified`, `current` claims written at the publishing revision: a source locator is matched against the file hash at that seq, and an artifact locator never supports `verified` in the store. Claims carried over from an earlier revision whose evidence has since changed are not refused, because downgrading them is staleness propagation (Phase 05).
 
 ### PV-002: No silent promotion
 - **Definition:** Claim status changes follow only the transition table in DOMAIN_MODEL §5. A transition into `verified` can only be performed by `ClaimVerifier`, and every transition is recorded with an actor and a reason.

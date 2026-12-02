@@ -33,8 +33,8 @@ export {
   formatActor,
   formatOrigin,
   isDeterministic,
-  qualifyingEvidence,
 } from './domain/provenance.js';
+export { qualifyingEvidence, supportsVerified } from './domain/evidence-support.js';
 export type { ClaimProposal, ClaimTransition, ProposedStatus, UserAssertion } from './domain/claim.js';
 export type { EvaluableClaim, FreshnessEvaluation } from './domain/staleness.js';
 export { StalenessEvaluator } from './domain/staleness.js';

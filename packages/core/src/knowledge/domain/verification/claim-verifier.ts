@@ -18,7 +18,8 @@
  */
 import type { ClaimId, DomainError, EvidenceId, Result, RevisionSeq } from '../../../shared-kernel/index.js';
 import { domainError, err } from '../../../shared-kernel/index.js';
-import { checkActor, qualifyingEvidence, type ClaimActor, type ClaimStatus, type Evidence, type RevisionView } from '../provenance.js';
+import { qualifyingEvidence } from '../evidence-support.js';
+import { checkActor, type ClaimActor, type ClaimStatus, type Evidence, type RevisionView } from '../provenance.js';
 
 let mint: (claim: ClaimId, evidence: readonly EvidenceId[], seq: RevisionSeq, qualifying: readonly EvidenceId[]) => VerificationToken;
 

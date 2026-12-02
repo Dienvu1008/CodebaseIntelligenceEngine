@@ -3,8 +3,8 @@
   "note": "FF-CPX-001 export-count ratchet (P03-13). A module may declare at most `limit` exported symbols, except the modules listed here, which may not exceed their recorded maximum. An entry whose module is back within the limit (or gone) must be deleted: tests/fitness/export-count.spec.ts fails on a stale entry, so the list can only shrink.",
   "modules": {
     "packages/core/src/knowledge/domain/provenance.ts": {
-      "max": 20,
-      "reason": "Claim and evidence vocabulary: statuses, evidence kinds and locator types, createEvidence, qualifyingEvidence, actors, origins and claimId. Mostly types and constants of one concept. Candidate split when Phase 04 adds user-asserted origins: evidence.ts and claim-vocabulary.ts."
+      "max": 19,
+      "reason": "Claim and evidence vocabulary: statuses, evidence kinds and locator types, createEvidence, actors, origins and claimId. Mostly types and constants of one concept. Candidate split when Phase 04 adds user-asserted origins: evidence.ts and claim-vocabulary.ts."
     },
     "packages/core/src/query/domain/traversal.ts": {
       "max": 18,
