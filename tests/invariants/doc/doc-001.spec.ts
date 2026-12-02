@@ -59,7 +59,7 @@ describe('DOC-001: ownership is explicit', () => {
           expect(block.startsWith('<!-- cie:begin')).toBe(true);
           expect(block.endsWith('-->')).toBe(true);
           expect(new TextDecoder().decode(bytes.subarray(s.contentStart, s.contentEnd))).toBe((source?.content ?? '').replace(/\r?\n/g, eol));
-          expect(source === undefined ? '' : block.startsWith(beginMarker(source).replace(/\r?\n/g, eol))).toBe(true);
+          expect(source === undefined ? '' : block.startsWith(beginMarker(source, eol))).toBe(true);
         }
       }),
       { numRuns: 200 },

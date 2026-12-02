@@ -11,3 +11,5 @@ export type { PageRead } from './domain/read-page.js';
 export { readPage } from './domain/read-page.js';
 export type { RegistryEntry, DuplicateId, PageRegistry } from './domain/page-registry.js';
 export { buildRegistry, validateUniqueId } from './domain/page-registry.js';
+export type { ConflictResolution, SectionConflict, SectionProposal, WriteOutcome, WriteTarget } from './domain/section-writer.js';
+export { resolveConflict, writeSection } from './domain/section-writer.js';
