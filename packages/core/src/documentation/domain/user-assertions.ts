@@ -28,6 +28,8 @@ export interface AssertionProblem {
 
 export interface PageAssertions {
   readonly claims: readonly KnowledgeClaim[];
+  /** The front-matter path of each claim, in the same order (subjects[0], elations[2]). */
+  readonly sources: readonly string[];
   readonly problems: readonly AssertionProblem[];
 }
 
@@ -87,20 +89,23 @@ export function assertionsFromPage(page: WikiPage, parsed: ParsedPage, seq: Revi
   const pageNode: ClaimNode = { id: `page:${page.id}` as NodeId, kind: 'page' };
   const ctx: Context = { pageId: page.id, hash: hasher.sha256Text(parsed.frontMatterText), hasher, seq };
   const claims: KnowledgeClaim[] = [];
+  const sources: string[] = [];
   const problems: AssertionProblem[] = [];
-  const take = (r: { claim: KnowledgeClaim } | { problem: AssertionProblem }): void => {
-    if ('claim' in r) claims.push(r.claim);
-    else problems.push(r.problem);
+  const take = (path: string, r: { claim: KnowledgeClaim } | { problem: AssertionProblem }): void => {
+    if ('claim' in r) {
+      claims.push(r.claim);
+      sources.push(path);
+    } else problems.push(r.problem);
   };
   const subjects = page.frontMatter.subjects.map((s) => node(s));
   page.frontMatter.subjects.forEach((s, i) => {
     const n = subjects[i] ?? null;
     if (n === null) problems.push({ path: `subjects[${i}]`, message: `"${s}" is not a node id` });
-    else take(assertion(ctx, `subjects[${i}]`, 'describes', pageNode, n));
+    else take(`subjects[${i}]`, assertion(ctx, `subjects[${i}]`, 'describes', pageNode, n));
   });
   const primary = subjects.find((s): s is ClaimNode => s !== null) ?? null;
-  page.frontMatter.relations.forEach((r, i) => take(relation(ctx, `relations[${i}]`, r, primary)));
-  return { claims, problems };
+  page.frontMatter.relations.forEach((r, i) => take(`relations[${i}]`, relation(ctx, `relations[${i}]`, r, primary)));
+  return { claims, sources, problems };
 }
 
 /** One end of a relation: the node it names, the page's primary subject when omitted, or why it cannot be one. */

@@ -19,3 +19,5 @@ export type { LinkState, LinkTargets, ResolvedLink, TargetFact } from './domain/
 export { linkProblems, resolveLinks } from './domain/link-resolver.js';
 export type { AssertionProblem, PageAssertions } from './domain/user-assertions.js';
 export { assertionsFromPage, nodeKindOfId } from './domain/user-assertions.js';
+export type { DocDiagnostic, DocGraph, DocInput, DocNode, DocStats } from './domain/doc-graph.js';
+export { buildDocGraph } from './domain/doc-graph.js';

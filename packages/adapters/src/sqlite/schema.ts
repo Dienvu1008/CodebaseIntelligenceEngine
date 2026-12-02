@@ -11,7 +11,7 @@ import Database from 'better-sqlite3';
 import { domainError, err, ok, RELATION_TYPES, type Clock, type DomainError, type Result, type WorkspaceId } from '@cie/core';
 
 /** Bump whenever the DDL below changes. Older files are rebuilt. */
-export const INDEX_SCHEMA_VERSION = 7;
+export const INDEX_SCHEMA_VERSION = 8;
 
 const DDL = `
 create table meta (key text primary key, value text not null) strict;
@@ -70,11 +70,13 @@ create unique index file_head_unique on file(file_key) where valid_to_seq is nul
 --  * structural (FR-006, Phase 01): directory, package, project;
 --  * code (Phase 02): module, symbol, external, unresolved. They always record their producer and fidelity
 --    (SY-005), and \`data\` holds the canonical JSON of the projected record (row equality = same version).
+--  * documentation (Phase 04): page (backed by its wiki file) and concept (no file; it exists while a page asserts it).
+--    They have no producer or fidelity; \`data\` holds the canonical JSON of the record.
 create table node_key (key integer primary key, node_id text not null unique, kind text not null) strict;
 create table node (
   id integer primary key,
   node_key integer not null references node_key(key),
-  kind text not null check (kind in ('directory','package','project','module','symbol','external','unresolved')),
+  kind text not null check (kind in ('directory','package','project','module','symbol','external','unresolved','page','concept')),
   name text not null,
   ecosystem text,
   file_key integer references file_key(key),
@@ -92,8 +94,8 @@ create table node (
   valid_from_seq integer not null,
   valid_to_seq integer,
   check (valid_to_seq is null or valid_to_seq > valid_from_seq),
-  check (kind in ('directory','package','project') or (producer is not null and fidelity is not null and data is not null)),
-  check (kind not in ('module','symbol') or file_key is not null),
+  check (kind in ('directory','package','project','page','concept') or (producer is not null and fidelity is not null and data is not null)),
+  check (kind not in ('module','symbol','page') or file_key is not null),
   check (kind <> 'symbol' or (qualified_name is not null and symbol_kind is not null and start_line is not null
                               and span_hash is not null and body_fingerprint is not null and exported is not null))
 ) strict;

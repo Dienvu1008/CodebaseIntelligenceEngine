@@ -18,6 +18,7 @@ import {
   type ClaimRecord,
   type CodeEdge,
   type CodeNode,
+  type DocNode,
   type DomainError,
   type EvidenceRecord,
   type ProducerRef,
@@ -31,7 +32,11 @@ export const EXPORT_FORMAT = 'cie-export/3';
 const range = (r: SourceRange) => ({ startLine: r.startLine, startCol: r.startCol, endLine: r.endLine, endCol: r.endCol });
 const producer = (p: ProducerRef) => ({ adapterId: p.adapterId, adapterVersion: p.adapterVersion, toolVersion: p.toolVersion, fidelity: p.fidelity });
 
-export function exportNode(n: CodeNode) {
+const isDocNode = (n: CodeNode | DocNode): n is DocNode => n.kind === 'page' || n.kind === 'concept';
+
+/** A node of the export: a code node, or a page or concept node (no language, symbol or producer). */
+export function exportNode(n: CodeNode | DocNode) {
+  if (isDocNode(n)) return { id: n.id, kind: n.kind, name: n.name, file: n.file, language: null, symbol: null, producer: null };
   const s = n.symbol;
   return {
     id: n.id,
@@ -112,7 +117,7 @@ export interface ExportInput {
   readonly manifestHash: string;
   readonly files: readonly unknown[];
   readonly structure: readonly unknown[];
-  readonly nodes: readonly CodeNode[];
+  readonly nodes: readonly (CodeNode | DocNode)[];
   readonly edges: readonly CodeEdge[];
   readonly claims: readonly ClaimRecord[];
   readonly evidence: readonly EvidenceRecord[];
@@ -143,6 +148,8 @@ export async function exportHead(rt: DevRuntime): Promise<Result<string, DomainE
   if (!structure.ok) return structure;
   const graph = await rt.index.store.graphAt(head.seq);
   if (!graph.ok) return graph;
+  const docNodes = await rt.index.store.docNodesAt(head.seq);
+  if (!docNodes.ok) return docNodes;
   const claims = await rt.index.store.claimsAt(head.seq);
   if (!claims.ok) return claims;
   const manifest = buildManifest(files.value, new NodeHasher());
@@ -153,7 +160,7 @@ export async function exportHead(rt: DevRuntime): Promise<Result<string, DomainE
       manifestHash: manifest.value.manifestHash,
       files: manifest.value.entries,
       structure: structure.value,
-      nodes: graph.value.nodes,
+      nodes: [...graph.value.nodes, ...docNodes.value],
       edges: graph.value.edges,
       claims: claims.value.claims,
       evidence: claims.value.evidence,

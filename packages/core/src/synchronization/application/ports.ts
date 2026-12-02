@@ -13,6 +13,7 @@ import type {
   SourceRange,
 } from '../../shared-kernel/index.js';
 import type { CodeGraph } from '../../code-intelligence/public.js';
+import type { DocStageStats, DocStaging } from './doc-ports.js';
 import type { ManifestEntry, StructuralNode } from '../../workspace/public.js';
 import type {
   ChangeKind,
@@ -87,6 +88,15 @@ export interface RevisionWriter {
    * KG_001_UNKNOWN_NODE, and then writes nothing.
    */
   stageGraph(seq: RevisionSeq, graph: CodeGraph): Promise<Result<{ readonly nodes: StageStats; readonly edges: StageStats }, DomainError>>;
+  /**
+   * Stages the documentation of the revision (P04-06b): the page and concept nodes, and the page producer's user
+   * assertions with their evidence. Requires the code graph staged first. Nodes are diffed like the code graph (rows
+   * that no longer appear are closed). Unlike claims from any other producer, the user assertions of pages are
+   * replaced as a set: a page-origin claim that is no longer asserted is retracted (PV-005 keeps every other
+   * producer away from them). Fails with PV_005_USER_CLAIM_PROTECTED, KG_001_UNKNOWN_NODE or CLAIM_EVIDENCE_UNKNOWN,
+   * and then writes nothing.
+   */
+  stageDocs(seq: RevisionSeq, docs: DocStaging): Promise<Result<DocStageStats, DomainError>>;
   markValidating(seq: RevisionSeq): Promise<Result<void, DomainError>>;
   /** RevisionValidator checks on the staged revision. An empty list means valid. */
   validate(seq: RevisionSeq): Promise<readonly string[]>;

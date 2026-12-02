@@ -20,6 +20,8 @@ import { jobTransition } from '../domain/lifecycle.js';
 import { planRecovery, type RecoveryAction } from '../domain/recovery.js';
 import type { ChangeSeq } from '../domain/types.js';
 import { buildCodeGraph, type BuiltCodeGraph, type CodeDiagnostic, type CodeIntelligenceDeps, type CodeStats } from './code-graph-build.js';
+import { buildDocs, type BuiltDocs, type DocumentationDeps } from './docs-build.js';
+import type { DocStageStats } from './doc-ports.js';
 import type { JobRecord, JobRepository, Lease, LeaseManager, RevisionStore, RevisionWriter, StageStats } from './ports.js';
 import { DEFAULT_SPAN_SAMPLE, verifySpans } from './span-check.js';
 
@@ -51,6 +53,8 @@ export interface IndexServiceDeps {
   readonly jobs?: JobRepository;
   /** Language adapters. Without them the revision gets an empty code graph (structure only). */
   readonly code?: CodeIntelligenceDeps;
+  /** Wiki pages (P04-06b). Without it, no documentation is staged and the revision has no page or concept nodes. */
+  readonly docs?: DocumentationDeps;
   /**
    * Span hashes recomputed before publish (SY-003 b), DEFAULT_SPAN_SAMPLE when omitted; null rehashes every
    * symbol (tests). Bounds are always checked for every symbol.
@@ -72,6 +76,9 @@ export interface IndexOutcome {
   readonly graph: { readonly nodes: StageStats; readonly edges: StageStats };
   readonly code: CodeStats;
   readonly codeDiagnostics: readonly CodeDiagnostic[];
+  readonly docs: BuiltDocs['stats'];
+  readonly docStaging: DocStageStats;
+  readonly docDiagnostics: BuiltDocs['diagnostics'];
   readonly spans: SpanStats;
   readonly recovered: readonly RecoveryAction[];
   readonly enumeration: Pick<EnumerationResult, 'unrepresentable' | 'unlistable' | 'ignored'>;
@@ -120,7 +127,10 @@ async function buildAndPublish(
   });
   if (!code.ok) return code;
 
-  const staged = await stageEverything(deps, lease, seq, manifest.value.entries, code.value);
+  const docs = await buildDocs(deps.docs, deps.hasher, manifest.value.entries, code.value.graph.nodes, seq, deps.signal);
+  if (!docs.ok) return docs;
+
+  const staged = await stageEverything(deps, lease, seq, manifest.value.entries, code.value, docs.value);
   if (!staged.ok) return staged;
   const published = await validateAndPublish(deps, seq);
   if (!published.ok) return published;
@@ -132,6 +142,8 @@ async function buildAndPublish(
     ...staged.value,
     code: code.value.stats,
     codeDiagnostics: code.value.diagnostics,
+    docs: docs.value.stats,
+    docDiagnostics: docs.value.diagnostics,
     spans: published.value,
     recovered,
     enumeration: { unrepresentable, unlistable, ignored },
@@ -144,7 +156,8 @@ async function stageEverything(
   seq: RevisionSeq,
   entries: readonly ManifestEntry[],
   code: BuiltCodeGraph,
-): Promise<Result<{ files: StageStats; structure: StageStats; graph: { nodes: StageStats; edges: StageStats } }, DomainError>> {
+  docs: BuiltDocs,
+): Promise<Result<{ files: StageStats; structure: StageStats; graph: { nodes: StageStats; edges: StageStats }; docStaging: DocStageStats }, DomainError>> {
   // Enumeration and extraction can take long on big repositories: renew before writing (SN-004).
   const renewed = await deps.lease.renew(lease, deps.leaseTtlMs);
   if (!renewed.ok) return renewed;
@@ -154,8 +167,10 @@ async function stageEverything(
   if (!structure.ok) return structure;
   const graph = await deps.store.stageGraph(seq, code.graph);
   if (!graph.ok) return graph;
+  const docStaging = await deps.store.stageDocs(seq, docs.staging);
+  if (!docStaging.ok) return docStaging;
   await deps.onStage?.('staged');
-  return ok({ files: files.value, structure: structure.value, graph: graph.value });
+  return ok({ files: files.value, structure: structure.value, graph: graph.value, docStaging: docStaging.value });
 }
 
 const NO_SPANS: SpanStats = { total: 0, checked: 0, unverifiable: 0 };

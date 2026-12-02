@@ -21,6 +21,7 @@ import {
   type OpenedStateStore,
 } from '@cie/adapters';
 import {
+  DEFAULT_WIKI_DIR,
   domainError,
   enumerateWorkspace,
   err,
@@ -169,6 +170,7 @@ export async function openDevRuntime(opts: DevRuntimeOptions): Promise<Result<De
         ...(onStage === undefined ? {} : { onStage }),
         ...(state === null ? {} : { jobs: state.jobs }),
         code: { registry: registered.value, fs },
+        docs: { fs, wikiDir: settings.value.wikiDir ?? DEFAULT_WIKI_DIR },
         ...(opts.spanSample === undefined ? {} : { spanSample: opts.spanSample }),
       });
     },

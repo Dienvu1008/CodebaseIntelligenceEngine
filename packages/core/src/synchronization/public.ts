@@ -18,6 +18,9 @@ export { planRecovery } from './domain/recovery.js';
 export type { IndexOutcome, IndexServiceDeps, IndexStage, SpanStats } from './application/index-service.js';
 export type { CodeDiagnostic, CodeIntelligenceDeps, CodeStats } from './application/code-graph-build.js';
 export { runFullIndex } from './application/index-service.js';
+export type { BuiltDocs, DocumentationDeps } from './application/docs-build.js';
+export type { DocStageStats, DocStaging } from './application/doc-ports.js';
+export { DEFAULT_WIKI_DIR, wikiEntries } from './application/docs-build.js';
 export type {
   ChangeEvent,
   ChangeHint,

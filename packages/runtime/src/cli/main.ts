@@ -23,6 +23,7 @@ import {
   type Direction,
   type DomainError,
   type GraphQueries,
+  type IndexOutcome,
   type IndexStage,
   type NodeId,
   type NodeQueryResult,
@@ -75,6 +76,14 @@ function stageRecorder(kill: ((stage: IndexStage) => void) | undefined) {
   };
 }
 
+/** One line about the wiki, only when the workspace has pages or something to report about them. */
+function docsLine(o: IndexOutcome): string {
+  const d = o.docs;
+  if (d.pages + d.unmanaged + d.invalid === 0 && o.docDiagnostics.length === 0 && o.docStaging.retracted === 0) return '';
+  const s = o.docStaging;
+  const diag = o.docDiagnostics.map((x) => `\n    ${x.where}: ${x.code}: ${x.message}`).join('');
+  return `  docs: ${d.pages} pages (${d.unmanaged} unmanaged, ${d.invalid} invalid), ${d.concepts} concepts, ${d.claims} user assertions (+${s.claims.inserted} -${s.claims.closed} =${s.claims.unchanged}, ${s.retracted} retracted); diagnostics: ${o.docDiagnostics.length}${diag}\n`;
+}
 async function indexCommand(rt: DevRuntime, json: boolean, timings: boolean): Promise<number> {
   const recorder = stageRecorder(killHook());
   const r = await rt.fullIndex(recorder.onStage);
@@ -89,6 +98,7 @@ async function indexCommand(rt: DevRuntime, json: boolean, timings: boolean): Pr
         `  code: ${o.code.extractedFiles} files, ${o.code.symbols} symbols; nodes: +${o.graph.nodes.inserted} -${o.graph.nodes.closed} =${o.graph.nodes.unchanged}; ` +
         `edges: +${o.graph.edges.inserted} -${o.graph.edges.closed} =${o.graph.edges.unchanged}; skipped: ${o.code.skipped.length}; diagnostics: ${o.code.diagnostics}\n` +
         `  spans: ${o.spans.checked}/${o.spans.total} rehashed` + (o.spans.unverifiable > 0 ? `, ${o.spans.unverifiable} unverifiable (changed during index)` : '') + '\n' +
+        docsLine(o) +
         `  ignored: ${o.enumeration.ignored}; unrepresentable names: ${o.enumeration.unrepresentable.length}; unlistable dirs: ${o.enumeration.unlistable.length}` +
         (o.recovered.length > 0 ? `; recovered: ${o.recovered.map((a) => `abandoned r${a.seq}`).join(', ')}` : '') +
         '\n',

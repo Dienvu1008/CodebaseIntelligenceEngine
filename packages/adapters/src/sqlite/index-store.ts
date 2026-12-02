@@ -44,6 +44,9 @@ import {
   type SymbolSearch,
   type ClaimReader,
   type ClaimRecord,
+  type DocNode,
+  type DocStageStats,
+  type DocStaging,
   type ClaimSet,
   type ClaimWriter,
   type EvidenceRecord,
@@ -60,6 +63,8 @@ import {
 import { GraphStagingError, graphViolations, sampleSymbolSpans, selectGraph, stageGraph, type GraphStageStats } from './graph-store.js';
 import { neighbors as graphNeighbors, nodeExists as graphNodeExists, traverse as graphTraverse } from './graph-read.js';
 import { ClaimStagingError, claimViolations, selectClaims, stageClaims } from './claim-store.js';
+import { DocStagingError, docViolations, selectDocNodes, stageDocumentation } from './doc-store.js';
+
 import { searchSymbols, syncSearchIndex } from './search-store.js';
 import { SqliteLeaseManager } from './lease.js';
 import { nodeViolations, selectNodes, stageNodes, toStructuralNode } from './structure-store.js';
@@ -227,7 +232,7 @@ export class SqliteIndexStore implements RevisionStore, RevisionWriter, FileMani
       if (e instanceof StructureStagingError) {
         return err(domainError('WS_001_UNKNOWN_FILE', 'a structural node references a file the store does not know (WS-001)', { node: e.nodeId, file: e.file }));
       }
-      if (e instanceof GraphStagingError || e instanceof ClaimStagingError) return err(domainError(e.code, e.message, e.details));
+      if (e instanceof GraphStagingError || e instanceof ClaimStagingError || e instanceof DocStagingError) return err(domainError(e.code, e.message, e.details));
       throw e;
     }
   }
@@ -336,6 +341,21 @@ export class SqliteIndexStore implements RevisionStore, RevisionWriter, FileMani
     });
   }
 
+  /** The documentation step (P04-06b): page and concept nodes plus the page producer's user assertions. After the graph, before validation. */
+  async stageDocs(seq: RevisionSeq, docs: DocStaging): Promise<Result<DocStageStats, DomainError>> {
+    return this.write(() => {
+      const rev = this.revisionRow(seq);
+      if (rev === undefined || rev.status !== 'building') return err(domainError('NOT_STAGING', 'revision is not in status building', { seq }));
+      if (rev.staged !== STAGED_COMPLETE) return err(domainError('STAGING_ORDER', 'stage the manifest, the structure and the code graph before the documentation', { seq, staged: rev.staged }));
+      return ok(stageDocumentation(this.db, visibleAt, seq, rev.base_seq, docs)); // throws DocStagingError / ClaimStagingError -> rollback
+    });
+  }
+
+  async docNodesAt(seq: RevisionSeq): Promise<Result<readonly DocNode[], DomainError>> {
+    const visible = this.requirePublished(seq);
+    return visible.ok ? ok(selectDocNodes(this.db, visibleAt, seq)) : visible;
+  }
+
   async claimsAt(seq: RevisionSeq): Promise<Result<ClaimSet, DomainError>> {
     const visible = this.requirePublished(seq);
     return visible.ok ? ok(selectClaims(this.db, visibleAt, seq)) : visible;
@@ -368,6 +388,7 @@ export class SqliteIndexStore implements RevisionStore, RevisionWriter, FileMani
     if (rev.staged !== STAGED_COMPLETE) violations.push(`revision ${seq} is not completely staged (manifest, structure and code graph)`);
     violations.push(...nodeViolations(this.db, visibleAt, seq));
     violations.push(...graphViolations(this.db, visibleAt, seq));
+    violations.push(...docViolations(this.db, visibleAt, seq));
     violations.push(...claimViolations(this.db, visibleAt, seq));
     const dup = this.db
       .prepare(`select k.path from file f join file_key k on k.key = f.file_key where ${visibleAt('f')} group by f.file_key having count(*) > 1`)

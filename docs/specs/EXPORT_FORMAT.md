@@ -48,7 +48,7 @@ evidence[i]:   { id, kind, producer, seq, contentHash, locator }
                { kind: "artifact", artifact }       (e.g. "scip:index.scip#12", "llm:response:<hash>")
 ```
 
-`nodes` holds the code graph only (module, symbol, external, unresolved). Structural nodes stay in `structure`. `format` is `cie-export/3`.
+`nodes` holds the code graph (module, symbol, external, unresolved) and, when the workspace has wiki pages (Phase 04), documentation nodes: `page` (`page:<pageId>`, `file` is the page) and `concept` (`concept:<name>`, `file` is null). Documentation nodes have `language`, `symbol` and `producer` set to null. They are sorted with the others by id, and they are the endpoints of the `describes`, `implements_concept` and `related_to` claims that pages assert. Structural nodes stay in `structure`. `format` is `cie-export/3`: adding node kinds that appear only when a wiki exists changes no existing export.
 
 `edges` holds every relation type of the code graph: `contains`, `defines`, `exports`, `imports`, `imports_symbol` (Phase 02) and `references`, `calls`, `extends`, `implements`, `references_type` (Phase 03). `claims` and `evidence` are the semantic claims visible at the head and the evidence items they cite (an evidence item no visible claim cites is not exported). They are empty until a producer writes claims (Phase 04 Markdown, Phase 07 LLM intake). Not exported: per-file line counts (`file.line_count`), which are validation data and a pure function of the file hash.
 
