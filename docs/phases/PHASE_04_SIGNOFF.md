@@ -1,6 +1,6 @@
 # Phase 04 Sign-off: Markdown Documentation Engine
 
-- **Status:** **Awaiting owner acceptance.** CI must be green on the closing commit first. The agent reads CI status from the public GitHub Actions API; the owner's approval is still required before `main` moves.
+- **Status:** **Accepted** by the project owner on 2026-12-02. CI was green on all six jobs for the closing commit `beef7a0`, read from the GitHub Actions API. `main` is fast-forwarded per the branch workflow (IMPLEMENTATION_ROADMAP).
 - **Branch:** `phase-04` (from `main` at `c707654`)
 - **Checklist:** [`governance/phase_04_checklist.yaml`](../../governance/phase_04_checklist.yaml), all 14 items done (13 planned plus P04-06b, split out of P04-06 during the phase).
 
@@ -36,7 +36,7 @@
 | `9cec6ab` | P04-10: the `wiki-basic` golden and the DOC-008 spec |
 | `a60c142` | P04-11: CIE's own `docs/wiki` and the own-wiki test |
 | `ffff03f` | P04-12: benchmarks |
-| *closing commit* | This sign-off, the Phase 05 checklist, `phase.yaml` to 5 |
+| `beef7a0` | Closing commit: this sign-off, the Phase 05 checklist, `phase.yaml` to 5 |
 | *acceptance commit* | The status change only |
 
 ## Components delivered
