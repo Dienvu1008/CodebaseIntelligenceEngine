@@ -1,0 +1,65 @@
+# Phase 05 checklist: Incremental Synchronization (IMPLEMENTATION_ROADMAP, Phase 05).
+# Phase 05 closes when every item is done (or deferred, with a reason) and governance/phase.yaml moves to 6.
+version: "1.0"
+phase: 5
+title: Incremental Synchronization
+scope_rule: >
+  Change log (seq), hints (watcher and explicit), reconciliation scanner, the incremental pipeline
+  (KNOWLEDGE_GRAPH_DESIGN §7), lineage, staleness propagation, AnchorResolver, GC and retention, and the first
+  performance baselines. Excluded: cross-workspace knowledge, branch-aware indexes, the VS Code extension (Phase 06).
+items:
+  # --- Entry checks and carry-overs from Phase 04 (PHASE_04_SIGNOFF "Deferred") ---
+  - id: P05-01
+    title: "Entry: profile a full index of Zod (CPU and heap) and attribute the Phase 03 time increase and the Phase 04 peak-RSS rise (881 to 1472 MB) before any baseline is set"
+    status: pending
+    check: "profile summary recorded in the Phase 05 benchmark notes; any fix measured"
+  - id: P05-02
+    title: "Carry-over: the documentation staging step is part of the publish completeness gate (a revision without it cannot publish)"
+    status: pending
+    check: "store-level test: a revision staged without stageDocs is refused at publish"
+  # --- Change log and scheduling ---
+  - id: P05-03
+    title: Change log with change seqs, explicit hints and the reconciliation scanner; SN-001 uses the real watermark
+    status: pending
+    check: "integration tests; SN-001 with a non-trivial watermark"
+  - id: P05-04
+    title: "Adapter watch (A-07) and IndexScheduler (debounce); freshness transitions stay correct under a simulated watcher drop"
+    status: pending
+    check: "watcher-drop scenario test; A-07 verified on Windows and Linux in CI"
+  # --- Incremental pipeline ---
+  - id: P05-05
+    title: "IncrementalIndexService (KNOWLEDGE_GRAPH_DESIGN §7) and BuilderProgram in lang-ts: a no-op parses 0 files; a single-file edit parses the file plus its declared dependents"
+    status: pending
+    check: "FF-PRF-001 counters (blocking); incremental result equals a full index on every golden fixture"
+  - id: P05-06
+    title: "Lineage: SymbolMatcher classifies every symbol unchanged, modified, moved, renamed or deleted, with lineage records (SY-004); links report redirected from real lineage"
+    status: pending
+    check: "tests/invariants/sy/sy-004.spec.ts"
+  # --- Staleness ---
+  - id: P05-07
+    title: "Staleness propagation: claims whose evidence changed become stale (PV-004, DOWNGRADE); generated sections whose sources changed become stale (DOC-006), including the overflow sources reference"
+    status: pending
+    check: "tests/invariants/pv/pv-004.spec.ts, tests/invariants/doc/doc-006.spec.ts"
+  - id: P05-08
+    title: "AnchorResolver (SN-008) and the drift-scripts fixtures: scenarios A to G resolve as DOCUMENTATION_MODEL §11 specifies"
+    status: pending
+    check: "tests/invariants/sn/sn-008.spec.ts; drift-scripts golden"
+  # --- Retention ---
+  - id: P05-09
+    title: "GC and retention (ADR-0015 step 6) that keep the revisions wiki pages and pinned cursors still refer to, so stale-link detection keeps working"
+    status: pending
+    check: "GC tests; wiki validate stale detection after GC"
+  # --- Governance, fitness, quality ---
+  - id: P05-10
+    title: "FF-PRF-001 active and blocking; FF-PRF-002 (peak memory vs baseline) advisory"
+    status: pending
+    check: "governance/fitness.yaml statuses; fitness tests"
+  - id: P05-11
+    title: "First performance baselines on the small tier and CodeForge-v2 (BENCHMARK_STRATEGY §6 steps 1-3), with incremental scenarios, agreed with the owner"
+    status: pending
+    check: "benchmarks/results; baseline file; owner agreement recorded"
+  - id: P05-12
+    title: docs/phases/PHASE_05_SIGNOFF.md written with evidence, deferred items and self-review
+    status: pending
+    check: "manual review"
+invariants_due: [SY-004, PV-004, SN-008, DOC-006]

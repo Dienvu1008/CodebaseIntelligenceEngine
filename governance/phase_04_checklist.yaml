@@ -81,6 +81,7 @@ items:
     notes: "None of the three reference repositories has a wiki, so their numbers measure Phase 04 only through the manifest change of P04-01. The Zod change is that change: packages/zod/package.json is now indexed (741 to 742 files), the self-reference zod/v3 resolves, unresolved nodes disappear (12532 to 8332 nodes) and resolved relations appear (43234 to 63176 edges). The peak RSS rise (about +590 MB) is not attributed: the likely cause is the type checker following the resolved package into more source files per Program, but no profile was taken. The documentation commands were timed on CIE itself because it is the only measured repository with a wiki."
   - id: P04-13
     title: docs/phases/PHASE_04_SIGNOFF.md written with evidence, deferred items and self-review
-    status: pending
+    status: done
     check: "manual review"
+    notes: "Sign-off written with the commit table, decisions, problems found, benchmarks, self-review and deferred items. Acceptance is recorded by the owner after green CI on the closing commit."
 invariants_due: [DOC-001, DOC-002, DOC-003, DOC-004, DOC-005, DOC-007, DOC-008, PV-005]
