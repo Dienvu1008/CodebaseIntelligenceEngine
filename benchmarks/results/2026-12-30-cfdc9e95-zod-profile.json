@@ -1,0 +1,261 @@
+{
+  "format": "cie-profile/1",
+  "createdAt": "2026-12-30",
+  "cie": {
+    "commit": "cfdc9e95ea28628c065457935600f05a24d7cd80",
+    "dirtyInSourceDirs": true
+  },
+  "machine": "b4176ed995b4 (i5-12400F, 16 GB, win32, Node 24.15.0); Ollama not running; free RAM about 2 GB",
+  "workspace": "Zod v4.6.7 (fixtures/zod), full index, empty state directory",
+  "note": "Measurement only, no thresholds (NFR-066). Tools: scripts/bench/cpu-summary.mjs (node --cpu-prof) and scripts/bench/gc-summary.mjs (node --trace-gc). A profiler run is slower than an unprofiled one.",
+  "cpuProfile": {
+    "wallSecondsUnderProfiler": 25.5,
+    "sampledCpuMs": 23726.5,
+    "selfByBucket": [
+      {
+        "name": "typescript compiler",
+        "ms": 9108.1,
+        "percent": 38.4
+      },
+      {
+        "name": "cie adapters/sqlite/graph-store.js",
+        "ms": 4627.9,
+        "percent": 19.5
+      },
+      {
+        "name": "idle",
+        "ms": 2607,
+        "percent": 11
+      },
+      {
+        "name": "sqlite binding",
+        "ms": 1844,
+        "percent": 7.8
+      },
+      {
+        "name": "other",
+        "ms": 1352.9,
+        "percent": 5.7
+      },
+      {
+        "name": "garbage collector",
+        "ms": 1005.6,
+        "percent": 4.2
+      },
+      {
+        "name": "native / builtin",
+        "ms": 982.2,
+        "percent": 4.1
+      },
+      {
+        "name": "node internals",
+        "ms": 613.9,
+        "percent": 2.6
+      },
+      {
+        "name": "cie core/code-intelligence/domain",
+        "ms": 300.6,
+        "percent": 1.3
+      },
+      {
+        "name": "tree-sitter (wasm runtime)",
+        "ms": 258.5,
+        "percent": 1.1
+      }
+    ],
+    "inclusiveStages": [
+      {
+        "name": "runFullIndex",
+        "ms": 8.1
+      },
+      {
+        "name": "enumerateWorkspace",
+        "ms": 1.6
+      },
+      {
+        "name": "buildCodeGraph",
+        "ms": 365.1
+      },
+      {
+        "name": "extractFile",
+        "ms": 1689.4
+      },
+      {
+        "name": "resolve",
+        "ms": 9551.7
+      },
+      {
+        "name": "createProgram",
+        "ms": 1800.5
+      },
+      {
+        "name": "getTypeChecker",
+        "ms": 561.1
+      },
+      {
+        "name": "stageGraph",
+        "ms": 4302.4
+      },
+      {
+        "name": "stageDocumentation",
+        "ms": 1.7
+      },
+      {
+        "name": "validate",
+        "ms": 987.4
+      },
+      {
+        "name": "publish",
+        "ms": 1047.7
+      },
+      {
+        "name": "verifySpans",
+        "ms": 90.5
+      }
+    ],
+    "topFunctionsInGraphStore": [
+      "2111.2 ms 8.9% cie adapters/sqlite/graph-store.js :: stageGraphEdges (graph-store.js:127)",
+      "531.4 ms 2.2% cie adapters/sqlite/graph-store.js :: attributionViolations (graph-store.js:249)",
+      "476.2 ms 2% cie adapters/sqlite/graph-store.js :: endpointViolations (graph-store.js:218)",
+      "385.7 ms 1.6% cie adapters/sqlite/graph-store.js :: node (graph-store.js:47)",
+      "253 ms 1.1% cie adapters/sqlite/graph-store.js :: relationTypeViolations (graph-store.js:291)",
+      "230.8 ms 1% cie adapters/sqlite/graph-store.js :: stageGraphNodes (graph-store.js:89)"
+    ],
+    "topFunctionsInTypescriptCompiler": [
+      "192.6 ms 0.8% typescript compiler :: getObjectTypeInstantiation (typescript.js:68098)",
+      "190.4 ms 0.8% typescript compiler :: scan (typescript.js:12800)",
+      "143.4 ms 0.6% typescript compiler :: recursiveTypeRelatedTo (typescript.js:70360)",
+      "131.7 ms 0.6% typescript compiler :: instantiateTypeWithAlias (typescript.js:68320)",
+      "118.1 ms 0.5% typescript compiler :: checkTypeRelatedTo (typescript.js:69477)",
+      "114.4 ms 0.5% typescript compiler :: instantiateTypeWorker (typescript.js:68352)"
+    ],
+    "topFunctionsInSqliteBinding": [
+      "1459.9 ms 6.2% sqlite binding :: sqliteTransaction (transaction.js:52)",
+      "191 ms 0.8% sqlite binding :: close (wrappers.js:13)",
+      "160.1 ms 0.7% sqlite binding :: pragma (pragma.js:4)"
+    ]
+  },
+  "heapByStage": {
+    "method": "node --trace-gc, heap sizes per stage window of the same run (peak RSS 1460 MB in that run)",
+    "windows": [
+      {
+        "stage": "enumerated",
+        "ms": "165-1121",
+        "peakHeapUsedMB": 12,
+        "liveAfterFullGcMB": 8
+      },
+      {
+        "stage": "extracted",
+        "ms": "1121-3829",
+        "peakHeapUsedMB": 48,
+        "liveAfterFullGcMB": 13
+      },
+      {
+        "stage": "resolved",
+        "ms": "3829-16242",
+        "peakHeapUsedMB": 1112,
+        "liveAfterFullGcMB": 504
+      },
+      {
+        "stage": "staged",
+        "ms": "16242-20758",
+        "peakHeapUsedMB": 1248,
+        "liveAfterFullGcMB": null
+      },
+      {
+        "stage": "published",
+        "ms": "20762-22973",
+        "peakHeapUsedMB": 302,
+        "liveAfterFullGcMB": 213
+      }
+    ]
+  },
+  "heapCapExperiment": {
+    "method": "node --max-old-space-size=N packages/runtime/dist/cli/main.js dev index, one run each",
+    "runs": [
+      {
+        "capMB": null,
+        "completed": true,
+        "wallSeconds": 23.1,
+        "peakRssMB": 1177
+      },
+      {
+        "capMB": 900,
+        "completed": true,
+        "wallSeconds": 25.3,
+        "peakRssMB": 1028
+      },
+      {
+        "capMB": 700,
+        "completed": false,
+        "note": "out of memory"
+      },
+      {
+        "capMB": 550,
+        "completed": false,
+        "note": "out of memory"
+      }
+    ]
+  },
+  "manifestAB": {
+    "method": "the same build on the same files; \"old behaviour\" is a copy without .git, so no tracked-file rule applies and packages/zod/package.json stays ignored (P04-01)",
+    "runs": [
+      {
+        "rep": 1,
+        "withTrackedRule": {
+          "files": 742,
+          "seconds": 22.8,
+          "peakRssMB": 1391
+        },
+        "withoutTrackedRule": {
+          "files": 741,
+          "seconds": 16.1,
+          "peakRssMB": 868
+        }
+      },
+      {
+        "rep": 2,
+        "withTrackedRule": {
+          "files": 742,
+          "seconds": 22.3,
+          "peakRssMB": 1389
+        },
+        "withoutTrackedRule": {
+          "files": 741,
+          "seconds": 16,
+          "peakRssMB": 869
+        }
+      },
+      {
+        "rep": 3,
+        "withTrackedRule": {
+          "files": 742,
+          "seconds": 22.8,
+          "peakRssMB": 1186
+        },
+        "withoutTrackedRule": {
+          "files": 741,
+          "seconds": 16.8,
+          "peakRssMB": 886
+        }
+      }
+    ]
+  },
+  "recordedBenchmarkSamples": {
+    "note": "B-02 peak RSS per sample, MB, from benchmarks/results",
+    "phase03Commit3662a2b": [
+      884,
+      881,
+      868,
+      864,
+      888
+    ],
+    "phase04Commita60c142": [
+      1477,
+      1472,
+      1480,
+      1287,
+      1287
+    ]
+  }
+}

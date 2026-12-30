@@ -11,8 +11,9 @@ items:
   # --- Entry checks and carry-overs from Phase 04 (PHASE_04_SIGNOFF "Deferred") ---
   - id: P05-01
     title: "Entry: profile a full index of Zod (CPU and heap) and attribute the Phase 03 time increase and the Phase 04 peak-RSS rise (881 to 1472 MB) before any baseline is set"
-    status: pending
+    status: done
     check: "profile summary recorded in the Phase 05 benchmark notes; any fix measured"
+    notes: "docs/phases/PHASE_05_PROFILE_REPORT.md and benchmarks/results/2026-12-30-cfdc9e95-zod-profile.json; new tools scripts/bench/cpu-summary.mjs and gc-summary.mjs. Time (CPU profile of the current build on Zod): the TypeScript compiler 38% of self time, resolve 9.6 s inclusive of 23.7 s sampled, stageGraph 4.3 s (mostly SQLite statement time attributed to stageGraphEdges: 63k edges), extraction 1.7 s, 11% idle (not attributed). Memory: the peak is in resolve (heap 1.1 GB, 504 MB live after full GC); a heap cap of 900 MB still completes (RSS 1,028 vs 1,177 MB, +10% time), 700 MB runs out of memory, so part of the peak is collectable garbage. The Phase 04 rise is caused by P04-01: the same build on the same files gives 868-886 MB and 16.0-16.8 s without the tracked-file rule and 1,186-1,391 MB and 22.3-22.8 s with it, because self-references now resolve and the type checker follows them into Zod source. No fix applied: four options are listed in the report for the owner (fewer statements when staging edges, validate once, a heap policy for the long-lived runtime, per-project memory in the resolver). Not measured: which project carries the added memory, and what the 11% idle time waits for."
   - id: P05-02
     title: "Carry-over: the documentation staging step is part of the publish completeness gate (a revision without it cannot publish)"
     status: pending
